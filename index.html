@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-list PAC</title>
+<!--F:polices : police Archivo locale (OFL, fonts/OFL-Archivo.txt), version autonome -->
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'),url(fonts/archivo-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2-variations'),url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-title" content="Entretien PAC">
+<!--/F:polices-->
+<style>
+/* VOICE: outil de terrain, sobre, lisible au pouce, zéro décor.
+   IDEA: le manifold — bleu côté BP, rouge côté HP, gros chiffres nets.
+   PICTURE: la check-list elle-même, une page par catégorie.
+   COLOUR and TYPE: blanc/noir, bleu manifold, rouge signal ; Archivo large pour titres et valeurs.
+   LAYOUT: barre de navigation collante, cartes pleine largeur, barre Précédent/Suivant au pouce. */
+/* Couleurs : valeurs de repli (navigateurs sans light-dark(), ex. iOS < 17.5), puis light-dark() si disponible. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mut:#5a5a5a;--line:#dedede;--card:#f5f5f3;--blue:#0057b8;--red:#d4002a;--amb:#b06a00;--grn:#17804a;--ambv:#9a5c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0e;--ink:#ececec;--mut:#a4a4a4;--line:#2d2d2d;--card:#171717;--blue:#5aa2ff;--red:#ff5a6e;--amb:#f0a838;--grn:#4cc884;--ambv:#f0a838}}
+:root[data-theme=dark]{--bg:#0e0e0e;--ink:#ececec;--mut:#a4a4a4;--line:#2d2d2d;--card:#171717;--blue:#5aa2ff;--red:#ff5a6e;--amb:#f0a838;--grn:#4cc884;--ambv:#f0a838}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#ececec);--mut:light-dark(#5a5a5a,#a4a4a4);--line:light-dark(#dedede,#2d2d2d);--card:light-dark(#f5f5f3,#171717);--blue:light-dark(#0057b8,#5aa2ff);--red:light-dark(#d4002a,#ff5a6e);--amb:light-dark(#b06a00,#f0a838);--grn:light-dark(#17804a,#4cc884);--ambv:light-dark(#9a5c00,#f0a838)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+.nv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px max(5vw,16px) 8px;font-weight:700;font-size:15px}.nv[hidden]{display:none}.nv button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px) 6px}
+.bar b{font-stretch:112%;font-weight:800;font-size:17px;white-space:nowrap}
+.bar .rf{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.bar .pc{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px max(4vw,14px) 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);display:flex;align-items:center;gap:6px;font-size:14px}
+.chip.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:transparent}
+.dot.C{background:var(--grn)}.dot.S{background:var(--amb)}.dot.H{background:var(--red)}
+main{padding:18px max(4vw,14px) 110px;max-width:760px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:4px 0 6px;text-wrap:balance}
+h2.grp{font-size:13px;font-weight:700;color:var(--mut);margin:22px 0 8px;letter-spacing:.02em}
+.lead{color:var(--mut);margin:0 0 18px;font-size:15px}
+.it{background:var(--card);border-left:5px solid var(--line);border-radius:6px;padding:12px 12px 10px;margin:0 0 12px;transition:box-shadow .3s}
+.it[data-s=C]{border-left-color:var(--grn)}.it[data-s=S]{border-left-color:var(--amb)}.it[data-s=H]{border-left-color:var(--red)}
+.it.flash{box-shadow:0 0 0 3px var(--blue)}
+.hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.hd label{font-weight:600;font-size:16px;line-height:1.3}
+.mb{flex:none;min-width:48px;height:44px;border:2px solid var(--blue);color:var(--blue);background:transparent;border-radius:18px;font-weight:700;font-size:14px}
+.ctl{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input,.ctl textarea,.ctl select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.ctl select{font-weight:600}
+.ctl select.empty{color:var(--mut);font-weight:400}
+.ctl textarea{min-height:72px;resize:vertical}
+.nw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:0 0 auto;max-width:100%}
+.nw small{color:var(--mut);font-size:13px;line-height:1.25;white-space:normal}
+.nr{display:flex;align-items:center;gap:6px}
+.ctl .nw input{width:calc(7ch + 24px);text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ctl .nw input.w9{width:calc(9ch + 24px)}
+.ctl input.inv,.n1 input.inv{border:2px solid var(--red)}
+.n1:has(input.inv){flex-wrap:wrap}
+.nw:has(input.inv)::after,.n1:has(input.inv)::after{content:'valeur non reconnue';flex-basis:100%;color:var(--red);font-size:13px}
+.pm{flex:none;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:700;font-size:18px}
+.u{color:var(--mut);white-space:nowrap;font-size:14px;min-width:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.seg button,.ck{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ck{font-weight:600}.ck.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.cv{font-stretch:112%;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;width:100%}
+.cv:empty{display:none}
+.cv small{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:400;font-size:13px;color:var(--mut);display:block}
+.cv .warn{color:var(--red);font-weight:600}
+.cv .lk{margin-top:6px;min-height:44px;padding:0 12px;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:6px;font:600 14px Archivo,sans-serif}
+.ref{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.aide{margin:8px 0 0;font-size:14px;color:var(--mut);line-height:1.4}  /* E-7 : texte d'aide d'un point (drapeau « aide »), sans « Réf. » */
+.sub{width:100%;margin:4px 0 0;font-size:13px;color:var(--mut)}
+.axb{min-height:44px;padding:0 14px;border:1px dashed var(--ink);border-radius:6px;background:var(--bg);font-weight:600}.axb.on{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.pp{width:100%}.pp ul{list-style:none;padding:0;margin:0 0 8px}.pp li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pp li span{flex:1 1 180px;font-size:15px}.pp li small{display:block;color:var(--mut);font-size:13px}
+.pp button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600}.pp button.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.mesm{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}
+.pp .pall{border:2px solid var(--ink)}.pp .seg{margin:0 0 8px}.pp h4{margin:10px 0 2px;font-size:14px;color:var(--mut)}
+.addr{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:4px}.addr button{min-height:44px;padding:0 14px;border:1px dashed var(--ink);border-radius:6px;background:var(--bg);font-weight:600}
+.trg{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.trg.hot{color:var(--red);font-weight:600}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.n1{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.n1 input{width:84px;min-height:44px;padding:4px 8px;border:1px dashed var(--line);border-radius:6px;background:transparent;text-align:right;font-size:16px}
+.st{display:flex;gap:4px;margin-left:auto}
+.st button{width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:700;font-size:14px;color:var(--mut)}
+.st button.on.C{background:var(--grn);border-color:var(--grn);color:#fff}
+.st button.on.S{background:var(--amb);border-color:var(--amb);color:#fff}
+.st button.on.H{background:var(--red);border-color:var(--red);color:#fff}
+.st button.on.auto{opacity:.72}
+.empty-sec{padding:16px;border:1px dashed var(--line);border-radius:6px;color:var(--mut)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.nav button{flex:1;min-height:50px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700;font-size:16px}
+.nav .nx{background:var(--ink);color:var(--bg)}
+.nav button:disabled{opacity:.3}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:0 max(5vw,16px) 120px}
+.sheet[hidden],.dlg[hidden]{display:none}
+.gear{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:20px;line-height:1}
+.bn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:2px solid var(--blue);border-radius:6px;font-size:14px}
+.bn button,.pl button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600}
+.pl{list-style:none;padding:0;margin:0 0 16px}.pl li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl small{display:block;color:var(--mut)}
+#prmc .pbtn{display:block;width:100%;min-height:44px;margin:8px 0;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;font-size:16px}
+#prmc .pbtn.sec{border-width:1px;font-weight:600}
+.impv{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}.impv ul{margin:4px 0 8px;padding-left:18px}
+.note.err{color:var(--red)}
+.aidei{border-left:4px solid var(--blue);padding:6px 0 6px 10px;color:var(--ink)}
+.purge{min-height:44px;padding:0 14px;border:2px solid var(--red);color:var(--red);border-radius:6px;background:var(--bg);font-weight:700}
+#prmc .addr input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.sheet header{position:sticky;top:0;background:var(--bg);padding:16px 0 10px;border-bottom:3px solid var(--blue)}
+.sheet h2{font-stretch:112%;font-weight:800;font-size:26px;line-height:1.1;margin:0}
+.sheet .mc{max-width:68ch}.sheet .mc p,.sheet .mc li{font-size:16px}
+.sheet .back{position:fixed;left:0;right:0;bottom:0;padding:10px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.sheet .back button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+/* E-1 : bilan, présentation B */
+.vd{border-radius:8px;padding:14px 14px 12px;color:var(--bg);margin:0 0 18px}
+.vd.H{background:var(--red)}.vd.S{background:var(--ambv)}  /* ambre plus sombre en clair : texte de 15 px à 4,5:1 au moins */.vd.C{background:var(--grn)}.vd.N{background:var(--mut)}
+.vd b{display:block;font-stretch:112%;font-weight:800;font-size:22px;line-height:1.15}
+.vd span{display:block;font-size:15px;margin-top:6px;line-height:1.4}
+.pi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:10px 10px 10px 8px;margin:0 0 8px;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.pi.sec,.pi.H{border-left-color:var(--red)}.pi.pan{border-left-color:var(--amb)}.pi.coh{border-left-color:var(--blue)}.pi.perf{border-left-color:var(--mut)}
+.pi i{font-style:normal;font-stretch:112%;font-weight:800;font-size:20px;line-height:1.2}
+.pi b{display:block;font-size:15px;line-height:1.3}
+.pi small{display:block;font-size:14px;color:var(--ink);margin-top:3px;line-height:1.35}
+.pi small.pg{color:var(--mut);font-size:13px}
+.trq{display:block;width:100%;text-align:left;padding:10px 12px;margin:0 0 18px;border:1px solid var(--blue);border-left:6px solid var(--blue);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.trq b{display:block;font-size:15px}.trq small{display:block;color:var(--mut);font-size:13px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.cg button{min-height:62px;padding:8px 10px;text-align:left;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.cg button.C{border-left-color:var(--grn)}.cg button.S{border-left-color:var(--amb)}.cg button.H{border-left-color:var(--red)}
+.cg b{display:block;font-size:15px;line-height:1.25}
+.cg span{display:block;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.cg em{font-style:normal;font-weight:700}.cg .eC{color:var(--grn)}.cg .eS{color:var(--amb)}.cg .eH{color:var(--red)}
+details.bx{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--bg)}
+details.bx>summary{min-height:44px;padding:11px 12px;font-weight:700;cursor:pointer}
+details.bx .in{padding:0 12px 10px}
+details.dl{border-left:5px solid var(--line);padding:2px 0 2px 10px;margin:0 0 8px}
+details.dl.sec{border-left-color:var(--red)}details.dl.pan{border-left-color:var(--amb)}details.dl.coh{border-left-color:var(--blue)}details.dl.perf{border-left-color:var(--mut)}
+details.dl>summary{min-height:44px;padding:10px 0;font-size:15px;cursor:pointer}
+details.dl p{margin:0 0 6px;font-size:14px}details.dl .dga{color:var(--mut)}
+details.dl[open]{border:2px solid var(--line);border-left-width:6px;border-radius:6px;padding:2px 10px 8px;margin:10px 0 12px;background:var(--card)}
+details.dl.sec[open]{border-color:var(--red)}details.dl.pan[open]{border-color:var(--amb)}details.dl.coh[open]{border-color:var(--blue)}details.dl.perf[open]{border-color:var(--mut)}
+details.dl[open]>summary{font-weight:700}
+details.dgs{margin:0 0 16px;border-color:var(--amb)}
+.pb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.pb i{display:block;height:100%;background:var(--ink)}
+.ls{list-style:none;padding:0;margin:0 0 16px}
+.ls li{padding:8px 0 8px 12px;border-left:4px solid var(--line);margin-bottom:6px;font-size:15px}
+.ls li.H{border-color:var(--red)}.ls li.S{border-color:var(--amb)}.ls li.T{border-color:var(--blue)}
+.ls small{color:var(--mut);display:block}
+h3{font-size:17px;margin:18px 0 6px}
+.act{display:grid;gap:10px;margin-top:16px}
+.act button{min-height:52px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700;font-size:16px}
+.act .pr{background:var(--red);border-color:var(--red);color:#fff}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+.dlg{position:fixed;inset:0;z-index:25;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg div{background:var(--bg);border-radius:10px;padding:20px;max-width:380px}
+.dlg p{margin:0 0 16px}
+.dlg .row{display:flex;gap:10px}.dlg button{flex:1;min-height:48px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
+.dlg .dz{background:var(--red);border-color:var(--red);color:#fff}
+.ta{width:100%;min-height:200px;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.it{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar"><b>Entretien PAC</b><span class="rf" id="rf"></span><span class="pc" id="pc"></span><button id="bprm" class="gear" aria-label="Paramètres">⚙&#xFE0E;</button></div>
+  <nav class="chips" id="chips" aria-label="Catégories"></nav>
+  <div class="nv" id="nv" role="status" hidden>Nouvelle version disponible — <button id="bnv">Recharger</button></div>
+</div>
+<main id="main" aria-live="polite"></main>
+<div class="nav"><button id="prev">‹ Précédent</button><button id="next" class="nx">Suivant ›</button></div>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="mt">
+  <header><h2 id="mt"></h2></header>
+  <div class="mc" id="mc"></div>
+  <div class="back"><button id="mback">↩ Retour à la ligne</button></div>
+</section>
+<section class="sheet" id="prm" hidden aria-modal="true" role="dialog" aria-labelledby="prmt">
+  <header><h2 id="prmt">Paramètres</h2></header>
+  <div class="mc" id="prmc"></div>
+  <div class="back"><button id="prmback">Fermer</button></div>
+</section>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><p id="dlgt">Commencer une nouvelle visite ? Les saisies de la visite sont effacées ; le technicien, le type de visite, le parc, les modèles et l’historique sont conservés.</p><div class="row"><button id="dno">Annuler</button><button id="dyes" class="dz">Effacer</button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script>/* F-1 : jsPDF 2.5.1. Copie locale d'abord (./jspdf.umd.min.js, version autonome), repli sur le CDN seulement en cas d'échec (artifact).
+   window.__jsf = module indisponible (les deux sources ont échoué). */
+(function(){var C='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',ok=function(){return !!(window.jspdf&&window.jspdf.jsPDF)};
+ function ld(src,a,b){var s=document.createElement('script');s.src=src;s.async=true;s.onload=a;s.onerror=b;document.head.appendChild(s)}
+ function cdn(){ld(C,function(){if(!ok())window.__jsf=1},function(){window.__jsf=1})}
+ ld('./jspdf.umd.min.js',function(){if(!ok())cdn()},cdn)})();</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+/* F-4 : version de construction, remplacée par tools/build_pages.py (empreinte du contenu, date, nombre de fichiers pré-cachés). */
+const APPV={v:'299b760f66',d:'2026-12-02',n:9};
+const KEY='pacChecklist.v5',KEY_V4='pacChecklist.v4',KEY_V3='pacChecklist.v3',KEY_V2='pacChecklist.v2',VER=5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Arrondi symétrique (demi vers l'extérieur), sans « -0 ». */
+const rnd=(v,d)=>{const m=10**d,r=Math.sign(v)*Math.round(Math.abs(v)*m+1e-9)/m;return r===0?0:r};
+const fmt=(v,d=1)=>v===Infinity?'∞':v===-Infinity?'−∞':v==null||!isFinite(v)?'—':rnd(v,d).toLocaleString('fr-FR',{maximumFractionDigits:d}).replace(/ | /g,' ');
+const band=(a,b,c,d)=>v=>v>=a&&v<=b?'C':v>=c&&v<=d?'S':'H';
+const PRP={R32:675,R410A:2088,R407C:1774,R290:0.02,R134a:1430}; /* Règlement (UE) 2024/573, annexes I et VI */
+/* Saturation : T (°C), P (MPa absolue) au point de rosée, nœuds CoolProp 8.1 ; interpolation en log P (écart ≤ 0,13 K).
+   Bornes : R32 −40/70 °C, R410A −40/65 °C (point critique 71,3 °C), R290 et R134a −40/80 °C. Tolérance de 0,2 % sur P aux bornes. */
+const SAT={
+R32:[[-40,.1774],[-30,.2734],[-20,.4058],[-10,.5826],[0,.8131],[10,1.1069],[20,1.4746],[30,1.9275],[40,2.4783],[50,3.1412],[60,3.9332],[70,4.8768]],
+R410A:[[-40,.1748],[-30,.2693],[-20,.3993],[-10,.5727],[0,.7981],[10,1.0848],[20,1.4429],[30,1.8834],[40,2.4186],[50,3.063],[60,3.8348],[65,4.2763]],
+R290:[[-40,.1111],[-30,.1678],[-20,.2445],[-10,.3453],[0,.4745],[10,.6366],[20,.8365],[30,1.079],[40,1.3694],[50,1.7133],[60,2.1168],[70,2.5868],[80,3.1319]],
+R134a:[[-40,.0512],[-30,.0844],[-20,.1327],[-10,.2006],[0,.2928],[10,.4146],[20,.5717],[30,.7702],[40,1.0166],[50,1.3179],[60,1.6818],[70,2.1168],[80,2.6332]]};
+/* R407C (glissement 4 à 6 K) : tables point de bulle (SATB) et point de rosée (SATD), CoolProp 8.1, −40 à 70 °C.
+   Conventions (revue, Q1) : Te au point de rosée ; Tc au point de rosée pour le pincement ; Tc au point de bulle affichée pour le sous-refroidissement. */
+const SATB={R407C:[[-40,.1203],[-30,.1871],[-20,.2799],[-10,.4047],[0,.5679],[10,.7764],[20,1.0376],[30,1.359],[40,1.7489],[50,2.2159],[60,2.7694],[70,3.4197]]};
+const SATD={R407C:[[-40,.0857],[-30,.1387],[-20,.2147],[-10,.3198],[0,.4607],[10,.6449],[20,.8803],[30,1.1758],[40,1.5412],[50,1.9876],[60,2.5286],[70,3.1822]]};
+const satTab=(fl,va)=>(va==='bulle'?SATB[fl]:SATD[fl])||SAT[fl]||null;
+function tsat(fl,pr,va){const t=satTab(fl,va);if(!t||pr==null||!isFinite(pr))return null;const p=(pr+1.013)/10,e=.002;
+  if(p<t[0][1]*(1-e)||p>t[t.length-1][1]*(1+e))return null;
+  for(let i=0;i<t.length-1;i++){const[a,pa]=t[i],[b,pb]=t[i+1];if(p<=pb||i===t.length-2)return a+(Math.log(p)-Math.log(pa))/(Math.log(pb)-Math.log(pa))*(b-a)}return null}
+
+const M={
+M1:{t:'Conditions des relevés',h:`<p><b>Quand.</b> PAC en chauffage depuis au moins 15 à 20 minutes, compresseur à fréquence stable, hors dégivrage et pas dans les 5 à 10 minutes qui suivent.</p>
+<p><b>À noter.</b> Température extérieure, fréquence du compresseur, mode de fonctionnement. Sans ces données, impossible de comparer à la table du constructeur ou à l’année précédente.</p>
+<p><b>Pressions.</b> Lire d’abord le menu de service de la PAC. Ne raccorder le manifold que si nécessaire. Monobloc : circuit scellé, lecture au menu de service uniquement. En chauffage, la prise de la vanne gaz d’un split est côté HP : flexible rouge, et accepter l’inversion d’affichage HP/BP.</p>
+<p><b>Pinces.</b> Sous-refroidissement : ligne liquide en sortie d’échangeur à plaques. Surchauffe : aspiration, 15 à 20 cm avant le compresseur. Refoulement : 10 à 15 cm après le compresseur. Toujours une pince isolée sur cuivre propre.</p>`},
+M2:{t:'Tc et pincement condenseur',h:`<p><b>Tc, deux façons de l’obtenir.</b></p>
+<ul><li><b>Calcul depuis la HP</b> (par défaut) : saisir la HP relative et choisir le fluide dans Identification. L’app convertit la pression en température de condensation (tables R32, R410A, R290, R134a, R407C).</li><li><b>Lue au manifold</b> : si le manifold ou le menu de service affiche directement Tc, choisir cette source et saisir la valeur lue.</li></ul>
+<p><b>R407C (glissement de 4 à 6 K).</b> Te au point de rosée (base de la surchauffe). Tc au point de bulle pour le sous-refroidissement. <b>Pincement = Tc au point de rosée − T départ</b> : en contre-courant, l’eau de départ fait face au début de la condensation. Valeur lue au manifold : saisir la Tc au point de rosée.</p>
+<p><b>Jamais</b> une pince sur la ligne liquide pour Tc : ce serait une température de liquide sous-refroidi, donc trop basse.</p>
+<p><b>Pincement</b> = Tc − T départ primaire. T départ : pince isolée au plus près de la sortie de l’échangeur à plaques, <b>avant l’appoint électrique</b> (ou appoint coupé).</p>
+<p><b>Lecture.</b> 2 à 5 K est normal ; plus faible à bas régime. Comparer à conditions proches et à N-1.</p>
+<ul><li>Pincement élevé + ΔT élevé : débit d’eau insuffisant.</li><li>Pincement élevé + ΔT normal : échangeur encrassé côté eau.</li><li>Pincement élevé + sous-refroidissement élevé : surcharge probable.</li><li>Pincement élevé + HP élevée + sous-refroidissement normal : incondensables possibles (tirage au vide insuffisant).</li></ul>
+<p class="note">Repères R32 en pression absolue : 24,8 bar ≈ 40 °C, 28,0 bar ≈ 45 °C, 31,4 bar ≈ 50 °C. Pression absolue = relative + 1 bar. Au-dessus de 500 m, Te est surestimée de 0,3 à 1 K.</p>`},
+M3:{t:'ΔT primaire',h:`<p><b>Formule.</b> ΔT = T départ − T retour du circuit primaire, c’est-à-dire de l’eau qui traverse l’échangeur à plaques.</p>
+<p><b>Départ.</b> Sortie de l’échangeur, avant l’appoint. <b>Retour.</b> Entrée de l’échangeur, après le pot à boues.</p>
+<p><b>Lecture.</b> Environ 5 K (3 à 8 K selon constructeur). Trop élevé : débit faible. Trop faible : débit excessif ou faible demande.</p>
+<p><b>Puissance.</b> P (kW) = 1,163 × débit (m³/h) × ΔT. Divisée par la puissance électrique absorbée, elle donne le COP instantané.</p>
+<p><b>Eau glycolée.</b> Le coefficient baisse (MPG 30 % ≈ 1,10) : choisir le fluide du circuit primaire dans Identification, sinon la puissance et le COP sont surestimés de 4 à 9 %.</p>`},
+M4:{t:'Circulateur et ΔT de zone',h:`<p><b>Circulateur.</b> Il tourne, sans bruit anormal. Noter le réglage (vitesse ou mode).</p>
+<p><b>ΔT de zone.</b> Départ moins retour de la zone. Sur une zone mélangée, mesurer <b>après la vanne mélangeuse</b>. Il renseigne sur le débit de la zone, pas sur celui de la PAC.</p>
+<p><b>Lecture.</b> Plancher : environ 5 K. Radiateurs ou ventilo-convecteurs : 5 à 10 K. Au-delà : débit insuffisant (vitesse trop basse, boues, boucle fermée, filtre).</p>`},
+M5:{t:'Écart des sondes',h:`<p><b>Méthode rapide.</b> Pince de référence posée à côté de la sonde, sur le même tube, isolée. Comparer à la valeur affichée par la régulation. Écart = affiché − mesuré.</p>
+<p><b>Sonde du ballon.</b> Comparer en doigt de gant s’il existe. <b>Jamais au robinet</b> : l’eau refroidit dans la tuyauterie.</p>
+<p><b>Approfondi</b> (écart > 2 K). Débrancher la sonde, mesurer sa résistance en Ω et la comparer à la table R(T) du constructeur (CTN 10 kΩ, PT1000…).</p>
+<p><b>Pourquoi.</b> Une sonde qui dérive fausse la régulation : plancher en surchauffe, zone inconfortable, cycle anti-légionellose qui n’atteint pas sa température.</p>`},
+M6:{t:'Lois d’eau',h:`<p><b>Principe.</b> La température de départ dépend de la température extérieure. La <b>pente</b> dit de combien le départ monte quand l’extérieur baisse ; le <b>décalage</b> translate toute la courbe.</p>
+<p><b>Contrôle.</b> Noter les réglages de chaque zone et le confort constaté (± 1 °C par rapport à la consigne).</p>
+<ul><li>Inconfort qui dépend de la météo : corriger la pente.</li><li>Écart constant quel que soit le temps : corriger le décalage.</li><li>Loi trop haute : COP en baisse, cycles courts. Loi trop basse : inconfort, appoint trop sollicité.</li></ul>
+<p class="note">Ordres de grandeur : plancher souvent 30 à 35 °C au départ par température de base ; radiateurs 45 à 55 °C selon dimensionnement. La PAC produit pour la zone la plus exigeante, la vanne mélangeuse abaisse l’autre.</p>`},
+M7:{t:'Résistance d’appoint',h:`<p><b>Mesure.</b> Appoint consigné, mesurer chaque élément à l’ohmmètre.</p>
+<p><b>Valeur attendue.</b> R = U² / P. Exemples : 1 kW en 230 V ≈ 53 Ω ; 3 kW ≈ 17,6 Ω. La résistance est un peu plus basse à froid.</p>
+<p><b>Lecture.</b> Valeur infinie : élément coupé. Valeur très basse : court-circuit.</p>
+<p><b>Différentiel qui déclenche.</b> La valeur ohmique ne révèle pas une fuite à la terre : mesurer aussi l’isolement de la résistance par rapport à la masse (mégohmmètre 500 V, appoint consigné) et le saisir au point « Isolement de la résistance d’appoint ».</p>`},
+M8:{t:'Continuité de terre',h:`<p><b>Mesure.</b> Installation consignée, ohmmètre de continuité (courant d’au moins 200 mA) entre chaque masse (unité extérieure, module, ballon) et la borne de terre, puis jusqu’à la barrette de terre du tableau.</p>
+<p><b>Lecture.</b> Continuité : quelques dixièmes d’ohm (indicatif). Appareil : courant d’essai ≥ 200 mA (IEC 61557-4). Prise de terre : RA × IΔn ≤ 50 V (NF C 15-100). En habitation, avec le disjoncteur de branchement de 500 mA, RA ≤ 100 Ω.</p>`},
+M9:{t:'Isolement du compresseur',h:`<p><b>Préparation.</b> Appareil consigné, condensateurs du variateur déchargés. <b>Débrancher U, V et W côté variateur</b>, sinon l’électronique est détruite.</p>
+<p><b>Mesure.</b> Mégohmmètre 500 V continu, entre chaque phase et la carcasse. Saisir la valeur la plus faible.</p>
+<p><b>Lecture.</b> ≥ 1 MΩ ou valeur constructeur : correct. Valeur faible après un long arrêt par temps froid : du fluide a pu migrer dans le carter ; faire tourner, puis remesurer avant de conclure. L’évolution par rapport à N-1 compte plus que la valeur seule.</p>`},
+M11:{t:'Régulation par pièce ou par zone',h:`<p><b>Ce que l’on vérifie.</b> La présence d’une régulation automatique de la température par pièce, ou par zone si cela se justifie, programmable au pas horaire (confort, réduit, hors gel, arrêt). L’arrêté du 24/07/2020 demande d’en vérifier la présence et le fonctionnement lors de l’entretien.</p>
+<p><b>Comment la reconnaître.</b></p>
+<ul><li><b>Par pièce</b> : robinets thermostatiques sur les radiateurs, thermostats ou têtes motorisées par pièce (plancher).</li><li><b>Par zone</b> : une sonde ou un thermostat d’ambiance par zone, raccordé à la PAC ou à la vanne de zone.</li><li><b>Centrale seule</b> : la PAC suit sa loi d’eau sans aucune mesure d’ambiance.</li><li><b>Absente</b> : ni loi d’eau réglée, ni thermostat.</li></ul>
+<p><b>Ce que l’on conseille.</b> Une régulation par pièce, ou par zone si la configuration le justifie (Code de l’énergie R241-31-1, issu du décret 2023-444 ; échéance reportée au 1/1/2030 pour les bâtiments existants). C’est un <b>conseil</b> au sens de l’annexe 2 de l’arrêté, pas une prescription : il n’y a donc pas de statut « hors tolérance ».</p>`},
+M13:{t:'Conductivité de l’eau du circuit',h:`<p><b>Ce que c’est.</b> La conductivité mesure la minéralisation de l’eau, c’est-à-dire la quantité de sels dissous.</p>
+<p><b>Pourquoi la mesurer.</b> Une conductivité élevée favorise la corrosion des métaux du circuit (l’eau conduit mieux les courants de corrosion).</p>
+<p><b>Comment.</b> Prélever au robinet de vidange ou au purgeur, après un court écoulement pour ne pas mesurer l’eau stagnante. Mesurer avec un conductimètre de poche compensé en température ; rincer la sonde avant et après.</p>
+<p><b>Références.</b> AFPAC (guide « Les pompes à chaleur et la qualité de l’eau », 2024) : moins de 800 µS/cm. VDI 2035 : au plus 100 µS/cm en exploitation pauvre en sel, 1 500 µS/cm en exploitation saline.</p>
+<p><b>Eau glycolée.</b> L’antigel modifie la conductivité : interpréter selon la fiche technique du fluide.</p>`},
+M14:{t:'Inhibiteur : contrôle du dosage',h:`<p><b>Identifier le produit.</b> Étiquette sur le circuit, carnet d’entretien, facture de mise en service.</p>
+<p><b>Mesurer.</b> Avec le kit de test du fabricant du produit (bandelettes ou réactif colorimétrique). Les inhibiteurs à base de molybdate se dosent avec un test molybdate.</p>
+<p><b>Comparer</b> à la plage indiquée par le fabricant du produit.</p>
+<p><b>Sans kit.</b> Choisir « Non vérifié » (pas de statut automatique).</p>
+<p><b>Indices indirects.</b> pH hors plage, boues ou magnétite au pot à boues : traitement probablement épuisé.</p>`},
+M15:{t:'Thermostat de sécurité du plancher : test de coupure',h:`<ol><li>Relever la consigne de réglage du thermostat et la saisir (« Réglage relevé ») ; la comparer à la notice ou à l’étude.</li>
+<li>En fonctionnement, abaisser la consigne sous la température de départ mesurée : le circulateur de la zone doit s’arrêter, ou la PAC doit afficher le défaut prévu par le câblage.</li>
+<li>Remettre la consigne d’origine et vérifier la reprise du chauffage.</li>
+<li>Variante : simuler l’ouverture du contact, si le câblage le permet.</li>
+<li><b>Ne jamais shunter le thermostat.</b></li></ol>`},
+M12:{t:'Groupe de sécurité et soupape : manœuvrer ou non',h:`<p><b>Ce que demandent les constructeurs.</b> Les notices de chauffe-eau demandent à l’usager de manœuvrer régulièrement le groupe de sécurité (par exemple une fois par mois) pour éviter qu’il ne s’entartre.</p>
+<p><b>Le risque.</b> Un organe entartré ou chargé de limaille peut ne plus se refermer après manœuvre : il fuit ensuite en permanence. La décision de manœuvrer revient au technicien.</p>
+<p><b>Avant de manœuvrer un organe ancien.</b> Prévoir un organe de rechange (groupe de sécurité, soupape 3 bar) et de quoi couper l’eau.</p>
+<p><b>Ne pas confondre.</b> Pendant la chauffe, une goutte au groupe de sécurité est normale (dilatation de l’eau). Une fuite permanente hors chauffe ne l’est pas.</p>
+<p><b>Saisie.</b> Noter l’état constaté ; la manœuvre est facultative. « Manœuvré, fuit depuis » met le point hors tolérance.</p>`},
+M10:{t:'Différentiel et appoint : comment savoir',h:`<p><b>Déclenchements du différentiel.</b> La PAC ne les compte pas directement. On les repère par recoupement :</p>
+<ul><li><b>Le client</b> : PAC à réarmer, différentiel retrouvé baissé, maison froide au réveil.</li><li><b>La régulation</b> : date et heure perdues ou remises à zéro (sur beaucoup de modèles, l’horloge se dérègle après une coupure), défauts de communication ou d’alimentation dans l’historique horodaté.</li><li><b>Le tableau</b> : différentiel dédié à la PAC, test au bouton.</li></ul>
+<p>Plusieurs coupures rapprochées orientent vers un défaut d’isolement : compresseur, résistance d’appoint, câble ou bornier de l’unité extérieure exposé à l’humidité.</p>
+<p><b>Sollicitation de l’appoint.</b></p>
+<ul><li><b>Compteurs de la régulation</b> : selon les modèles, énergie consommée par l’appoint (kWh) et énergie totale, ou heures de fonctionnement de la résistance. Saisir les deux valeurs de même nature : électricité de l’appoint et électricité totale (PAC + appoint) ; pour une chaudière en relève, chaleur de la chaudière et chaleur totale. L’app calcule la part de l’appoint.</li><li><b>Sans compteur</b> : sous-compteur au tableau, ou indices client (factures en forte hausse par grand froid).</li><li><b>Normal</b> : un peu d’appoint pour le cycle anti-légionellose ou par grand froid.</li></ul>
+<p><b>Lecture indicative.</b> Au-delà d’environ 10 % de la consommation en climat doux, chercher : point de bivalence trop haut, temporisation d’appoint trop courte, loi d’eau trop haute, dégivrages longs, PAC sous-dimensionnée. La part normale dépend du dimensionnement et du climat : comparer surtout à N-1.</p>`}
+};
+
+/* ---------- Configuration ---------- */
+const V=k=>S.v[k];
+const two=()=>V('nz')!=='1 zone';
+const mix=n=>V('c'+n)?V('c'+n)==='Mélangé':n===1;
+const em=n=>V('e'+n)||'';
+const isFloor=n=>em(n)?em(n)==='Plancher chauffant':n===1;
+const zl=n=>'zone '+n+(em(n)?' ('+em(n).toLowerCase()+')':'');
+const anyFloor=()=>isFloor(1)||(two()&&isFloor(2));
+const anyMix=()=>mix(1)||(two()&&mix(2));
+const ecsOn=()=>V('ecs')!=='Pas d’ECS par la PAC';
+const elec=()=>!V('appt')||V('appt')==='Résistance électrique';
+const appOn=()=>V('appt')!=='Aucun';
+const dtRule=n=>v=>isFloor(n)?band(3,7,2,10)(v):band(4,10,3,12)(v);
+const dtRef=n=>isFloor(n)?'≈ 5 K (plancher)':'5 à 10 K (radiateurs, ventilo-convecteurs)';
+const BRANDS=['Atlantic','Bosch / Elm Leblanc','Daikin','De Dietrich','Hitachi','LG','Mitsubishi Electric','Panasonic','Saunier Duval','Samsung','Thermor','Toshiba','Vaillant','Viessmann','Autre'];
+const EMIT=['Plancher chauffant','Radiateurs','Radiateurs basse température','Ventilo-convecteurs'];
+const OK3=(a,b,c)=>[[a,'C'],[b,'S'],[c,'H']];
+const zoneItems=n=>[
+ {id:'cz'+n,t:'choice',l:()=>'Circulateur '+zl(n),m:'M4',o:OK3('OK','Bruyant','À l’arrêt / bloqué'),show:n===2?two:null},
+ {id:'td'+n,t:'num',l:()=>'T départ '+zl(n)+(mix(n)?' (après vanne mélangeuse)':''),u:'°C',m:'M4',ns:1,show:n===2?two:null},
+ {id:'tr'+n,t:'num',l:()=>'T retour '+zl(n),u:'°C',m:'M4',ns:1,show:n===2?two:null},
+ {id:'dz'+n,t:'calc',l:()=>'ΔT '+zl(n),u:'K',m:'M4',n1:1,ref:()=>dtRef(n),rule:v=>dtRule(n)(v),show:n===2?two:null}];
+
+const SEC=[
+{id:'id',n:'Identification et configuration',c:'Id',d:'La configuration adapte la check-list : seuls les points utiles à cette installation s’affichent ensuite. Utilisez une référence plutôt que le nom du client.',items:[
+ {g:'Intervention'},
+ {id:'mode',t:'choice',l:'Type de visite',o:['Entretien annuel','Complet'],ns:1,aide:'Entretien annuel : points essentiels ; un point masqué revient dès qu’un symptôme ou une saisie le justifie. Complet : tous les points.'},
+ {id:'ref',t:'text',l:'Référence d’intervention',ns:1},
+ {id:'date',t:'date',l:'Date',ns:1},
+ {id:'tech',t:'text',l:'Technicien',ns:1},
+ {id:'site',t:'text',l:'Site (commune)',ns:1},
+ {g:'Machine'},
+ {id:'mq',t:'choice',sel:1,l:'Marque',o:BRANDS,ns:1},
+ {id:'mod',t:'text',l:'Modèle',ns:1},
+ {id:'ser',t:'text',l:'Numéro de série',ns:1},
+ {id:'typ',t:'choice',sel:1,l:'Type de PAC',o:['Split (bibloc)','Monobloc','Hybride (PAC + chaudière)'],ns:1},
+ {id:'fl',t:'choice',sel:1,l:'Fluide frigorigène',o:['R32','R410A','R290','R134a','R407C','Autre'],ns:1,ref:'Calcul automatique de Tc et Te : R32, R410A, R290, R134a, R407C (R407C : Te et pincement au point de rosée, Tc au point de bulle affichée pour le sous-refroidissement)'},
+ {id:'det',t:'choice',sel:1,l:'Détendeur',o:['Électronique','Thermostatique','Capillaire / orifice'],ns:1},
+ {id:'chg',t:'num',l:'Charge en fluide',u:'kg',ns:1},
+ {id:'teq',t:'calc',l:'Tonnage équivalent CO₂',u:'t',ns:1,ref:'≥ 5 t : contrôle d’étanchéité tous les 12 mois (24 avec détection) ; exempté si hermétiquement scellé et < 10 t (Règl. (UE) 2024/573, art. 5)'},
+ {id:'her',t:'choice',l:'Étiqueté « hermétiquement scellé »',o:['Non','Oui'],ns:1,show:()=>V('typ')==='Monobloc'},
+ {id:'pw',t:'num',l:'Puissance nominale',u:'kW',ns:1},
+ {id:'ali',t:'choice',l:'Alimentation électrique',o:['Monophasé','Triphasé'],ns:1},
+ {id:'rev',t:'choice',l:'Usage',o:['Chauffage seul','Réversible'],ns:1},
+ {g:'Données constructeur (facultatif, la notice prime)',bn:'mod'},
+ {id:'ksh',t:'range',l:'Surchauffe',u:'K',ns:1},
+ {id:'ksr',t:'range',l:'Sous-refroidissement',u:'K',ns:1},
+ {id:'ktrf',t:'num',l:'Protection de refoulement',u:'°C',ns:1},
+ {id:'kdeb',t:'num',l:'Débit minimal',u:'l/h',ns:1,ref:'Ex. Daikin : 12 l/min, soit 720 l/h, en dégivrage ou avec l’appoint'},
+ {id:'kdt',t:'range',l:'ΔT nominal',u:'K',ns:1,ref:'Alimente le statut du ΔT primaire'},
+ {g:'Hydraulique et émetteurs'},
+ {id:'nz',t:'choice',l:'Nombre de zones',o:['1 zone','2 zones'],ns:1},
+ {id:'e1',t:'choice',sel:1,l:'Émetteurs zone 1',o:EMIT,ns:1},
+ {id:'c1',t:'choice',l:'Circuit zone 1',o:['Direct','Mélangé'],ns:1},
+ {id:'e2',t:'choice',sel:1,l:'Émetteurs zone 2',o:EMIT,ns:1,show:two},
+ {id:'c2',t:'choice',l:'Circuit zone 2',o:['Direct','Mélangé'],ns:1,show:two},
+ {id:'tamp',t:'choice',sel:1,l:'Ballon tampon ou découplage',o:['Aucun','Ballon tampon','Bouteille de découplage'],ns:1},
+ {id:'alu',t:'choice',l:'Aluminium dans le circuit (échangeur, émetteurs)',o:['Non','Oui','Inconnu'],ns:1},
+ {id:'gly',t:'choice',sel:1,l:'Fluide du circuit primaire',o:['Eau','MPG 20 %','MPG 30 %','MPG 40 %'],ns:1,ref:'Monopropylène glycol : coefficient de puissance corrigé (CoolProp) [indicatif] ; concentration à contrôler selon la notice'},
+ {g:'ECS et appoint'},
+ {id:'ecs',t:'choice',sel:1,l:'Production d’ECS',o:['Ballon intégré au module','Ballon séparé','Pas d’ECS par la PAC'],ns:1},
+ {id:'ano',t:'choice',sel:1,l:'Protection du ballon',o:['Anode magnésium','Anode à courant imposé (ACI)','Sans anode (inox)'],ns:1,show:ecsOn},
+ {id:'appt',t:'choice',sel:1,l:'Appoint',o:['Résistance électrique','Chaudière en relève','Aucun'],ns:1}]},
+{id:'A',n:'Diagnostic d’entrée',c:'A',d:'Avant toute intervention : lire la machine et écouter le client.',items:[
+ {id:'def',t:'choice',l:'Défauts mémorisés',o:OK3('Aucun','Ponctuel','Récurrent')},
+ {id:'defc',t:'text',l:'Codes relevés',ph:'ex. E7 ×3, H5 ×1',ns:1},
+ {id:'hrs',t:'num',l:'Heures de fonctionnement du compresseur',u:'h',n1:1,ns:1},
+ {id:'dem',t:'num',l:'Démarrages du compresseur',n1:1,ns:1},
+ {id:'rat',t:'calc',l:'Démarrages par heure',d:2,n1:1,ref:'Alerte à partir de 2 démarrages par heure [indicatif] ; comparer à N-1 (en hausse = cycles courts)'},
+ {id:'ddr',t:'choice',l:'Déclenchements du différentiel depuis la dernière visite',m:'M10',o:OK3('Aucun','Un','Plusieurs'),ref:'Client, horloge de la régulation, historique des défauts'},
+ {id:'app',t:'ratio',u:'%',l:()=>V('appt')==='Chaudière en relève'?'Part de la chaudière en relève':'Part de l’appoint électrique',m:'M10',n1:1,show:appOn,ref:()=>V('appt')==='Chaudière en relève'?'Chaleur fournie par la chaudière / chaleur totale (PAC + chaudière) ; hybride : part fixée par le pilotage, pas de statut automatique ; comparer à N-1':'Électricité de l’appoint / électricité totale (PAC + appoint) ; ≤ 10 % en climat doux ; comparer à N-1'},
+ {id:'plt',t:'tags',l:'Plaintes du client',o:['Aucune','Pas assez chaud','Trop chaud','ECS insuffisante','Bruit','Arrêts / défauts','Consommation élevée'],ns:1},
+ {id:'text',t:'num',l:'Température extérieure',u:'°C',m:'M1',ns:1,ref:'Condition du relevé'},
+ {id:'frq',t:'num',l:'Fréquence du compresseur',u:'Hz',m:'M1',ns:1,ref:'Condition du relevé'},
+ {g:'Historique de la machine'},
+ {id:'msv',t:'date',l:'Date de mise en service',ns:1},
+ {id:'der',t:'date',l:'Date du dernier entretien',ns:1,ref:'Entretien au plus tous les 2 ans (C. env. art. R224-44-3)'}]},
+{id:'B',n:'Hydraulique',c:'B',d:'Encrassement et débit : la première source de dysfonctionnement côté eau.',items:[
+ {id:'pf',t:'num',l:'Pression du circuit à froid',u:'bar',n1:1,ax:'Appoint d’eau effectué',ref:()=>{const h=num('vas_h'),lo=pfMin(),hi=pfMax();if(lo>2.5)return 'Hauteur statique élevée : vérifier le tarage de la soupape et le vase';return (h==null?'1 à 2 bar (saisir la hauteur H au point vase pour affiner)':`${fmt(lo,1)} à ${fmt(hi,1)} bar (minimum H/10 + 0,5 bar, Buildwise ; maximum 2,5 bar sous la soupape de 3 bar)`)+' ; bande « à surveiller » [indicatif]'},
+   rule:v=>{const lo=pfMin(),hi=pfMax();if(lo>2.5)return 'S';return v>=lo&&v<=hi?'C':v>=lo-.2&&v<=2.5?'S':'H'}},
+ {id:'pur',t:'choice',l:'Purge d’air (purgeurs fonctionnels et accessibles)',o:[['Faite','C'],['Air persistant','S'],['Purgeur inaccessible','S']]},
+ {id:'fue',t:'choice',l:'Fuites d’eau visibles (raccords, soupape, purgeurs, échangeur)',o:OK3('Aucune','Suintement','Fuite')},
+ {id:'pot',t:'choice',l:'Pot à boues ou filtre de boucle nettoyé : état',o:OK3('Propre','Boues','Magnétite')},
+ {id:'glc',t:'num',l:'Concentration en glycol mesurée',u:'%',n1:1,show:()=>!!V('gly')&&V('gly')!=='Eau',ref:'Selon la notice (ex. Atlantic : MPG 30 à 40 %, contrôle annuel) ; statut à choisir'},
+ {id:'uin',t:'choice',l:'Module intérieur : nettoyage',o:[['Propre','C'],['Nettoyé','C'],['À reprendre','S']]},
+ {g:'Vase d’expansion'},
+ {id:'vas',t:'vase',l:'Vase d’expansion (côté eau à 0 bar)',ax:'Regonflé à la cible',ref:'Pression de gonflage contrôlée à chaque entretien (arrêté du 24/07/2020, annexe 1)'},
+ {g:'Circuit primaire'},
+ {id:'tdp',t:'num',l:'T départ primaire (sortie échangeur, avant appoint)',u:'°C',m:'M3',ns:1},
+ {id:'trp',t:'num',l:'T retour primaire',u:'°C',m:'M3',ns:1},
+ {id:'dtp',t:'calc',l:'ΔT primaire',u:'K',m:'M3',n1:1,ref:()=>{const a=num('kdt_a'),b=num('kdt_b');return a!=null&&b!=null?`ΔT nominal constructeur ${fmt(a)} à ${fmt(b)} K (prime ; hors plage = à surveiller)`:'≈ 5 K (3 à 8 K)'},rule:v=>{const a=num('kdt_a'),b=num('kdt_b');return a!=null&&b!=null?(v>=a&&v<=b?'C':'S'):band(3,8,2,10)(v)}},
+ {id:'deb',t:'num',l:'Débit primaire (si affiché)',u:'l/h',m:'M3',n1:1,ref:()=>num('kdeb')!=null?`≥ ${fmt(num('kdeb'),0)} l/h (débit minimal constructeur)`:'Débit nominal et débit minimal du constructeur (Identification)',rule:v=>{const m=num('kdeb');return m==null?null:v>=m?'C':'H'}},
+ {id:'pth',t:'calc',l:'Puissance thermique',u:'kW',m:'M3',ns:1,ref:()=>`${fmt(kGly(),3)} × débit (m³/h) × ΔT`+(kGly()!==1.163?' (eau glycolée, coefficient [indicatif])':'')},
+ {id:'pel',t:'num',l:'Puissance électrique absorbée (si mesurée)',u:'kW',ns:1},
+ {id:'cop',t:'calc',l:'COP instantané',d:2,n1:1,ref:'Fiche technique aux mêmes conditions'},
+ {id:'cpp',t:'choice',l:'Circulateur primaire (s’il est distinct)',m:'M4',o:[['OK','C'],['Bruyant','S'],['À l’arrêt / bloqué','H'],['Non distinct','C']]},
+ {g:'Zone 1'},...zoneItems(1),
+ {g:'Zone 2',show:two},...zoneItems(2),
+ {g:'Réseaux hors volume chauffé'},
+ {id:'isol',t:'choice',l:'Calorifuge des réseaux hors volume chauffé (le cas échéant)',o:[['OK','C'],['À reprendre','S'],['Sans objet','C']]}]},
+{id:'C',n:'Circuit frigorifique',c:'C',d:'En régime stable, hors dégivrage. Valeurs lues au manifold ou dans le menu de service.',items:[
+ {g:'Haute pression'},
+ {id:'hp',t:'num',l:'HP (pression relative)',u:'bar',m:'M1',n1:1,ns:1,ref:()=>V('typ')==='Monobloc'?'Monobloc : lecture au menu de service (circuit scellé)':''},
+ {id:'tcs',t:'choice',l:'Source de Tc',m:'M2',o:['Calcul depuis la HP','Lue au manifold'],ns:1},
+ {id:'tci',t:'num',l:'Tc lue au manifold ou au menu de service',u:'°C',m:'M2',ns:1,show:()=>V('tcs')==='Lue au manifold'},
+ {id:'tc',t:'calc',l:'Tc (température de condensation)',u:'°C',m:'M2',ns:1,ref:'Table du constructeur'},
+ {id:'pin',t:'calc',l:'Pincement condenseur (Tc − T départ primaire)',u:'K',m:'M2',n1:1,ref:'2 à 5 K',rule:v=>v<0?'H':v<=5?'C':v<=7?'S':'H'},
+ {g:'Basse pression'},
+ {id:'bp',t:'num',l:'BP (pression relative)',u:'bar',m:'M1',n1:1,ns:1},
+ {id:'tes',t:'choice',l:'Source de Te',m:'M2',o:['Calcul depuis la BP','Lue au manifold'],ns:1},
+ {id:'tei',t:'num',l:'Te lue au manifold ou au menu de service',u:'°C',ns:1,show:()=>V('tes')==='Lue au manifold'},
+ {id:'te',t:'calc',l:'Te (température d’évaporation)',u:'°C',ns:1,ref:'≈ T air extérieur − 6 à 12 K'},
+ {g:'Fonctionnement'},
+ {id:'sr',t:'num',l:'Sous-refroidissement',u:'K',m:'M1',n1:1,ref:()=>{const a=num('ksr_a'),b=num('ksr_b');return a!=null&&b!=null?`Plage constructeur ${fmt(a)} à ${fmt(b)} K (prime ; hors plage = à surveiller)`:'3 à 10 K [indicatif] (ex. Atlantic : 5 à 10 K) ; la notice prime : saisir la plage constructeur (Identification)'},
+   rule:v=>{const a=num('ksr_a'),b=num('ksr_b');return a!=null&&b!=null?(v>=a&&v<=b?'C':'S'):band(3,10,1,12)(v)}},
+ {id:'sh',t:'num',l:'Surchauffe à l’aspiration',u:'K',m:'M1',n1:1,ref:()=>{if(V('det')==='Électronique')return 'Détendeur électronique : surchauffe régulée par la machine, peu discriminante ; aucun statut automatique, le choisir à la main';const a=num('ksh_a'),b=num('ksh_b');return a!=null&&b!=null?`Plage constructeur ${fmt(a)} à ${fmt(b)} K (prime ; hors plage = à surveiller)`:'0 à 8 K [indicatif] (ex. Atlantic : 0 à 5 K) ; la notice prime : saisir la plage constructeur (Identification)'},
+   rule:v=>{if(V('det')==='Électronique')return null;const a=num('ksh_a'),b=num('ksh_b');return a!=null&&b!=null?(v>=a&&v<=b?'C':'S'):band(0,8,0,12)(v)}},
+ {id:'trf',t:'num',l:'Température de refoulement',u:'°C',m:'M1',n1:1,ref:()=>{const p=trfProt();return `≤ ${p-10} °C conforme ; à surveiller jusqu’à ${p} °C ; au-delà hors tolérance. Protection ${num('ktrf')!=null?'constructeur saisie (Identification)':'par défaut [indicatif] (ex. Mitsubishi : R32 110 °C, R410A 115 °C pendant 5 min)'} ; la notice prime`},
+   rule:v=>{const p=trfProt();return v<=p-10?'C':v<=p?'S':'H'}},
+ {id:'dsh',t:'calc',l:'Surchauffe au refoulement (refoulement − Tc)',u:'K',ns:1,ref:'Information, sans seuil validé'},
+ {id:'ic',t:'num',l:'Intensité du compresseur',u:'A',n1:1,ref:'Table du constructeur à la fréquence relevée'},
+ {id:'fui',t:'choice',l:'Fuite de fluide frigorigène (détecteur : raccords, vannes, Schrader)',o:OK3('Aucune fuite','Trace d’huile','Fuite détectée')},
+ {id:'voy',t:'choice',l:'Voyant de liquide (le cas échéant)',o:[['Plein','C'],['Bulles','S'],['Pas de voyant','C']]}]},
+{id:'D',n:'Unité extérieure',c:'D',d:'Échangeur à air, condensats, ventilation.',items:[
+ {id:'bat',t:'choice',l:'Batterie',o:[['Propre','C'],['Nettoyée','C'],['Endommagée','H']]},
+ {id:'cdz',t:'choice',l:'Bac et évacuation des condensats',o:[['Libres','C'],['Débouchés','C'],['Pris en glace','H']]},
+ {id:'ven',t:'choice',l:'Ventilateur et fixations',o:OK3('OK','Jeu ou bruit','Défaut')},
+ {id:'dgv',t:'choice',l:'Dégivrage (observé ou historique de la régulation)',o:[['Normal','C'],['Fréquent','S'],['Long','S'],'Non observé'],ref:'Vérification du dégivrage (AQC, fiche pathologie G.05)'}]},
+{id:'E',n:'Électricité et régulation',c:'E',d:'Serrages, cohérence des sondes, lois d’eau.',items:[
+ {id:'bor',t:'choice',l:'Borniers de puissance',o:[['OK','C'],['Resserrés','C'],['Trace d’échauffement','H']]},
+ {g:'Alimentation et fonctions'},
+ {id:'u0',t:'num',l:()=>'Tension au repos'+(V('ali')==='Triphasé'?' (entre phases)':''),u:'V',n1:1,ref:()=>V('ali')?(V('ali')==='Triphasé'?'400':'230')+' V ± 10 % (AQC, fiche E.10)':'230 ou 400 V ± 10 % : choisir l’alimentation (Identification)',rule:v=>{const n=V('ali')==='Triphasé'?400:230;return Math.abs(v-n)<=.1*n?'C':'H'}},
+ {id:'u1',t:'num',l:()=>'Tension compresseur en marche'+(V('ali')==='Triphasé'?' (entre phases)':''),u:'V',n1:1,ref:()=>V('ali')?(V('ali')==='Triphasé'?'400':'230')+' V ± 10 % (AQC, fiche E.10)':'230 ou 400 V ± 10 % : choisir l’alimentation (Identification)',rule:v=>{const n=V('ali')==='Triphasé'?400:230;return Math.abs(v-n)<=.1*n?'C':'H'}},
+ {id:'apc',t:'choice',l:()=>V('appt')==='Chaudière en relève'?'Enclenchement de la chaudière en relève testé':'Enclenchement de l’appoint testé',o:[['OK','C'],['Ne s’enclenche pas','H']],show:appOn},
+ {id:'inv',t:'choice',l:'Inversion de cycle testée (si possible)',o:[['OK','C'],['Défaut','H'],'Non testable'],show:()=>V('rev')==='Réversible'},
+ {g:'Sondes'},
+ {id:'sx',t:'pair',l:'Sonde extérieure',m:'M5',ref:'Écart ≤ 2 K'},
+ {id:'sd1',t:'pair',l:()=>'Sonde de départ '+zl(1),m:'M5',ref:'Écart ≤ 2 K'},
+ {id:'sd2',t:'pair',l:()=>'Sonde de départ '+zl(2),m:'M5',ref:'Écart ≤ 2 K',show:()=>two()&&mix(2)},
+ {id:'sb',t:'pair',l:'Sonde du ballon (doigt de gant)',m:'M5',ref:'Écart ≤ 2 K',show:ecsOn},
+ {g:'Lois d’eau et confort'},
+ {id:'lw1',t:'law',l:()=>'Loi d’eau '+zl(1),m:'M6',ax:'Réglage modifié',ref:'Confort à ± 1 °C de la consigne'},
+ {id:'lw2',t:'law',l:()=>'Loi d’eau '+zl(2),m:'M6',ax:'Réglage modifié',ref:'Confort à ± 1 °C de la consigne',show:two},
+ {g:'Régulation et programmation'},
+ {id:'reg',t:'choice',l:'Régulation automatique par pièce ou par zone',m:'M11',o:[['Par pièce (robinets thermostatiques ou thermostats par pièce)','C'],['Par zone (sonde d’ambiance par zone)','C'],['Centrale seule (loi d’eau, sans sonde d’ambiance)','S'],['Absente','S']],ref:'Arrêté du 24/07/2020, annexe 1 : présence à vérifier. Code de l’énergie R241-31-1 (décret 2023-444) : régulation automatique par pièce, ou par zone si justifié, au pas horaire ; échéance reportée au 1/1/2030 pour les bâtiments existants.'},
+ {id:'prg',t:'choice',l:'Programmation horaire cohérente avec les usages',o:[['Cohérente','C'],['À ajuster','S'],['Sans programmation','S']]},
+ {id:'rbt',t:'choice',l:'Robinets thermostatiques : position et fonctionnement (le cas échéant)',o:[['OK','C'],['Bloqués ou mal positionnés','S'],['Pas de robinets','C']]}]},
+{id:'F',n:'ECS et sécurité',c:'F',d:'Eau chaude sanitaire et organes de sécurité.',items:[
+ {id:'gs',t:'choice',l:'Groupe de sécurité : état',m:'M12',o:OK3('Pas d’écoulement anormal','Goutte-à-goutte permanent hors chauffe','Bloqué ou corrodé'),man:['Non manœuvré (risque de fuite : calcaire ou limaille)','Manœuvré, refermé correctement','Manœuvré, fuit depuis'],show:ecsOn,ref:'Contrôle visuel ; manœuvre facultative, à l’appréciation du technicien (M12)'},
+ {id:'ecs_c',t:'num',l:'Consigne ECS',u:'°C',ax:'Consigne modifiée',ref:'≥ 55 °C conseillé ; obligatoire en permanence si stockage ≥ 400 L (arrêté du 23/06/1978 mod., art. 36)',rule:v=>v>=55?'C':v>=50?'S':'H',show:ecsOn},
+ {id:'leg',t:'choice',l:'Cycle anti-légionellose (60 °C pendant 1 h, ou 65 °C 4 min, ou 70 °C 2 min)',o:OK3('Programmé','Réactivé','Absent'),show:ecsOn,ref:'Arrêté du 23/06/1978 mod., annexe 1'},
+ {id:'mit',t:'choice',l:'ECS limitée à 50 °C aux points de puisage de la salle de bains',o:OK3('Mitigeur ou limiteur OK','Non vérifiable','Absent'),show:ecsOn,ref:'Arrêté du 23/06/1978 mod., art. 36 (pièces destinées à la toilette)'}]},
+{id:'G',n:'Clôture',c:'G',d:'Remise en service et traçabilité.',items:[
+ {id:'bas',t:'choice',l:'Basculement chauffage ↔ ECS',o:[['OK','C'],['Défaut','H']],show:ecsOn},
+ {id:'act',t:'choice',l:'Défaut actif en fin de visite',o:[['Aucun','C'],['Défaut actif','H']]},
+ {id:'cap',t:'choice',l:'Capots, bouchons et isolants',o:[['Remis en place','C'],['À reprendre','S']]},
+ {id:'cet',t:'choice',l:'Contrôle d’étanchéité réglementaire',o:[['Fait','C'],['Non requis','C'],['À faire','H']],ref:()=>{const t=CALC.teq();return t==null?'Obligatoire si ≥ 5 t éq. CO₂ (hermétiquement scellé : ≥ 10 t)':cetReq()?'Obligatoire ici ('+fmt(t,2)+' t éq. CO₂ ; tous les 12 mois, 24 avec détection)':'Non requis ici ('+fmt(t,2)+' t éq. CO₂'+(t>=5?', hermétiquement scellé et < 10 t':'')+')'}},
+ {id:'fin',t:'choice',l:'Fiche d’intervention (charge, récupération ou ouverture du circuit)',o:[['Établie','C'],['Sans objet','C'],['À établir','H']],ref:'Obligatoire pour toute manipulation de fluide, sans seuil de charge (C. env. art. R543-82)'},
+ {id:'att',t:'choice',l:'Attestation d’entretien',o:[['Remise','C'],['À envoyer','S']]},
+ {id:'car',t:'choice',l:'Carnet d’entretien',o:[['À jour','C'],['À compléter','S']]},
+ {id:'mes',t:'tags',l:'Appareils de mesure',o:()=>{const L=parc().items.map(parcLab),cur=Array.isArray(V('mes'))?V('mes'):[];return L.concat(cur.filter(x=>!L.includes(x)))},nt:1,add:'mes',ns:1},
+ {id:'actp',t:'prop',k:'act',l:'Actions effectuées',ns:1},
+ {id:'cnsp',t:'prop',k:'cns',l:'Conseils donnés au client',ns:1},
+ {id:'trv',t:'prop',k:'trv',l:'Travaux à prévoir',ns:1}]},
+{id:'P',n:'Contrôles approfondis',c:'+',d:'À faire quand un déclencheur est actif (en rouge) ou selon la rotation.',items:[
+ {id:'res',t:'resist',l:'Résistance d’appoint',m:'M7',show:elec,trig:'Appoint très sollicité ou différentiel déclenché',when:()=>['Un','Plusieurs'].includes(V('ddr'))||['S','H'].includes(eff('app'))},
+ {id:'isr',t:'num',l:'Isolement de la résistance d’appoint (élément / masse)',u:'MΩ',m:'M7',n1:1,show:elec,ref:'≥ 1 MΩ sous 500 V (IEC 60364-6, tab. 6A) ou valeur constructeur',rule:v=>v>=1?'C':v>=.5?'S':'H',trig:'Différentiel déclenché',when:()=>['Un','Plusieurs'].includes(V('ddr'))},
+ {id:'ohm',t:'choice',l:'Sonde contrôlée à l’ohmmètre',m:'M5',o:[['Conforme à la table','C'],['Hors table','H']],trig:'Écart de sonde > 2 K',when:()=>['sx','sd1','sd2','sb'].some(k=>vis(IT[k])&&Math.abs(val(k)??0)>2)},
+ {id:'iso',t:'num',l:'Isolement du compresseur (phase la plus faible)',u:'MΩ',m:'M9',n1:1,ref:'≥ 1 MΩ ou valeur constructeur',rule:v=>v>=1?'C':v>=.5?'S':'H',trig:'Différentiel déclenché, intensité anormale ; sinon tous les 3 à 5 ans [indicatif]',when:()=>['Un','Plusieurs'].includes(V('ddr'))||eff('ic')==='H'},
+ {id:'ter',t:'num',l:'Continuité de terre (masse la plus défavorable)',u:'Ω',m:'M8',ref:'Quelques dixièmes d’ohm',rule:v=>v<=.5?'C':v<=2?'S':'H',trig:'Tous les 3 à 5 ans [indicatif], ou après une modification'},
+ {id:'sou',t:'choice',l:'Soupape de sécurité 3 bar (circuit de chauffage) : état',m:'M12',o:OK3('Pas d’écoulement','Goutte-à-goutte permanent','Bloquée ou corrodée'),man:['Non manœuvrée (risque de fuite : calcaire ou limaille)','Manœuvrée, refermée correctement','Manœuvrée, fuit depuis'],ref:'Contrôle visuel ; manœuvre facultative, à l’appréciation du technicien (M12)',trig:'Pression hors plage ou en baisse',when:()=>['S','H'].includes(eff('pf'))},
+ {id:'ph',t:'num',l:'pH de l’eau du circuit',n1:1,ref:()=>V('alu')==='Oui'?'8,2 à 9,0 avec aluminium (VDI 2035) ; bande « à surveiller » 7,5 à 9,5 [indicatif] ; la notice prime':'8,2 à 10,0 (VDI 2035) ; bande « à surveiller » 7,5 à 10,5 [indicatif] ; la notice prime'+(V('alu')==='Inconnu'||!V('alu')?' (aluminium : 8,2 à 9,0)':''),
+   rule:v=>V('alu')==='Oui'?band(8.2,9,7.5,9.5)(v):band(8.2,10,7.5,10.5)(v),trig:'Pot à boues chargé ou pincement > 5 K',when:()=>['Boues','Magnétite'].includes(V('pot'))||(val('pin')??0)>5},
+ {id:'cnd',t:'num',l:'Conductivité de l’eau du circuit',u:'µS/cm',m:'M13',n1:1,ref:'< 800 µS/cm (AFPAC, 2024) ; VDI 2035 : ≤ 100 pauvre en sel, ≤ 1 500 salin ; à surveiller de 800 à 1 500',rule:v=>v<800?'C':v<=1500?'S':'H',trig:'Pot à boues chargé ou pincement > 5 K',when:()=>['Boues','Magnétite'].includes(V('pot'))||(val('pin')??0)>5},
+ {id:'th',t:'num',l:'Dureté de l’eau du circuit (TH)',u:'°f',n1:1,ref:'6 à 20 °f (AFPAC, 2024) ; bande « à surveiller » 3 à 25 °f [indicatif]',rule:band(6,20,3,25),trig:'Pot à boues chargé ou pincement > 5 K',when:()=>['Boues','Magnétite'].includes(V('pot'))||(val('pin')??0)>5},
+ {id:'inh',t:'choice',l:'Inhibiteur',m:'M14',o:[...OK3('Dosage correct','Insuffisant','Absent'),'Non vérifié'],trig:'Pot à boues chargé ou pincement > 5 K',when:()=>['Boues','Magnétite'].includes(V('pot'))||(val('pin')??0)>5},
+ {id:'fu2',t:'choice',l:'Recherche approfondie de fuite frigorifique',o:OK3('Pas de fuite trouvée','Fuite trouvée et réparée','Fuite à réparer'),trig:'Fuite suspectée, ou sous-refroidissement < 3 K avec refoulement > 100 °C',when:()=>{const a=num('sr'),b=num('trf');return (a!=null&&b!=null&&a<3&&b>100)||['S','H'].includes(eff('fui'))}},
+ {id:'vm',t:'choice',l:'Vanne mélangeuse : course complète',o:OK3('Course complète','Course dure','Bloquée'),show:anyMix,trig:'Écart de sonde de départ > 2 K ou inconfort de zone',when:()=>['sd1','sd2'].some(k=>vis(IT[k])&&Math.abs(val(k)??0)>2)||['lw1','lw2'].some(k=>vis(IT[k])&&['S','H'].includes(eff(k)))},
+ {id:'tsp',t:'choice',l:'Thermostat de sécurité plancher : coupure testée',m:'M15',o:[['Coupure OK','C'],['Pas de coupure','H']],rg:1,ref:'Réglage relevé : notice ou étude [indicatif]',show:anyFloor,trig:'Plancher trop chaud ; sinon tous les 3 à 5 ans [indicatif]',when:()=>(V('plt')||[]).includes('Trop chaud')},
+ {id:'anod',t:'choice',l:()=>V('ano')==='Anode à courant imposé (ACI)'?'Anode à courant imposé : voyant':'Anode magnésium',o:()=>V('ano')==='Anode à courant imposé (ACI)'?[['Voyant OK','C'],['Voyant en défaut','H']]:OK3('Bon état','Usée','À remplacer'),show:()=>ecsOn()&&V('ano')!=='Sans anode (inox)',trig:'ECS lente ou tiède ; sinon selon la notice',when:()=>(V('plt')||[]).includes('ECS insuffisante')}]},
+{id:'Z',n:'Bilan',c:'Bilan',d:'Synthèse de la visite et rapport PDF de clôture.',items:[]}
+];
+const IT={};SEC.forEach(s=>s.items.forEach(i=>{if(i.id){i.sec=s.id;IT[i.id]=i}}));
+/* P-25 : nature de chaque seuil. I = indicatif (pas de source primaire) ; K = constructeur ou norme ; R = réglementaire. */
+const SRCL={I:'indicatif',K:'constructeur ou norme',R:'réglementaire'};
+const SRC={teq:'R',cet:'R',fin:'R',der:'R',leg:'R',mit:'R',gly:'I',rat:'I',app:'I',pf:'K',vas:'K',dtp:'K',deb:'K',cop:'K',glc:'K',dz1:'I',dz2:'I',
+ reg:'R',tc:'K',pin:'I',te:'I',ic:'K',sx:'I',sd1:'I',sd2:'I',sb:'I',lw1:'I',lw2:'I',u0:'K',u1:'K',ecs_c:'I',res:'I',isr:'K',iso:'K',ter:'I',ph:'K',cnd:'K',th:'K',
+ sr:()=>num('ksr_a')!=null&&num('ksr_b')!=null?'K':'I',sh:()=>V('det')==='Électronique'?null:num('ksh_a')!=null&&num('ksh_b')!=null?'K':'I',trf:()=>num('ktrf')!=null?'K':'I'};
+for(const k in SRC)if(IT[k])IT[k].src=SRC[k];
+const refOf=i=>i.t==='vase'?'Cible = H statique / 10 + 0,3 bar ; écart ≤ 0,2 bar ; à contrôler à chaque entretien (arrêté du 24/07/2020, annexe 1)':i.t==='resist'?'R attendue = U² / P ; écart ≤ 10 %':F(i.ref);
+const cleanRef=(r,s)=>s==='I'?String(r).replace(/\s*\[indicatif\]/g,''):r;  /* D-1 : pas de doublon quand toute la ligne est indicative */
+const refTxt=i=>{const s=F(i.src),r=cleanRef(refOf(i),s);return r?'Réf.'+(s?' ('+SRCL[s]+')':'')+' '+r:''};
+const F=x=>typeof x==='function'?x():x;
+const lab=i=>F(i.l);
+const opts=i=>F(i.o)||[];
+/* E-2 : type de visite. En « Entretien annuel », un point masquable (i.ret) n'est affiché que si sa condition de retour est vraie.
+   Un point saisi (valeur, sous-champ ou statut manuel) n'est jamais masqué ; un point réglementaire non plus. Mode inconnu = complet. */
+const ESS=()=>V('mode')==='Entretien annuel';
+const SUBK=['_a','_b','_t','_p','_u','_r','_h','_d','_m','_x','_np','_nd'];
+const filled=x=>x!=null&&x!==''&&x!==false&&!(Array.isArray(x)&&!x.length);
+const has=id=>(filled(S.v[id])&&S.v[id]!==DEF[id])||SUBK.some(s=>filled(S.v[id+s]))||!!S.st[id];
+const vis=i=>!!i&&(!i.show||i.show())&&!(i.ret&&ESS()&&SRC[i.id]!=='R'&&!has(i.id)&&!i.ret());
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let S={v:{},n1:{},st:{},pg:0,ver:VER};
+/* Stockage : clé v5 (lot E). Au premier lancement, reprise de la clé v4 (à défaut v3, puis v2) — jamais modifiées —, migration, écriture en v5. */
+let MIGFROM=0;const MESTXT=[];
+function migrate(o){if(!o||typeof o!=='object'||!o.v||typeof o.v!=='object'||Array.isArray(o.v))return null;
+ const ver=+o.ver||2;
+ if(ver<3){/* renommages v2 -> v3 : voir plus bas (MIG3) */MIG3(o)}
+ if(ver<4)MIG4(o);
+ if(ver<5)MIG5(o);
+ if(ver<VER)MIGFROM=ver;
+ o.ver=VER;return o}
+function MIG3(o){ /* P-21 : « Fiche d'intervention étanchéité » (fet) -> « Contrôle d'étanchéité réglementaire » (cet) ; la fiche (fin) est un nouveau point. */
+ const m={'Faite':'Fait','Non requise (< 5 t)':'Non requis','À faire':'À faire'};
+ if('fet' in o.v){const x=o.v.fet;delete o.v.fet;if(x)o.v.cet=m[x]||''}
+ if(o.st&&typeof o.st==='object'&&'fet' in o.st){o.st.cet=o.st.fet;delete o.st.fet}
+ if(o.n1&&typeof o.n1==='object')delete o.n1.fet}
+function MIG4(o){ /* Lot D : données constructeur regroupées en Identification (D-2) */
+ const R={sr_mn:'ksr_a',sr_mx:'ksr_b',sh_mn:'ksh_a',sh_mx:'ksh_b',trf_p:'ktrf',dmin:'kdeb'};
+ for(const a in R)if(a in o.v){const x=o.v[a];delete o.v[a];if(x!==''&&x!=null&&(o.v[R[a]]==null||o.v[R[a]]===''))o.v[R[a]]=x}
+ /* D-4 : nouvelles formulations de l'état du groupe de sécurité et de la soupape (la manœuvre n'est pas déduite) */
+ const GS={'OK':'Pas d’écoulement anormal','Goutte en permanence':'Goutte-à-goutte permanent hors chauffe','Bloqué':'Bloqué ou corrodé'},SO={'OK':'Pas d’écoulement','Fuit':'Goutte-à-goutte permanent','Bloquée':'Bloquée ou corrodée'};
+ if(GS[o.v.gs])o.v.gs=GS[o.v.gs];if(SO[o.v.sou])o.v.sou=SO[o.v.sou];
+ /* D-5 : appareils de mesure, texte libre -> liste (le texte est gardé tel quel comme un appareil) */
+ if(typeof o.v.mes==='string'){const x=o.v.mes.trim();o.v.mes=x?[x]:[];if(x)MESTXT.push(x)}
+ /* D-6 : actions effectuées, texte libre -> action ajoutée */
+ if('actf' in o.v){const x=String(o.v.actf||'').trim();delete o.v.actf;if(x)o.v.acta=[x]}
+ /* D-7 : conseils, texte libre -> conseil ajouté « Non classé » */
+ if('cns' in o.v){const x=String(o.v.cns||'').trim();delete o.v.cns;if(x)o.v.cnsa=[{c:'Non classé',t:x}]}}
+function MIG5(o){ /* E-4 : travaux à prévoir, un seul circuit : étiquettes cochées et « Précisions » -> ajouts (rien n'est perdu) */
+ const a=Array.isArray(o.v.trva)?o.v.trva:[],t=String(o.v.trv_t??'').trim();
+ if(Array.isArray(o.v.trv))o.v.trv.forEach(x=>{x=String(x??'').trim();if(x==='Aucun'||(x==='Autre'&&t))return;if(x==='Autre')x='Autre (à préciser)';if(x&&!a.includes(x))a.push(x)});  /* E-7 */
+ if(t&&!a.includes(t))a.push(t);
+ delete o.v.trv;delete o.v.trv_t;if(a.length)o.v.trva=a}
+let fromV2=false;
+try{let r=localStorage.getItem(KEY);if(!r){r=localStorage.getItem(KEY_V4)||localStorage.getItem(KEY_V3)||localStorage.getItem(KEY_V2);fromV2=!!r}if(r){const o=migrate(JSON.parse(r));if(o)S=Object.assign(S,o);else fromV2=false}}catch(e){fromV2=false}
+for(const k of ['v','n1','st'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+S.pg=parseInt(S.pg,10)||0;S.ver=VER;  /* ramené aux étapes plus bas (E-6) */
+if(!S.v.date)S.v.date=today();
+const DEF={mode:'Entretien annuel',tcs:'Calcul depuis la HP',tes:'Calcul depuis la BP'};for(const k in DEF)if(!S.v[k])S.v[k]=DEF[k];
+let saveKo=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveKo=false}catch(e){if(!saveKo){saveKo=true;setTimeout(()=>msg('Sauvegarde impossible sur cet appareil : ne rechargez pas la page, copiez le résumé.'),0)}}};
+if(fromV2)save();
+/* Stockages locaux indépendants de la visite, conservés après « Nouvelle visite » (lot D). */
+const LS={get(k,d){try{const r=localStorage.getItem(k);const o=r?JSON.parse(r):null;return o&&typeof o==='object'?o:d}catch(e){return d}},set(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}};
+const KMOD='pacModeles.v1',KF=['ksh_a','ksh_b','ksr_a','ksr_b','ktrf','kdeb','kdt_a','kdt_b'];
+const modKey=()=>{const a=String(V('mq')||'').trim(),b=String(V('mod')||'').trim();return a&&b?(a+'|'+b).toLowerCase().replace(/\s+/g,' '):null};
+const kHas=()=>KF.some(k=>S.v[k]!=null&&String(S.v[k]).trim()!=='');
+let undoMod=null;
+/* D-5 : parc d'appareils de mesure local (pacParc.v1), conservé après « Nouvelle visite » ; « last » = sélection de la dernière visite. */
+const KPARC='pacParc.v1';
+const PARC0=['testo 557s (manifold)','testo 115i (pinces)','testo 552i (vide)','testo 605i (hygro)','Détecteur de fuite électronique','Pince ampèremétrique','Multimètre','Mégohmmètre','Contrôleur de terre ou de continuité','Thermomètre de contact','Conductimètre','Kit de test d’inhibiteur','pH-mètre ou bandelettes','Réfractomètre (glycol)'];
+const parc=()=>{const P=LS.get(KPARC,null);return P&&Array.isArray(P.items)?Object.assign({last:[]},P):{items:PARC0.map(l=>({l,r:''})),last:[]}};
+const parcLab=a=>a.l+(a.r?' — '+a.r:'');
+function parcAdd(l,r){l=String(l||'').trim();r=String(r||'').trim();if(!l)return null;const P=parc(),it={l,r};const lb=parcLab(it);if(!P.items.some(x=>parcLab(x)===lb))P.items.push(it);LS.set(KPARC,P);return lb}
+function parcLast(a){const P=parc();P.last=(a||[]).slice();LS.set(KPARC,P)}
+if(!('mes' in S.v)){S.v.mes=parc().last.slice();if(fromV2)save()}
+/* E-4 : ancien texte « Appareils de mesure » absent du parc : ajouté au parc et à la sélection « last » (repris à la visite suivante).
+   Depuis v2 ou v3 : le texte migré. Depuis v4 : les appareils de la visite absents du parc, seulement si aucun parc n'a encore été enregistré (aucun retrait volontaire possible). */
+if(MIGFROM&&Array.isArray(S.v.mes)){const P=parc(),lb=new Set(P.items.map(parcLab)),src=MIGFROM<4?MESTXT:(LS.get(KPARC,null)?[]:S.v.mes),nw=[...new Set(src)].filter(x=>!lb.has(x));
+ if(nw.length){nw.forEach(x=>P.items.push({l:x,r:''}));P.last=[...new Set([...(P.last||[]),...nw])];LS.set(KPARC,P)}}
+/* D-11 : historique local par n° de série (pacHisto.v1) : valeurs de la visite qui serviront de N-1, 200 machines au plus.
+   Aucune donnée client : n° de série, date, référence d'intervention, commune et valeurs techniques seulement. */
+const KHIS='pacHisto.v1',HMAX=200;
+let undoHis=null;
+const serKey=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,' ');
+function histoRecord(){const k=serKey(V('ser'));if(!k)return false;const n1={};
+ Object.values(IT).forEach(i=>{if(!i.n1||!vis(i))return;const x=val(i.id);if(x!=null&&isFinite(x))n1[i.id]=String(rnd(x,2)).replace('.',',')});
+ const H=LS.get(KHIS,{h:{}});H.h=H.h||{};H.h[k]={s:String(V('ser')).trim(),d:V('date')||today(),ref:V('ref')||'',site:V('site')||'',n1,t:Date.now()};
+ const ks=Object.keys(H.h);if(ks.length>HMAX)ks.sort((a,b)=>(H.h[a].t||0)-(H.h[b].t||0)).slice(0,ks.length-HMAX).forEach(x=>delete H.h[x]);
+ return LS.set(KHIS,H)}
+function histoApply(){const k=serKey(V('ser'));if(!k)return false;const e=(LS.get(KHIS,{h:{}}).h||{})[k];if(!e||!e.n1||e.d===V('date'))return false;
+ const keys=[];for(const id in e.n1){if(S.n1[id]==null||String(S.n1[id]).trim()===''){S.n1[id]=e.n1[id];keys.push(id)}}
+ const der=!V('der')&&!!e.d;if(der)S.v.der=e.d;if(!keys.length&&!der)return false;
+ undoHis={d:e.d,keys,der};save();return true}
+function modStore(){const k=modKey();if(!k||!kHas())return;const L=LS.get(KMOD,{m:{}});L.m=L.m||{};const d={};KF.forEach(f=>{if(S.v[f]!=null&&String(S.v[f]).trim()!=='')d[f]=S.v[f]});L.m[k]={mq:V('mq'),mod:V('mod'),d:Object.assign({},(L.m[k]||{}).d||{},d),t:Date.now()};LS.set(KMOD,L)}  /* fusion : une valeur mémorisée n'est retirée que dans Paramètres */
+function modApply(){const k=modKey();if(!k||kHas())return false;const e=(LS.get(KMOD,{m:{}}).m||{})[k];if(!e||!e.d)return false;
+ undoMod={mod:e.mod,keys:Object.keys(e.d)};Object.assign(S.v,e.d);save();return true}
+/* Lecture stricte : espaces de milliers admis, virgule ou point décimal, « 1.234,5 », « OL » ou « ∞ » = infini (élément coupé, isolement hors gamme), « > 2000 » = 2000. Toute autre saisie = valeur non reconnue. */
+const pn=x=>{if(x==null||x==='')return null;let s=String(x).trim().replace(/[\s\u00a0\u202f]/g,'');if(!s)return null;
+ if(/^(OL|∞|inf)$/i.test(s))return Infinity;
+ s=s.replace(/^>/,'');
+ if(/^[-+]?\d{1,3}(\.\d{3})+,\d+$/.test(s))s=s.replace(/\./g,'');
+ s=s.replace(',','.');return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):null};
+const num=id=>pn(S.v[id]);
+/* Protection refoulement : valeur constructeur saisie, sinon défaut [indicatif] R410A 115 °C, R32 110 °C, autres 110 °C (revue, P-19). */
+const trfProt=()=>num('ktrf')??({R410A:115,R32:110}[V('fl')]??110);
+/* Coefficient ρ·cp/3600 (kWh/(m³·K)) : eau 1,163 ; MPG 20/30/40 % : CoolProp INCOMP::MPG entre 20 et 35 °C [indicatif]. */
+const kGly=()=>({'MPG 20 %':1.12,'MPG 30 %':1.10,'MPG 40 %':1.065}[V('gly')]||1.163);
+const ratAn=()=>{const d=num('dem'),h=num('hrs'),d0=pn(S.n1.dem),h0=pn(S.n1.hrs);return [d,h,d0,h0].every(x=>x!=null&&isFinite(x))&&h>h0&&d>=d0};
+/* Contrôle d'étanchéité requis : ≥ 5 t éq. CO₂, sauf appareil hermétiquement scellé (étiqueté) < 10 t (Règl. (UE) 2024/573, art. 5). */
+const cetReq=()=>{const t=CALC.teq();return t==null?null:t>=5&&!(vis(IT.her)&&V('her')==='Oui'&&t<10)};
+/* Pression du circuit à froid : minimum max(1 ; H/10 + 0,5) (Buildwise) ; maximum max(2 ; minimum + 0,5) plafonné à 2,5 bar (soupape 3 bar). */
+const pfMin=()=>{const h=num('vas_h');return h==null||!isFinite(h)?1:Math.max(1,h/10+.5)};
+const pfMax=()=>Math.min(2.5,Math.max(2,pfMin()+.5));
+/* Dates AAAA-MM-JJ : nombre de jours (UTC, sans effet de fuseau) et affichage JJ/MM/AAAA. */
+const dJ=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null};
+const dFr=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${m[3]}/${m[2]}/${m[1]}`:'non renseignée'};
+const dif=(a,b)=>{const x=num(a),y=num(b);return x!=null&&y!=null?x-y:null};
+const CALC={
+ teq:()=>{const c=num('chg'),p=PRP[V('fl')];return c!=null&&p?c*p/1000:null},
+ rat:()=>{const d=num('dem'),h=num('hrs'),d0=pn(S.n1.dem),h0=pn(S.n1.hrs);
+  if(ratAn())return (d-d0)/(h-h0);   /* année écoulée */
+  return d!=null&&h?d/h:null},        /* à défaut : depuis la mise en service */
+ dtp:()=>dif('tdp','trp'),
+ pth:()=>{const q=num('deb'),t=CALC.dtp();return q!=null&&t!=null?kGly()*q/1000*t:null},
+ cop:()=>{const p=CALC.pth(),e=num('pel');return p!=null&&e?p/e:null},
+ dz1:()=>dif('td1','tr1'),dz2:()=>dif('td2','tr2'),
+ tc:()=>V('tcs')==='Lue au manifold'?num('tci'):tsat(V('fl'),num('hp'),'rosee'),
+ tcb:()=>V('tcs')==='Lue au manifold'||!SATB[V('fl')]?null:tsat(V('fl'),num('hp'),'bulle'),
+ te:()=>V('tes')==='Lue au manifold'?num('tei'):tsat(V('fl'),num('bp'),'rosee'),
+ dsh:()=>{const t=num('trf'),c=CALC.tc();return t!=null&&c!=null&&isFinite(t)?t-c:null},
+ pin:()=>{const t=CALC.tc(),d=num('tdp');return t!=null&&d!=null?t-d:null}
+};
+function val(id){const i=IT[id];if(!i)return null;
+ if(i.t==='calc')return CALC[id]();
+ if(i.t==='num')return num(id);
+ if(i.t==='pair')return dif(id+'_a',id+'_b');
+ if(i.t==='ratio'){const a=num(id+'_a'),t=num(id+'_t');return a!=null&&t?a/t*100:null}
+ if(i.t==='resist'){const p=num(id+'_p'),u=num(id+'_u')??230,r=num(id+'_r');if(!p||r==null)return null;const rt=u*u/p;return (r-rt)/rt*100}
+ if(i.t==='vase'){const h=num(id+'_h'),p=num(id+'_p');return h!=null&&p!=null?p-(h/10+.3):null}
+ return null}
+function auto(id){const i=IT[id];if(!i||i.ns||!vis(i))return null;
+ if(i.t==='check')return V(id)?'C':null;
+ if(i.man&&/fuit depuis$/.test(V(i.id+'_m')||''))return 'H';  /* D-4 : organe manœuvré qui fuit depuis */
+ if(i.t==='choice'||i.t==='law'){const o=opts(i.t==='law'?LAW:i).find(x=>Array.isArray(x)&&x[0]===V(id));return o?o[1]:null}
+ const v=val(id);if(v==null||Number.isNaN(v))return null;
+ if(i.rule)return i.rule(v);
+ if(i.t==='pair'){const a=Math.abs(v);return a<=2?'C':a<=3?'S':'H'}
+ if(i.t==='ratio')return V('appt')==='Chaudière en relève'?null:(v<=10?'C':v<=20?'S':'H');  /* hybride : part fixée par le pilotage, pas de statut automatique */
+ if(i.t==='resist'){const a=Math.abs(v);return a<=10?'C':a<=20?'S':'H'}
+ if(i.t==='vase'){const a=Math.abs(v);return a<=.2?'C':a<=.4?'S':'H'}
+ return null}
+const LAW={o:[['Conforme','C'],['Trop froid','S'],['Trop chaud','S'],['Variable selon la météo','S']]};
+const eff=id=>{const i=IT[id];if(!vis(i))return null;return S.st[id]||auto(id)};
+const hasSt=i=>!!i.id&&!i.ns&&i.t!=='date';
+/* D-6 à D-8 : propositions validées et ajouts (seuls à entrer dans le résumé et le PDF). */
+function propShown(k){const pr=PROPS[k](),pt=pr.map(x=>x.t||x),val=pvArr(k);
+   if(PK[k].cats){const it=[...pr.filter(x=>val.includes(x.t)),...val.filter(t=>!pt.includes(t)).map(t=>({c:'Autres conseils',t})),...paArr(k).map(x=>typeof x==='string'?{c:'Autres conseils',t:x}:x)];
+    const cs=[...PK[k].cats,'Autres conseils','Non classé'].concat([...new Set(it.map(x=>x.c))]).filter((c,j,a)=>a.indexOf(c)===j);return it.length?cs.filter(c=>it.some(x=>x.c===c)).map(c=>c+' : '+it.filter(x=>x.c===c).map(x=>String(x.t).replace(/\.\s*$/,'')).join(' ; ')).join('. ')+'.':'—'}
+   const L=[...pt.filter(t=>val.includes(t)),...val.filter(t=>!pt.includes(t)),...paArr(k).map(x=>x.t||x)];return L.length?L.join(' ; '):'—'}
+function shown(id){const i=IT[id],u=i.u?' '+i.u:'',v=V(id);
+ switch(i.t){
+  case 'check':return v?'Fait':'Non fait';
+  case 'choice':if(i.rg){const r=num(id+'_r');return [v,r!=null?'réglage relevé '+fmt(r)+' °C':''].filter(Boolean).join(' ; ')||'—'}
+   if(i.man){const m=V(id+'_m');return [v,m?'manœuvre : '+m.charAt(0).toLowerCase()+m.slice(1):''].filter(Boolean).join(' ; ')||'—'}
+  case 'text':case 'date':return v?String(v):'—';
+  case 'prop':return propShown(i.k);
+  case 'tags':{const a=(v||[]).join(', '),t=V(id+'_t');return a||t?[a,t].filter(Boolean).join(' — '):'—'}
+  case 'num':{const n=num(id);return n==null?'—':fmt(n,2)+u}
+  case 'calc':{const n=val(id);return n==null?'—':fmt(n,i.d??1)+u}
+  case 'pair':{const a=num(id+'_a'),b=num(id+'_b'),e=val(id);return a==null&&b==null?'—':`affiché ${fmt(a)} / mesuré ${fmt(b)} °C → écart ${e==null?'—':(e>0?'+':'')+fmt(e)} K`}
+  case 'ratio':{const a=num(id+'_a'),t=num(id+'_t'),e=val(id);return a==null&&t==null?'—':`${fmt(a,0)} / ${fmt(t,0)} kWh = ${fmt(e,1)} %`}
+  case 'law':{const p=num(id+'_p'),d=num(id+'_d');return `pente ${fmt(p,2)} / décalage ${fmt(d,1)} — confort : ${v||'—'}`}
+  case 'resist':{const p=num(id+'_p'),u2=num(id+'_u')??230,r=num(id+'_r'),e=val(id);if(p==null&&r==null)return '—';const rt=p?u2*u2/p:null;return `${fmt(p,0)} W / ${fmt(u2,0)} V : attendu ${fmt(rt)} Ω, mesuré ${fmt(r)} Ω${e==null?'':' ('+(e>0?'+':'')+fmt(e,0)+' %)'}`}
+  case 'range':{const a=num(id+'_a'),b=num(id+'_b');return a==null&&b==null?'—':`${fmt(a)} à ${fmt(b)}${u}`}
+  case 'vase':{const h=num(id+'_h'),p=num(id+'_p');if(h==null&&p==null)return '—';return `cible ${h==null?'—':fmt(h/10+.3,2)} bar, mesuré ${fmt(p,2)} bar`}
+ }return '—'}
+
+/* ---------- Diagnostic ---------- */
+const CAT={coh:{n:'Mesure à vérifier'},sec:{n:'Sécurité'},pan:{n:'Panne probable'},perf:{n:'Performance'}};
+const ORD=['coh','sec','pan','perf'];
+const G=val,nn=x=>x!=null&&isFinite(x);
+const inc=(id,o)=>(V(id)||[]).includes(o);
+const conf=o=>['lw1','lw2'].some(k=>vis(IT[k])&&V(k)===o);
+const cold=()=>conf('Trop froid')||inc('plt','Pas assez chaud');
+const hotc=()=>conf('Trop chaud')||inc('plt','Trop chaud');
+const ddrOn=()=>['Un','Plusieurs'].includes(V('ddr'));
+const bad=id=>['S','H'].includes(eff(id));
+const ae=id=>{const e=val(id);return e==null?null:Math.abs(e)};
+/* Surcharge (détendeur fixe ou thermostatique) : SH bas et SR au-delà de la plage indicative de P-18. */
+const surch=()=>{const sh=num('sh'),sr=num('sr');return V('det')!=='Électronique'&&nn(sh)&&nn(sr)&&sh<2&&sr>10};
+/* Textes des diagnostics : une valeur absente s'écrit « non mesuré(e) », jamais « — K » (lot C, C-6). */
+const NM=f=>f?'non mesurée':'non mesuré';
+const mq=(v,u,f,d=1)=>v==null||Number.isNaN(v)?NM(f):fmt(v,d)+(u?' '+u:'');
+const shw=(id,f)=>{const x=shown(id);return x==='—'?NM(f):x};
+const RULES=[
+ {k:'coh',pg:'C',t:'Tc inférieure ou égale à la T départ',f:()=>nn(G('tc'))&&nn(num('tdp'))&&G('tc')<=num('tdp'),w:()=>`Tc ${mq(G('tc'),'°C',1)}, T départ ${mq(num('tdp'),'°C',1)} : physiquement impossible.`,a:'Vérifier la HP (bar relatif), le fluide choisi et la position de la pince de départ.'},
+ {k:'coh',pg:'B',t:'Pincement très faible',f:()=>{const p=G('pin');return nn(p)&&p>0&&p<1},w:()=>`Pincement ${mq(G('pin'),'K',0)}.`,a:'Appoint en marche pendant la mesure, ou T départ prise après l’appoint : remesurer appoint coupé.'},
+ {k:'coh',pg:'B',t:'ΔT négatif',f:()=>['dtp','dz1','dz2'].some(k=>vis(IT[k])&&(G(k)??0)<0),w:()=>['dtp','dz1','dz2'].filter(k=>vis(IT[k])&&(G(k)??0)<0).map(k=>`${lab(IT[k])} ${fmt(G(k))} K`).join(' ; ')+'.',a:'Pinces départ et retour inversées, ou mesure en régime transitoire.'},
+ {k:'coh',pg:'C',t:'Te supérieure ou égale à la T extérieure',f:()=>nn(G('te'))&&nn(num('text'))&&G('te')>=num('text'),w:()=>`Te ${mq(G('te'),'°C',1)}, T extérieure ${mq(num('text'),'°C',1)}.`,a:'Mesure pendant ou juste après un dégivrage, ou BP mal saisie.'},
+ {k:'coh',pg:'C',t:'HP inférieure ou égale à la BP',f:()=>nn(num('hp'))&&nn(num('bp'))&&num('hp')<=num('bp'),w:()=>`HP ${mq(num('hp'),'bar',1)}, BP ${mq(num('bp'),'bar',1)}.`,a:'Flexibles inversés, inversion HP/BP refusée au manifold, ou machine en mode froid.'},
+ {k:'coh',pg:'C',t:'Valeur négative impossible',f:()=>(num('sr')??0)<0||(num('sh')??0)<0,w:()=>`Sous-refroidissement ${mq(num('sr'),'K',0)}, surchauffe ${mq(num('sh'),'K',1)}.`,a:'Vérifier le fluide sélectionné au manifold et l’affectation des sondes côté HP et BP.'},
+ {k:'coh',pg:'B',t:'COP invraisemblable',f:()=>{const c=G('cop');return nn(c)&&(c>7||c<1)},w:()=>`COP calculé ${mq(G('cop'),'',0,2)}.`,a:'Vérifier le débit (l/h) et la puissance électrique (en kW, pas en W).'},
+ {k:'coh',pg:'id',t:'Configuration incohérente',f:()=>V('typ')==='Hybride (PAC + chaudière)'&&!!V('appt')&&V('appt')!=='Chaudière en relève',w:()=>`Type « ${V('typ')} », appoint « ${V('appt')} ».`,a:'Vérifier le type de PAC ou l’appoint dans Identification.'},
+ {k:'coh',pg:'G',t:'Contrôle d’étanchéité déclaré non requis',f:()=>cetReq()===true&&V('cet')==='Non requis',w:()=>`${fmt(CALC.teq(),2)} t éq. CO₂.`,a:'Contrôle d’étanchéité obligatoire (Règl. (UE) 2024/573, art. 5) : tous les 12 mois, 24 avec détection.'},
+ {k:'coh',pg:'A',t:'Appoint supérieur au total',f:()=>{const a=num('app_a'),t=num('app_t');return vis(IT.app)&&nn(a)&&nn(t)&&a>t},w:()=>`Appoint ${mq(num('app_a'),'kWh',0,0)}, total ${mq(num('app_t'),'kWh',0,0)}.`,a:'Le total doit inclure l’appoint et porter sur la même énergie (électricité, ou chaleur pour une chaudière en relève) : vérifier les deux compteurs.'},
+ {k:'coh',pg:'A',t:'Conditions du relevé manquantes',f:()=>[num('hp'),num('sr'),num('sh'),G('pin')].some(nn)&&(!nn(num('text'))||!nn(num('frq'))),w:()=>'Relevés saisis sans température extérieure ou sans fréquence du compresseur.',a:'Les saisir en page A : sans elles, pas de comparaison possible avec la table ni avec N-1.'},
+ {k:'sec',pg:'F',t:'Risque de légionellose',f:()=>ecsOn()&&(V('leg')==='Absent'||(nn(num('ecs_c'))&&num('ecs_c')<55&&V('leg')!=='Programmé')),w:()=>`Consigne ECS ${mq(num('ecs_c'),'°C',1)}, anti-légionellose : ${V('leg')||'non renseigné'}.`,a:'Consigne ≥ 55 °C et cycle anti-légionellose programmé (60 °C pendant 1 h, ou 65 °C 4 min, ou 70 °C 2 min) ; vérifier la sonde du ballon.'},
+ {k:'sec',pg:'B',t:'Pression d’eau élevée',f:()=>(num('pf')??0)>2.5,w:()=>`Pression à froid ${mq(num('pf'),'bar',1,2)}.`,a:'Risque d’ouverture de la soupape : vase (membrane percée ?), remplissage excessif, disconnecteur.'},
+ {k:'sec',pg:'P',t:'Défaut d’isolement du compresseur probable',f:()=>ddrOn()&&bad('iso'),w:()=>`Différentiel : ${V('ddr')} ; isolement ${shw('iso',0)}.`,a:'Contrôler les bobinages phase par phase, le bornier du compresseur et l’humidité dans l’unité extérieure.'},
+ {k:'sec',pg:'P',t:'Résistance d’appoint en défaut',f:()=>ddrOn()&&(bad('isr')||eff('res')==='H'),w:()=>`Différentiel : ${V('ddr')} ; isolement de la résistance ${shw('isr',0)} ; valeur ohmique ${shw('res',1)}.`,a:'Isolement de la résistance par rapport à la masse, état du fourreau, entartrage.'},
+ {k:'sec',pg:'A',t:'Coupures répétées sans cause trouvée',f:()=>V('ddr')==='Plusieurs'&&eff('iso')==='C'&&(!vis(IT.isr)||eff('isr')==='C'),w:()=>'Plusieurs déclenchements, alors que l’isolement du compresseur et celui de la résistance d’appoint sont conformes.',a:'Câble et bornier de l’unité extérieure (humidité), test du différentiel, autres circuits sur le même différentiel.'},
+ {k:'pan',pg:'C',t:'Manque de charge probable',f:()=>{const sh=num('sh'),sr=num('sr'),t=num('trf'),n=pn(S.n1.sr);return nn(sr)&&sr<3&&((V('det')!=='Électronique'&&nn(sh)&&sh>8)||(nn(t)&&t>trfProt()-10)||(nn(n)&&n-sr>=2)||bad('fui'))},w:()=>`Sous-refroidissement ${mq(num('sr'),'K',0)}, surchauffe ${mq(num('sh'),'K',1)}, refoulement ${mq(num('trf'),'°C',0)}${bad('fui')?' ; trace ou fuite détectée':''}.`,a:'Recherche de fuite (flares, vannes, Schrader, échangeurs), puis contrôle de la charge par pesée.'},
+ {k:'pan',pg:'C',t:'Surcharge probable',f:()=>surch(),w:()=>`Surchauffe ${mq(num('sh'),'K',1)}, sous-refroidissement ${mq(num('sr'),'K',0)}.`,a:'Contrôler la charge (pesée, complément selon les liaisons) ; écarter d’abord un débit d’eau faible.'},
+ {k:'pan',pg:'C',t:'Restriction sur le circuit frigorifique',f:()=>{const sh=num('sh'),sr=num('sr'),p=G('pin');return nn(sh)&&nn(sr)&&sh>8&&sr>10&&!(nn(p)&&p>5)},  /* HP élevée (pincement > 5 K) : plutôt surcharge ou incondensables */w:()=>`Surchauffe ${mq(num('sh'),'K',1)} et sous-refroidissement ${mq(num('sr'),'K',0)}, tous deux élevés.`,a:'Filtre déshydrateur, détendeur électronique (ouverture affichée), liaison écrasée.'},
+ {k:'pan',pg:'C',t:'Surcharge ou incondensables',f:()=>{const p=G('pin'),d=G('dtp'),sr=num('sr');return nn(p)&&p>5&&nn(d)&&d<=8&&nn(sr)&&sr>10&&!surch()},w:()=>`Pincement ${mq(G('pin'),'K',0)}, ΔT primaire ${mq(G('dtp'),'K',0)} normal, sous-refroidissement ${mq(num('sr'),'K',0)}.`,a:'Contrôle de la charge ; si elle est juste, suspecter des incondensables (tirage au vide insuffisant).'},
+ {k:'pan',pg:'B',t:'Débit d’eau insuffisant',f:()=>{const p=G('pin'),d=G('dtp');return nn(p)&&p>5&&nn(d)&&d>8},w:()=>`Pincement ${mq(G('pin'),'K',0)} et ΔT primaire ${mq(G('dtp'),'K',0)}.`,a:'Circulateur (vitesse, blocage), pot à boues, filtre d’entrée, vannes d’isolement, robinets fermés.'},
+ {k:'pan',pg:'C',t:'Compresseur à surveiller',f:()=>{const t=num('trf'),sh=num('sh');return (nn(t)&&t>trfProt()&&(!nn(sh)||sh<=8))||eff('ic')==='H'},w:()=>`Refoulement ${mq(num('trf'),'°C',0)}, surchauffe ${mq(num('sh'),'K',1)}, intensité ${shw('ic',1)}.`,a:'Intensité par rapport à la table, isolement des bobinages, taux de compression, bruit.'},
+ {k:'pan',pg:'B',t:'Vase d’expansion dégonflé',f:()=>(num('pf')??9)<pfMin()&&(G('vas')??0)<-.2,w:()=>`Pression ${mq(num('pf'),'bar',1,2)} pour un minimum de ${fmt(pfMin(),1)} bar ; vase : ${shw('vas',0)}.`,a:'Regonfler à la cible ; si la pression ne tient pas, membrane percée : remplacer le vase.'},
+ {k:'pan',pg:'B',t:'Vase surgonflé',f:()=>(G('vas')??0)>.4,w:()=>`Vase : ${shw('vas',0)}.`,a:'Ramener le gonflage à la cible (H/10 + 0,3 bar), circuit à 0 bar côté eau.'},
+ {k:'pan',pg:'B',t:'Fuite d’eau probable',f:()=>(num('pf')??9)<pfMin()&&eff('vas')==='C',w:()=>`Pression ${mq(num('pf'),'bar',1,2)} pour un minimum de ${fmt(pfMin(),1)} bar, avec un vase conforme ; fuites d’eau visibles : ${(V('fue')||'non renseignées').toLowerCase()}.`,a:'Soupape (goutte ?), purgeurs, raccords, échangeur ECS : recherche de fuite d’eau.'},
+ {k:'pan',pg:'E',t:'Sonde de départ en cause',f:()=>[1,2].some(n=>vis(IT['sd'+n])&&(ae('sd'+n)??0)>2&&bad('lw'+n)),w:()=>[1,2].filter(n=>vis(IT['sd'+n])&&(ae('sd'+n)??0)>2).map(n=>`${lab(IT['sd'+n])} : écart ${fmt(G('sd'+n))} K`).join(' ; ')+', avec inconfort dans la zone.',a:'Contrôler la sonde à l’ohmmètre et la course de la vanne mélangeuse avant de toucher la loi d’eau.'},
+ {k:'pan',pg:'A',t:'Défaut récurrent',f:()=>V('def')==='Récurrent',w:()=>`Codes relevés : ${V('defc')||'non saisis'}.`,a:'Rechercher la cause du code dans la notice ; croiser avec les relevés frigorifiques et hydrauliques.'},
+ {k:'pan',pg:'F',t:'ECS insuffisante : cause probable',f:()=>ecsOn()&&inc('plt','ECS insuffisante')&&(bad('anod')||(ae('sb')??0)>2||(num('ecs_c')??99)<50),w:()=>`Anode : ${V('anod')||'non renseignée'} ; sonde du ballon : ${shw('sb',1)} ; consigne ${mq(num('ecs_c'),'°C',1)}.`,a:'Sonde du ballon, consigne, entartrage de l’échangeur ou de la résistance, temps de chauffe autorisé.'},
+ {k:'perf',pg:'B',t:'Échangeur à plaques encrassé',f:()=>{const p=G('pin'),d=G('dtp');return nn(p)&&p>5&&nn(d)&&d<=8&&!((num('sr')??0)>10)&&(['Boues','Magnétite'].includes(V('pot'))||bad('ph')||bad('inh'))},w:()=>`Pincement ${mq(G('pin'),'K',0)} avec un ΔT normal ; pot à boues : ${V('pot')||'non renseigné'}.`,a:'Désembouage, nettoyage de l’échangeur à plaques, traitement de l’eau et inhibiteur.'},
+ {k:'perf',pg:'C',t:'Pincement élevé sans cause identifiée',f:()=>{const p=G('pin'),d=G('dtp');return nn(p)&&p>5&&nn(d)&&d<=8&&!((num('sr')??0)>10)&&!['Boues','Magnétite'].includes(V('pot'))&&!bad('ph')&&!bad('inh')},w:()=>`Pincement ${mq(G('pin'),'K',0)}, ΔT ${mq(G('dtp'),'K',0)}, sous-refroidissement ${nn(num('sr'))?fmt(num('sr'))+' K':'non mesuré'}.`,a:()=>(nn(num('sr'))?'':'Mesurer le sous-refroidissement pour départager. ')+'Entartrage de l’échangeur à plaques (eau dure), incondensables (HP élevée avec sous-refroidissement normal), sonde ou pince de départ mal placée.'},
+ {k:'perf',pg:'D',t:'Évaporateur pénalisé',f:()=>{const t=num('text'),e=G('te');return (nn(t)&&nn(e)&&t-e>12)||['Fréquent','Long'].includes(V('dgv'))},w:()=>`${nn(num('text'))&&nn(G('te'))?'Écart air extérieur − Te : '+fmt(num('text')-G('te'))+' K':'Écart air extérieur − Te non mesuré'}${['Fréquent','Long'].includes(V('dgv'))?' ; dégivrage '+V('dgv').toLowerCase():''}${V('bat')==='Endommagée'?' ; batterie endommagée':''}${bad('ven')?' ; ventilateur à surveiller':''}.`,a:'Batterie (encrassement, givre), ventilateur, recyclage d’air, cycles de dégivrage.'},
+ {k:'perf',pg:'E',t:'Sonde extérieure faussée',f:()=>(ae('sx')??0)>2,w:()=>`Écart ${mq(G('sx'),'K',0)} : toute la loi d’eau est décalée d’autant.`,a:'Emplacement (soleil, rejet de l’unité extérieure, façade chauffée), contrôle à l’ohmmètre.'},
+ {k:'perf',pg:'A',t:'Entretien réglementaire dépassé (plus de 2 ans)',f:()=>{const a=dJ(V('der')),b=dJ(V('date'));return a!=null&&b!=null&&b-a>730},w:()=>`Dernier entretien le ${dFr(V('der'))}, visite le ${dFr(V('date'))}.`,a:'Entretien au plus tous les 2 ans (C. env. R224-44-3).'},
+ {k:'perf',pg:'A',t:'Appoint compensant un manque de puissance',f:()=>V('appt')!=='Chaudière en relève'&&cold()&&(G('app')??0)>10,w:()=>`Inconfort « froid » avec ${mq(G('app'),'%',0)} d’appoint.`,a:'Point de bivalence, temporisation d’appoint, dégivrages longs, dimensionnement de la PAC.'},
+ {k:'perf',pg:'E',t:'Loi d’eau probablement trop basse',f:()=>cold()&&!(V('appt')!=='Chaudière en relève'&&(G('app')??0)>10),w:()=>'Inconfort « froid » sans appoint excessif.',a:'Inconfort par grand froid : augmenter la pente. Inconfort constant : augmenter le décalage.'},
+ {k:'perf',pg:'E',t:'Pente de loi d’eau à ajuster',f:()=>conf('Variable selon la météo'),w:()=>'Confort qui varie selon la météo.',a:'Trop chaud en mi-saison et froid par grand froid : augmenter la pente et baisser le décalage, par petites touches.'},
+ {k:'perf',pg:'E',t:'Loi d’eau trop haute',f:()=>hotc(),w:()=>'Inconfort « trop chaud » signalé.',a:'Baisser le décalage (ou la pente) ; vérifier la sonde d’ambiance et les robinets thermostatiques.'},
+ {k:'perf',pg:'A',t:'Cycles courts probables',f:()=>{const r=G('rat'),n=pn(S.n1.rat);return nn(r)&&(r>=2||(nn(n)&&n>0&&r>1.5*n))},w:()=>`${mq(G('rat'),'',0,2)} démarrages par heure ${ratAn()?'sur l’année écoulée':'depuis la mise en service'}${pn(S.n1.rat)!=null?' (N-1 : '+S.n1.rat+')':''}${V('tamp')==='Aucun'?' ; pas de ballon tampon':''}.`,a:'Loi d’eau trop haute, débit faible, volume d’eau insuffisant, robinets thermostatiques fermés, PAC surdimensionnée.'}
+];
+const TREND=[
+ ['pin',2,'abs','Pincement en hausse : encrassement ou débit en baisse','perf'],
+ ['dtp',2,'abs','ΔT primaire en hausse : débit en baisse','perf'],
+ ['dz1',2,'abs','ΔT zone 1 en hausse : débit de zone en baisse','perf'],
+ ['dz2',2,'abs','ΔT zone 2 en hausse : débit de zone en baisse','perf'],
+ ['cop',-15,'pct','COP en baisse','perf'],
+ ['sr',-2,'abs','Sous-refroidissement en baisse : manque de fluide possible','pan'],
+ ['trf',10,'abs','Refoulement en hausse','pan'],
+ ['ic',10,'pct','Intensité du compresseur en hausse','pan'],
+ ['iso',-50,'pct','Isolement du compresseur en forte baisse','sec'],
+ ['pf',-.3,'abs','Pression d’eau en baisse','pan'],
+ ['app',5,'abs','Part de l’appoint en hausse','perf']];  /* tendance « démarrages par heure » retirée : couverte par la règle « Cycles courts probables » (P-31) */
+function diags(){const out=[];
+ RULES.forEach(r=>{try{if(r.f())out.push({k:r.k,pg:r.pg,t:r.t,w:r.w(),a:F(r.a)})}catch(e){}});
+ TREND.forEach(([id,th,mode,t,k])=>{const i=IT[id];if(!vis(i))return;const v=val(id),n=pn(S.n1[id]);if(v==null||n==null)return;
+  const d=mode==='pct'?(n?(v-n)/Math.abs(n)*100:null):v-n;if(d==null)return;
+  if(th>0?d>=th:d<=th)out.push({k,pg:i.sec,it:id,t:t+' depuis N-1',w:`N-1 ${fmt(n,2)} → ${fmt(v,2)}${i.u?' '+i.u:''} (${d>0?'+':''}${fmt(d,1)}${mode==='pct'?' %':''}${i.u&&mode==='abs'?' '+i.u:''}).`,a:'Dérive à suivre même si la valeur reste dans la plage : en rechercher la cause.'})});
+ return out.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k))}
+
+/* Champs pouvant être négatifs : bouton ± (le pavé décimal d'iOS n'a pas de touche moins). */
+const NEG=new Set(['text','tei','tci','sx_a','sx_b','sd1_a','sd1_b','sd2_a','sd2_b','sb_a','sb_b','lw1_d','lw2_d','bp','sr','sh']);
+/* Largeur des champs numériques : environ 9 caractères pour kWh, h, nombre de démarrages, µS/cm ; 7 sinon (D-1). */
+const W9=new Set(['kWh','h','µS/cm','dem']);
+const main=$('#main');
+function ctl(i){const v=k=>esc(V(k)??''),L=esc(lab(i)),ph=i.ph?` placeholder="${esc(i.ph)}"`:'';
+ const box=(k,u,lb)=>`<div class="nw">${lb?`<small>${lb}</small>`:''}<div class="nr"><input inputmode="decimal" autocomplete="off" data-k="${k}" value="${v(k)}" class="${W9.has(u)||W9.has(k)?'w9':''}" aria-label="${L+(lb?' '+esc(lb):'')}">${NEG.has(k)?`<button class="pm" data-pm="${k}" aria-label="Changer le signe : ${L+(lb?' '+esc(lb):'')}">±</button>`:''}${u?`<span class="u">${u}</span>`:''}</div></div>`;
+ const old=(id,os)=>{const c=V(id);return c&&typeof c==='string'&&!os.some(o=>(Array.isArray(o)?o[0]:o)===c)?c:null};  /* valeur d'une version antérieure, conservée */
+ const seg=(id,os)=>`<div class="seg">${os.map(o=>{const l=Array.isArray(o)?o[0]:o;return `<button data-ch="${id}" data-o="${esc(l)}" class="${V(id)===l?'on':''}">${esc(l)}</button>`}).join('')}${old(id,os)?`<button data-ch="${id}" data-o="${esc(old(id,os))}" class="on">${esc(old(id,os))} (ancienne saisie : à préciser)</button>`:''}</div>`;
+ switch(i.t){
+  case 'text':return `<input data-k="${i.id}" value="${v(i.id)}"${ph} aria-label="${L}">`;
+  case 'date':return `<input type="date" data-k="${i.id}" value="${v(i.id)}" aria-label="${L}">`;
+  case 'num':return box(i.id,i.u);
+  case 'range':return `<div class="nw"><div class="nr"><input inputmode="decimal" autocomplete="off" data-k="${i.id}_a" value="${v(i.id+'_a')}" aria-label="${L} : minimum"><span class="u">à</span><input inputmode="decimal" autocomplete="off" data-k="${i.id}_b" value="${v(i.id+'_b')}" aria-label="${L} : maximum"><span class="u">${i.u}</span></div></div>`;
+  case 'choice':{const os=opts(i);if(i.man)return seg(i.id,os)+`<p class="sub">Manœuvre (facultatif)</p>`+seg(i.id+'_m',i.man);if(i.rg)return seg(i.id,os)+box(i.id+'_r','°C','Réglage relevé');if(i.sel||os.length>4)return `<select data-sk="${i.id}" class="${V(i.id)?'':'empty'}" aria-label="${L}"><option value="">Choisir…</option>${os.map(o=>{const l=Array.isArray(o)?o[0]:o;return `<option${V(i.id)===l?' selected':''}>${esc(l)}</option>`}).join('')}${old(i.id,os)?`<option selected>${esc(old(i.id,os))}</option>`:''}</select>`;return seg(i.id,os)}
+  case 'tags':{const a=V(i.id)||[];if(i.add==='mes'&&ESS()&&!mesAll)return (a.length?`<div class="seg">${a.map(l=>`<button data-tag="${i.id}" data-o="${esc(l)}" class="on" aria-pressed="true">${esc(l)}</button>`).join('')}</div>`:'<p class="note">Aucun appareil sélectionné.</p>')+'<button class="mesm" data-mesall="1">Modifier la sélection</button>';
+   return `<div class="seg">${opts(i).map(l=>`<button data-tag="${i.id}" data-o="${esc(l)}" class="${a.includes(l)?'on':''}" aria-pressed="${a.includes(l)}">${esc(l)}</button>`).join('')}</div>`+(i.nt?'':`<input data-k="${i.id}_t" value="${v(i.id+'_t')}" placeholder="Précisions (facultatif)" aria-label="Précisions">`)+(i.add==='mes'?`<div class="addr"><input id="mesl" placeholder="Appareil" aria-label="Nouvel appareil : libellé"><input id="mesr" placeholder="Référence ou n° de série (facultatif)" aria-label="Nouvel appareil : référence ou numéro de série"><button data-addmes="1">+ Ajouter un appareil</button></div>`:'')+(i.add==='mes'&&ESS()&&mesAll?'<button class="mesm" data-mesclose="1">Fermer la liste</button>':'')}
+  case 'prop':return propHtml(i.k);
+  case 'calc':return `<div class="cv" data-cv="${i.id}"></div>`;
+  case 'pair':return box(i.id+'_a','°C','Affiché')+box(i.id+'_b','°C','Mesuré')+`<div class="cv" data-cv="${i.id}"></div>`;
+  case 'ratio':return (V('appt')==='Chaudière en relève'?box(i.id+'_a','kWh','Chaudière')+box(i.id+'_t','kWh','Total'):box(i.id+'_a','kWh','Appoint')+box(i.id+'_t','kWh','Total'))+`<div class="cv" data-cv="${i.id}"></div>`;
+  case 'law':return box(i.id+'_p','','Pente')+box(i.id+'_d','K','Décalage')+`<p class="ref" style="width:100%;margin:4px 0 0">Confort constaté</p>`+seg(i.id,LAW.o);
+  case 'resist':return box(i.id+'_p','W','P')+box(i.id+'_u','V','U')+box(i.id+'_r','Ω','R mesurée')+`<div class="cv" data-cv="${i.id}"></div>`;
+  case 'vase':return box(i.id+'_h','m','H statique')+box(i.id+'_p','bar','Gonflage')+`<div class="cv" data-cv="${i.id}"></div>`;
+ }return ''}
+/* Lot D : propositions (actions, conseils, travaux). L'application propose, le technicien valide ; seul le validé et l'ajouté sont repris. */
+const CATS=['Bon usage','Améliorations possibles','Intérêt d’un remplacement','Régulation','Réseau de distribution et désembouage','Adéquation des émetteurs'];  /* annexe 2 de l'arrêté du 24/07/2020 */
+const PK={act:{v:'actv',a:'acta',lab:'action',add:'+ Ajouter une action'},
+ trv:{v:'trvv',a:'trva',lab:'travaux',add:'+ Ajouter des travaux',quick:['Désembouage','Recherche de fuite','Remplacement anode','Vase d’expansion','Sonde à remplacer','Réglage lois d’eau','Nettoyage batterie approfondi'],head:'Propositions issues des statuts et des diagnostics : à confirmer sur place avant de les inscrire.'},
+ cns:{v:'cnsv',a:'cnsa',lab:'conseil',add:'+ Ajouter un conseil',cats:CATS,head:'Ce sont des conseils, et non des prescriptions : ils sont donnés à titre indicatif (arrêté du 24/07/2020, annexe 2).'}};
+const pvArr=k=>{const f=PK[k].v;if(!Array.isArray(S.v[f]))S.v[f]=[];return S.v[f]};
+const paArr=k=>{const f=PK[k].a;if(!Array.isArray(S.v[f]))S.v[f]=[];return S.v[f]};
+const PROPS={act:()=>{const L=[],a=(c,t)=>{if(c)L.push(t)};
+ a(V('bat')==='Nettoyée','Nettoyage de la batterie extérieure');
+ a(V('cdz')==='Débouchés','Débouchage de l’évacuation des condensats');
+ a(V('bor')==='Resserrés','Resserrage des borniers de puissance');
+ a(!!V('pot'),'Nettoyage du pot à boues ou du filtre');
+ a(V('pur')==='Faite','Purge d’air');
+ a(V('uin')==='Nettoyé','Nettoyage du module intérieur');
+ a(vis(IT.leg)&&V('leg')==='Réactivé','Réactivation du cycle anti-légionellose');
+ a(V('fu2')==='Fuite trouvée et réparée','Réparation d’une fuite frigorifique');
+ a(vis(IT.gs)&&/^Manœuvré/.test(V('gs_m')||''),'Manœuvre du groupe de sécurité');
+ a(/^Manœuvrée/.test(V('sou_m')||''),'Manœuvre de la soupape de sécurité');
+ a(!!V('vas_x'),'Regonflage du vase d’expansion à la cible'+(num('vas_h')!=null?' ('+fmt(num('vas_h')/10+.3,2)+' bar)':''));
+ a(!!V('pf_x'),'Appoint d’eau du circuit de chauffage');
+ [1,2].forEach(n=>{const id='lw'+n;if(!vis(IT[id])||!V(id+'_x'))return;const c=(o,nw)=>num(o)!=null&&num(nw)!=null?`${fmt(num(o),2)} → ${fmt(num(nw),2)}`:num(nw)!=null?`→ ${fmt(num(nw),2)}`:null;
+  const pe=c(id+'_p',id+'_np'),de=c(id+'_d',id+'_nd');a(true,`Modification de la loi d’eau ${zl(n)}`+(pe||de?' ('+[pe?'pente '+pe:'',de?'décalage '+de+' K':''].filter(Boolean).join(' ; ')+')':''))});
+ a(vis(IT.ecs_c)&&!!V('ecs_c_x'),'Modification de la consigne ECS');
+ return L},
+ cns:()=>{const L=[],dt=diags().map(d=>d.t),a=(ok,c,t)=>{if(ok)L.push({c,t})};
+ a(true,'Bon usage','Faire entretenir la PAC au moins tous les 2 ans (obligation réglementaire)');
+ a(true,'Bon usage','Garder l’unité extérieure dégagée (feuilles, neige) ; ne pas la couvrir');
+ a(dt.includes('Risque de légionellose'),'Bon usage','Maintenir l’ECS à 55 °C au moins, laisser le cycle anti-légionellose actif ; mitigeur en salle de bains (50 °C au maximum)');
+ a(dt.includes('Loi d’eau trop haute')||hotc(),'Régulation','Éviter les surchauffes ; garder une consigne modérée');
+ a(bad('app')||dt.includes('Appoint compensant un manque de puissance'),'Bon usage','Éviter les fortes relances de consigne, qui sollicitent l’appoint');
+ a(/^(Centrale seule|Absente)/.test(V('reg')||''),'Régulation','Installer une régulation par pièce (obligation pour les bâtiments existants au 1/1/2030)');
+ a(nn(num('pf'))&&num('pf')<pfMin(),'Bon usage','Surveiller la pression du circuit (1 à 2 bar à froid) ; prévenir en cas de baisse');
+ a(vis(IT.gs)&&bad('gs'),'Bon usage','Surveiller l’écoulement du groupe de sécurité ; signaler un goutte-à-goutte permanent');
+ a(['Boues','Magnétite'].includes(V('pot')),'Réseau de distribution et désembouage','Désembouage et traitement de l’eau recommandés');
+ a(V('isol')==='À reprendre','Améliorations possibles','Calorifuger les réseaux situés hors du volume chauffé');
+ a(dt.includes('Entretien réglementaire dépassé (plus de 2 ans)'),'Bon usage','Respecter la périodicité d’entretien de 2 ans');
+ a([1,2].some(n=>(n===1||two())&&em(n)==='Radiateurs'&&((num('tdp')??0)>=50||(vis(IT['lw'+n])&&V('lw'+n)==='Trop froid')||inc('plt','Pas assez chaud'))),'Adéquation des émetteurs','Vérifier l’adéquation des émetteurs à la basse température : des radiateurs basse température, un plancher chauffant ou des ventilo-convecteurs améliorent le rendement de la PAC');
+ return L},
+ trv:()=>{const L=[],dt=diags().map(d=>d.t),a=(ok,t)=>{if(ok)L.push(t)},H=id=>vis(IT[id])&&eff(id)==='H',is=(id,...o)=>vis(IT[id])&&o.includes(V(id));
+ a(is('pot','Boues','Magnétite')||dt.includes('Échangeur à plaques encrassé'),'Désembouage et traitement');
+ a(H('vas'),'Remplacement du vase d’expansion (si le regonflage ne tient pas)');
+ a(is('anod','Usée','À remplacer'),'Remplacement de l’anode');
+ a(is('anod','Voyant en défaut'),'Contrôle de l’anode à courant imposé (alimentation, électrode)');
+ a(is('fui','Fuite détectée')||is('fu2','Fuite à réparer')||dt.includes('Manque de charge probable'),'Recherche et réparation de fuite, puis charge par pesée');
+ a(dt.includes('Fuite d’eau probable')||is('fue','Fuite'),'Recherche de fuite d’eau');
+ a(H('ohm'),'Remplacement de la sonde');
+ a(vis(IT.gs)&&(bad('gs')||/^Manœuvré, fuit/.test(V('gs_m')||'')),'Remplacement du groupe de sécurité');  /* E-7 : S ou H, comme la soupape (un groupe entartré reste fuyard) */
+ a(vis(IT.sou)&&(bad('sou')||/^Manœuvrée, fuit/.test(V('sou_m')||'')),'Remplacement de la soupape de sécurité');
+ a(is('isol','À reprendre'),'Calorifugeage des réseaux hors volume chauffé');
+ a(/^(Centrale seule|Absente)/.test(vis(IT.reg)&&V('reg')||''),'Pose d’une régulation par pièce ou par zone');
+ a(H('iso'),'Diagnostic du compresseur');
+ a(H('isr')||H('res'),'Remplacement de la résistance d’appoint');
+ a(is('bat','Endommagée'),'Remise en état de la batterie');
+ a(is('mit','Absent'),'Pose d’un mitigeur thermostatique');
+ a(is('tsp','Pas de coupure'),'Remplacement du thermostat de sécurité plancher');
+ a(is('inh','Insuffisant','Absent'),'Traitement inhibiteur');
+ return L}};
+function propToggle(k,t){const a=pvArr(k),j=a.indexOf(t);if(j>=0)a.splice(j,1);else a.push(t)}
+function propAdd(k){const inp=$('#pa-'+k),t=String(inp&&inp.value||'').trim();if(!t){msg('Saisir le texte à ajouter.');return}const c=$('#pc-'+k);paArr(k).push(c?{c:c.value,t}:t)}
+function propHtml(k){const P=PK[k],props=PROPS[k](),pt=props.map(x=>x.t||x),val=pvArr(k),added=paArr(k);
+ const li=(t,sub)=>{const on=val.includes(t);return `<li><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span><button data-pv="${k}" data-t="${esc(t)}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${on?'Retirer la validation':'Valider'} : ${esc(t)}">${on?'Validée':'Valider'}</button></li>`};
+ const gone=val.filter(t=>!pt.includes(t));
+ return `<div class="pp" data-pp="${k}">${P.head?`<p class="note">${P.head}</p>`:''}<p class="sub">Propositions (${props.length}) : à valider d’un toucher</p>`+
+  (props.length?(P.cats?P.cats.filter(c=>props.some(x=>x.c===c)).map(c=>`<h4>${esc(c)}</h4><ul>${props.filter(x=>x.c===c).map(x=>li(x.t)).join('')}</ul>`).join(''):`<ul>${props.map(x=>li(x.t||x,x.c)).join('')}</ul>`)+`<button class="pall" data-pall="${k}">Tout valider</button>`:'<p class="note">Aucune proposition pour l’instant.</p>')+
+  (gone.length?`<ul>${gone.map(t=>li(t,'validée, n’est plus proposée')).join('')}</ul>`:'')+
+  (added.length?`<p class="sub">Ajoutées</p><ul>${added.map((x,j)=>`<li><span>${esc(x.t||x)}${x.c?`<small>${esc(x.c)}</small>`:''}</span><button data-pdel="${k}" data-i="${j}" aria-label="Retirer : ${esc(x.t||x)}">Retirer</button></li>`).join('')}</ul>`:'')+
+  (P.quick?`<p class="sub">Ajout rapide</p><div class="seg">${P.quick.map(q=>{const on=added.some(x=>(x.t||x)===q);return `<button data-pq="${k}" data-t="${esc(q)}" class="${on?'on':''}" aria-pressed="${on}">${esc(q)}</button>`}).join('')}</div>`:'')+
+  `<div class="addr">${P.cats?`<select id="pc-${k}" aria-label="Catégorie">${P.cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`:''}<input id="pa-${k}" placeholder="Texte libre" aria-label="${esc(P.add.replace('+ ',''))}"><button data-padd="${k}">${esc(P.add)}</button></div></div>`}
+/* D-6 : option d'intervention tracée sur le point (bouton bascule) ; loi d'eau : nouvelle pente et nouveau décalage. */
+function axHtml(i){if(!i.ax)return '';const on=!!V(i.id+'_x');let h=`<button class="axb${on?' on':''}" data-ax="${i.id}" aria-pressed="${on}">${esc(i.ax)}</button>`;
+ if(on&&i.t==='law'){const v=k=>esc(V(k)??''),L=esc(lab(i));h+=`<div class="nw"><small>Nouvelle pente</small><div class="nr"><input inputmode="decimal" autocomplete="off" data-k="${i.id}_np" value="${v(i.id+'_np')}" aria-label="${L} : nouvelle pente"></div></div><div class="nw"><small>Nouveau décalage</small><div class="nr"><input inputmode="decimal" autocomplete="off" data-k="${i.id}_nd" value="${v(i.id+'_nd')}" aria-label="${L} : nouveau décalage"><button class="pm" data-pm="${i.id}_nd" aria-label="Changer le signe : ${L} : nouveau décalage">±</button><span class="u">K</span></div></div>`}
+ return h}
+function card(i){
+ if(i.g)return vis(i)?`<h2 class="grp">${esc(i.g)}</h2>`+(i.bn==='mod'&&undoMod?`<div class="bn" role="status">Données constructeur reprises de la bibliothèque (modèle ${esc(undoMod.mod)}) — <button data-undo="mod">Annuler</button></div>`:''):'';
+ if(!vis(i))return '';
+ const mb=i.m?`<button class="mb" data-m="${i.m}" data-from="${i.id}" aria-label="Méthode ${i.m}">${i.m}</button>`:'';
+ const ref=refTxt(i);
+ const n1=i.n1?`<label class="n1">N-1 <input inputmode="decimal" data-n1="${i.id}" value="${esc(S.n1[i.id]??'')}"></label>`:'<span></span>';
+ const st=hasSt(i)?`<div class="st" data-st="${i.id}" role="group" aria-label="Statut">${['C','S','H'].map(s=>`<button data-s="${s}" class="${s}" aria-label="${{C:'Conforme',S:'À surveiller',H:'Hors tolérance'}[s]}">${s}</button>`).join('')}</div>`:'';
+ const bh=i.id==='ser'&&undoHis?`<div class="bn" role="status">N-1 repris de la visite du ${dFr(undoHis.d)} — <button data-undo="his">Annuler</button></div>`:'';
+ return `<div class="it" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}</label>${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
+
+const baseItems=()=>SEC.filter(s=>'ABCDEFG'.includes(s.id)).flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
+const allItems=()=>SEC.filter(s=>s.id!=='id'&&s.id!=='Z').flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
+function worst(sid){const s=NAV.find(x=>x.id===sid);let w='';for(const i of s.items){const e=hasSt(i)?eff(i.id):null;if(e==='H')return 'H';if(e==='S')w='S';else if(e==='C'&&!w)w='C'}return w}
+function chips(){$('#chips').innerHTML=NAV.map((s,k)=>`<button class="chip${k===S.pg?' cur':''}" data-pg="${k}"${k===S.pg?' aria-current="page"':''}><span class="dot ${s.id==='Z'||s.id==='id'?'':worst(s.id)}"></span>${esc(s.ch||s.c)}${s.id==='Z'?(n=>n?' · '+n:'')(diags().length):''}</button>`).join('');
+ const c=$('#chips .cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})}
+function header(){const B=baseItems();$('#rf').textContent=V('ref')?'· '+V('ref'):'';$('#pc').textContent=`${B.filter(i=>eff(i.id)).length}/${B.length}`}
+function cvHtml(i){const id=i.id;
+ if(i.t==='calc'){const n=val(id);let x=n==null?'—':fmt(n,i.d??1)+(i.u?' '+i.u:'');
+  if(id==='tc'||id==='te'){const man=V(id==='tc'?'tcs':'tes')==='Lue au manifold',pk=id==='tc'?'hp':'bp',P=num(pk),fl=V('fl');
+   if(man){if(n==null)x='—<small>saisir la valeur lue ci-dessus</small>'}
+   else if(!fl)x='—<small class="warn">Fluide non choisi</small><button class="lk" data-go="0">Choisir le fluide (Identification)</button>';
+   else if(!satTab(fl))x=`—<small class="warn">Pas de table pour ${esc(fl)}</small><small>Choisir « Lue au manifold » comme source.</small>`;
+   else if(P==null)x=`—<small>saisir la ${id==='tc'?'HP':'BP'} ci-dessus</small>`;
+   else if(n==null)x=`—<small class="warn">${id==='tc'?'HP':'BP'} hors plage de la table (${satTab(fl)[0][0]} à ${satTab(fl)[satTab(fl).length-1][0]} °C)</small><small>Vérifier l’unité : bar relatif.</small>`;
+   else x+=`<small>calculée depuis ${fmt(P,2)} bar relatifs (${esc(fl)}${SATD[fl]?', point de rosée':''})</small>`+(id==='tc'&&SATB[fl]?`<small>Point de bulle : ${fmt(CALC.tcb())} °C (référence du sous-refroidissement) ; le pincement utilise le point de rosée.</small>`:'')}
+  if(id==='rat'&&n!=null)x+=ratAn()?'<small>sur l’année écoulée (compteurs N et N-1)</small>':'<small>depuis la mise en service : saisir les compteurs N-1 pour le calcul sur l’année</small>';
+  if(id==='pin'&&n==null)x='—<small>nécessite Tc et la T départ primaire (page B)</small>';
+  if(id==='teq'&&n!=null)x+=cetReq()?'<small>Contrôle d’étanchéité obligatoire (12 mois, 24 avec détection)</small>':n>=5?'<small>Exempté : hermétiquement scellé et < 10 t</small>':'<small>Sous le seuil de 5 t</small>';
+  return x}
+ if(i.t==='pair'){const e=val(id);return e==null?'':`${e>0?'+':''}${fmt(e)} K<small>écart affiché − mesuré</small>`}
+ if(i.t==='ratio'){const e=val(id);return e==null?'':`${fmt(e,1)} %<small>${V('appt')==='Chaudière en relève'?'part de la chaleur fournie par la chaudière (total = chaleur PAC + chaudière)':'part de l’électricité consommée par l’appoint (total = électricité PAC + appoint)'}</small>`}
+ if(i.t==='resist'){const p=num(id+'_p'),u=num(id+'_u')??230,e=val(id);return p?`${fmt(u*u/p)} Ω attendus${e==null?'':`<small>écart ${e>0?'+':''}${fmt(e,0)} %</small>`}`:''}
+ if(i.t==='vase'){const h=num(id+'_h'),e=val(id);return h==null?'':`cible ${fmt(h/10+.3,2)} bar${e==null?'':`<small>écart ${e>0?'+':''}${fmt(e,2)} bar</small>`}`}
+ return ''}
+function refresh(){
+ main.querySelectorAll('[data-cv]').forEach(el=>{el.innerHTML=cvHtml(IT[el.dataset.cv])});
+ main.querySelectorAll('[data-st]').forEach(g=>{const id=g.dataset.st,e=eff(id),o=!!S.st[id];
+  g.querySelectorAll('button').forEach(b=>{const on=b.dataset.s===e;b.classList.toggle('on',on);b.classList.toggle('auto',on&&!o);b.setAttribute('aria-pressed',on)});
+  g.closest('.it').dataset.s=e||''});
+ main.querySelectorAll('input[inputmode=decimal]').forEach(el=>{const x=el.value.trim(),b=x!==''&&!/^[-+]$/.test(x)&&pn(x)==null;el.classList.toggle('inv',b);if(b)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')});
+ main.querySelectorAll('[data-rf]').forEach(el=>{const i=IT[el.dataset.rf];if(typeof i.ref==='function'||typeof i.src==='function')el.textContent=refTxt(i)});
+ main.querySelectorAll('[data-tg]').forEach(el=>{const i=IT[el.dataset.tg];el.classList.toggle('hot',!!(i.when&&i.when()))});
+ /* E-6 : diagnostics de l'étape, bloc replié d'une ligne ; l'état ouvert (bloc et hypothèses) est gardé pendant la saisie. */
+ const dp=$('#dgp');if(dp){const l=diags().filter(d=>epOf(d)===NAV[S.pg].id),o=dp.querySelector('details.dgs'),op=!!(o&&o.open),oi=new Set([...dp.querySelectorAll('details.dl[open]')].map(x=>x.dataset.t));
+  dp.innerHTML=l.length?`<details class="bx dgs"${op?' open':''}><summary>Diagnostics de cette étape (${l.length})</summary><div class="in">${l.map(d=>`<details class="dl ${d.k}" data-t="${esc(d.t)}"${oi.has(d.t)?' open':''}><summary>${esc(CAT[d.k].n)} · ${esc(d.t)}</summary><p>${esc(d.w)}</p><p class="dga">À vérifier : ${esc(d.a)}</p></details>`).join('')}<p class="note">Hypothèses issues de règles indicatives : à confirmer sur place.</p></div></details>`:''}
+ chips();header()}
+const suggested=()=>SEC.find(s=>s.id==='P').items.filter(i=>vis(i)&&i.when&&i.when());
+/* E-1 : bilan, présentation B (remplace A). etat() et priorites() servent aussi au PDF et au résumé (E-5). */
+const pl=(n,s,p)=>n+' '+(n>1?p:s);
+const pgx=id=>SEC.findIndex(s=>s.id===id);
+const SHORT={A:'Entrée',B:'Hydraulique',C:'Frigorifique',D:'Unité extérieure',E:'Élec. et régulation',F:'ECS et sécurité',G:'Clôture',P:'Approfondis'};
+const PRK=['sec','pan','coh','perf'];
+function etat(){const all=allItems(),n={C:0,S:0,H:0};all.forEach(i=>{const e=eff(i.id);if(e)n[e]++});
+ const dl=diags(),k=c=>dl.filter(d=>d.k===c).length,ns=k('sec'),np=k('pan'),nc=k('coh'),nf=k('perf'),filled=n.C+n.S+n.H;
+ let c,t;
+ if(ns){c='H';t='Sécurité : à traiter avant de partir'}
+ else if(n.H){c='H';t='Hors tolérance : à traiter'}
+ else if(np||nc||n.S){c='S';t='Installation à surveiller'}
+ else if(!filled){c='N';t='Visite non commencée'}  /* aucun point renseigné : jamais « conforme », même avec une piste de performance */
+ else{c='C';t='Installation conforme'}
+ const parts=[ns&&pl(ns,'risque sécurité','risques sécurité'),n.H&&pl(n.H,'point hors tolérance','points hors tolérance'),np&&pl(np,'panne probable','pannes probables'),nc&&pl(nc,'mesure à vérifier','mesures à vérifier'),n.S&&pl(n.S,'point à surveiller','points à surveiller'),nf&&pl(nf,'piste de performance','pistes de performance')].filter(Boolean);
+ const sub=parts.length?parts.join(' · '):filled?pl(filled,'point renseigné','points renseignés')+', aucun écart':'Aucun point renseigné.';
+ return {c,t,sub,n,dl,all}}
+/* Priorités : diagnostics dans l'ordre sécurité > panne probable > mesure à vérifier > performance, complétés par les points H ; 3 au plus. */
+function priorites(E){E=E||etat();const pr=E.dl.slice().sort((a,b)=>PRK.indexOf(a.k)-PRK.indexOf(b.k)).map(d=>({k:d.k,t:d.t,a:d.a,pg:d.pg,c:CAT[d.k].n}));
+ const Hs=E.all.filter(i=>eff(i.id)==='H').map(i=>({k:'H',id:i.id,t:lab(i),a:'Valeur relevée : '+shown(i.id),pg:i.sec,c:'Hors tolérance'}));
+ const top=(pr.length<3?pr.concat(Hs):pr).slice(0,3);return {top,rest:pr.length+Hs.length-top.length}}
+function bilan(){const E=etat(),{dl,all}=E,P=priorites(E);
+ const verdict=`<div class="vd ${E.c}" role="status"><b>${esc(E.t)}</b><span>${esc(E.sub)}</span></div>`;
+ const priHtml=P.top.length?`<h3>À faire en priorité</h3>${P.top.map((d,x)=>{const g=d.id?stepIdx(d.id):NAV.findIndex(s=>s.id===epOf(d));return `<button class="pi ${d.k}" ${d.id?`data-gi="${d.id}"`:`data-gd="${esc(d.t)}"`}><i>${x+1}</i><span><b>${esc(d.t)}</b><small>${esc(d.a)}</small><small class="pg">${esc(d.c)} · étape ${esc(NAV[g<0?0:g].ch||NAV[g<0?0:g].n)} ›</small></span></button>`}).join('')}${P.rest>0?`<p class="note">${pl(P.rest,'autre point','autres points')} dans « Diagnostics » et « Points relevés » ci-dessous.</p>`:''}`:'';
+ const T=suggested().filter(i=>!eff(i.id));
+ const trq=T.length?`<button class="trq" data-gi="${T[0].id}"><b>${esc(pl(T.length,'contrôle approfondi déclenché, non fait','contrôles approfondis déclenchés, non faits'))} ›</b><small>${esc(T.map(lab).join(' ; '))}</small></button>`:'';
+ const cats=SEC.filter(s=>'ABCDEFGP'.includes(s.id)).map(s=>{const its=s.items.filter(i=>hasSt(i)&&vis(i)),m={C:0,S:0,H:0};its.forEach(i=>{const e=eff(i.id);if(e)m[e]++});return {s,its,m}}).filter(o=>o.s.id!=='P'||o.m.C+o.m.S+o.m.H>0);
+ const grid=`<h3>Par catégorie</h3><div class="cg">${cats.map(({s,its,m})=>{const w=m.H?'H':m.S?'S':m.C?'C':'',t=m.C+m.S+m.H;return `<button class="${w}" data-gc="${s.id}" data-cg="${s.id}"><b>${esc(s.c)} · ${esc(SHORT[s.id]||s.n)}</b><span>${t?`<em class="eC">${m.C} C</em> · <em class="eS">${m.S} S</em> · <em class="eH">${m.H} H</em>`:'non renseigné'}${t&&t<its.length?` · ${pl(its.length-t,'vide','vides')}`:''}</span></button>`}).join('')}</div>`;
+ const dgx=dl.length?`<details class="bx" id="bxd"><summary>Diagnostics (${dl.length})</summary><div class="in">${dl.map(d=>`<details class="dl ${d.k}"><summary>${esc(CAT[d.k].n)} · ${esc(d.t)}</summary><p>${esc(d.w)}</p><p class="dga">À vérifier : ${esc(d.a)}</p></details>`).join('')}<p class="note">Hypothèses issues de règles indicatives : à confirmer sur place.</p></div></details>`:'<p class="note">Diagnostic : aucune anomalie croisée détectée avec les données saisies.</p>';
+ const H=all.filter(i=>eff(i.id)==='H'),Sv=all.filter(i=>eff(i.id)==='S');
+ const li=(i,c)=>`<li class="${c}">${esc(lab(i))}<small>${esc(shown(i.id))}</small></li>`;
+ const pts=H.length+Sv.length?`<details class="bx" id="bxp"><summary>Points relevés : ${H.length} H · ${Sv.length} S</summary><div class="in"><ul class="ls">${H.map(i=>li(i,'H')).join('')}${Sv.map(i=>li(i,'S')).join('')}</ul></div></details>`:'';
+ const B=baseItems(),miss=B.filter(i=>!eff(i.id)),done=B.length-miss.length,pct=B.length?Math.round(done/B.length*100):0;
+ return `${verdict}${priHtml}${trq}${grid}${dgx}${pts}
+ <h3>Avancement</h3><div class="pb" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="note">${done} points sur ${B.length} renseignés.${miss.length?' Restent : '+esc(miss.slice(0,4).map(lab).join(' ; '))+(miss.length>4?'…':''):''}</p>
+ <div class="act"><button class="pr" id="bpdf">Générer le PDF de clôture</button><button id="bcopy">Copier le résumé (texte)</button><button id="bnew">Nouvelle visite</button></div>
+ <p class="note">Les saisies sont gardées sur ce téléphone jusqu’à « Nouvelle visite ». Les valeurs de référence sont des ordres de grandeur : la notice du constructeur prime.</p>
+ <div id="cpbox"></div>`}
+function render(keep){const s=NAV[S.pg],y=window.scrollY;
+ let body=s.id==='Z'?bilan():cardsOf(s);
+ main.innerHTML=`<h1>${s.id==='Z'||s.id==='id'?'':esc(s.c)+' · '}${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p>`+(s.id==='Z'?'':'<div id="dgp"></div>')+body;
+ $('#prev').disabled=S.pg===0;$('#next').disabled=S.pg===NAV.length-1;
+ $('#next').textContent=S.pg===NAV.length-2?'Bilan ›':'Suivant ›';
+ refresh();window.scrollTo(0,keep?y:0)}
+function go(k){if(k<0||k>=NAV.length)return;modStore();S.pg=k;mesAll=false;save();render()}
+
+let back=null;
+function prmHtml(){const L=LS.get(KMOD,{m:{}}),m=Object.entries(L.m||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ const dk=d=>Object.entries(d||{}).map(([k,v])=>({ksh_a:'SH min',ksh_b:'SH max',ksr_a:'SR min',ksr_b:'SR max',ktrf:'protection refoulement',kdeb:'débit min.',kdt_a:'ΔT min',kdt_b:'ΔT max'}[k]||k)+' '+v).join(', ');
+ return appHtml()+sauvHtml()+`<h3>Bibliothèque de modèles</h3><p class="note">Données constructeur mémorisées sur ce téléphone par marque et modèle ; reprises automatiquement à la saisie d’un modèle connu.</p>`+
+  (m.length?`<ul class="pl">${m.map(([k,e])=>`<li><span>${esc(e.mq)} ${esc(e.mod)}<small>${esc(dk(e.d))}</small></span><button data-delmod="${esc(k)}" aria-label="Supprimer ${esc(e.mq+' '+e.mod)}">Supprimer</button></li>`).join('')}</ul>`:'<p class="note">Aucun modèle mémorisé.</p>')+
+  `<h3>Parc d’appareils de mesure</h3><p class="note">Liste proposée à l’étape 5 (Clôture) ; la sélection de la visite précédente est précochée.</p><ul class="pl">${parc().items.map((a,k)=>`<li><span>${esc(parcLab(a))}</span><button data-delparc="${k}" aria-label="Supprimer ${esc(parcLab(a))}">Supprimer</button></li>`).join('')}</ul><div class="addr"><input id="prl" placeholder="Appareil" aria-label="Nouvel appareil : libellé"><input id="prr" placeholder="Référence ou n° de série (facultatif)" aria-label="Nouvel appareil : référence ou numéro de série"><button data-addparc="1">+ Ajouter un appareil</button></div>`+histoHtml()}
+/* F-3 : sauvegarde. Export : un fichier JSON avec la visite en cours, l'historique, le parc et les modèles, tels qu'ils sont stockés.
+   Import : validation stricte, aperçu, fusion (historique : le plus récent par n° de série ; parc : union ; modèles : fusion comme modStore ;
+   visite : garder celle du téléphone par défaut, ou la remplacer). L'état d'avant l'import est gardé (pacAvantImport.v1) pour « Annuler l'import ». */
+const KSAUV=['pacChecklist.v5','pacHisto.v1','pacParc.v1','pacModeles.v1'],KAVANT='pacAvantImport.v1',SAUVMAX=5*1024*1024;
+let impEnCours=null,impVisite='garder',impErreur='';
+const objPur=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const clesSures=x=>{if(Array.isArray(x))return x.every(clesSures);if(objPur(x))return Object.keys(x).every(k=>!['__proto__','constructor','prototype'].includes(k)&&clesSures(x[k]));return x==null||['string','number','boolean'].includes(typeof x)};
+const txtOk=x=>x==null||typeof x==='string';
+function valSauv(o){
+ if(!objPur(o)||o.format!=='pac-sauvegarde')return 'ce fichier n’est pas une sauvegarde de cette application';
+ if(o.version!==1)return 'version de sauvegarde non prise en charge';
+ if(typeof o.cree!=='string'||!objPur(o.cles))return 'format incomplet';
+ const ks=Object.keys(o.cles);if(!ks.length||ks.some(k=>!KSAUV.includes(k)))return 'contenu inattendu';
+ if(!clesSures(o.cles))return 'contenu non valide';
+ const c=o.cles,v=c['pacChecklist.v5'],h=c['pacHisto.v1'],pa=c['pacParc.v1'],m=c['pacModeles.v1'];
+ if(v!==undefined&&(!objPur(v)||!objPur(v.v)||(v.n1!=null&&!objPur(v.n1))||(v.st!=null&&!objPur(v.st))||v.ver!==VER||['date','der','msv'].some(k=>v.v[k]!=null&&v.v[k]!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.v[k])))))return 'visite en cours non valide';
+ if(h!==undefined&&(!objPur(h)||!objPur(h.h)||Object.values(h.h).some(e=>!objPur(e)||typeof e.s!=='string'||!e.s.trim()||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.site)||(e.n1!=null&&!objPur(e.n1))||(e.t!=null&&typeof e.t!=='number'))))return 'historique non valide';
+ if(pa!==undefined&&(!objPur(pa)||!Array.isArray(pa.items)||pa.items.some(a=>!objPur(a)||typeof a.l!=='string'||!a.l.trim()||!txtOk(a.r))||(pa.last!=null&&(!Array.isArray(pa.last)||pa.last.some(x=>typeof x!=='string')))))return 'parc non valide';
+ if(m!==undefined&&(!objPur(m)||!objPur(m.m)||Object.values(m.m).some(e=>!objPur(e)||!txtOk(e.mq)||!txtOk(e.mod)||(e.d!=null&&!objPur(e.d))||(e.t!=null&&typeof e.t!=='number'))))return 'modèles non valides';
+ return null}
+function sauvExport(){save();const cles={'pacChecklist.v5':JSON.parse(JSON.stringify(S))};
+ for(const k of KSAUV.slice(1)){const x=LS.get(k,null);if(x)cles[k]=x}
+ const o={format:'pac-sauvegarde',version:1,cree:new Date().toISOString(),app:APPV.v+(APPV.d?' du '+APPV.d:''),cles};
+ return exporter(new Blob([JSON.stringify(o)],{type:'application/json'}),'Entretien-PAC_sauvegarde_'+today()+'.json','Sauvegarde',true)}
+async function sauvLire(f){impEnCours=null;impErreur='';impVisite='garder';
+ if(!f){return}
+ if(f.size>SAUVMAX)impErreur='fichier trop volumineux (5 Mo au plus)';
+ else{let o=null;try{o=JSON.parse(await f.text())}catch(e){impErreur='fichier illisible (JSON attendu)'}
+  if(!impErreur){const er=valSauv(o);if(er)impErreur=er;else impEnCours=o}}
+ if(impErreur)msg('Import refusé : '+impErreur+'. Rien n’a été modifié.');
+ $('#prmc').innerHTML=prmHtml()}
+function sauvApercu(){const o=impEnCours,c=o.cles,v=c['pacChecklist.v5'],nh=c['pacHisto.v1']?Object.keys(c['pacHisto.v1'].h).length:0,np=c['pacParc.v1']?c['pacParc.v1'].items.length:0,nm=c['pacModeles.v1']?Object.keys(c['pacModeles.v1'].m).length:0;
+ const vt=v?`référence ${esc(v.v.ref||'sans référence')}, du ${esc(dFr(v.v.date)||'—')}`:'aucune';
+ return `<div class="impv" role="region" aria-label="Aperçu de l’import"><p><b>Sauvegarde du ${esc(dFr(String(o.cree).slice(0,10))||'—')}</b></p><ul>
+  <li>Historique : ${pl(nh,'machine','machines')}</li><li>Parc : ${pl(np,'appareil','appareils')}</li><li>Modèles : ${nm}</li><li>Visite en cours dans le fichier : ${vt}</li></ul>`+
+  (v?`<p class="sub">Visite en cours</p><div class="seg">${[['garder','Garder la visite de ce téléphone'],['remplacer','Remplacer par celle du fichier']].map(([k,l])=>`<button data-impv="${k}" class="${impVisite===k?'on':''}" aria-pressed="${impVisite===k}">${l}</button>`).join('')}</div>`:'')+
+  `<p class="note">Historique : l’entrée la plus récente l’emporte, n° de série par n° de série. Parc et modèles : fusionnés.</p><button class="pbtn" data-impok="1">Importer</button><button class="pbtn sec" data-impno="1">Abandonner</button></div>`}
+function sauvAppliquer(){const c=impEnCours.cles;save();
+ const avant={cree:new Date().toISOString(),cles:{}};KSAUV.forEach(k=>{let r=null;try{r=localStorage.getItem(k)}catch(e){}avant.cles[k]=r});
+ if(!LS.set(KAVANT,avant)){msg('Import impossible : stockage plein. Rien n’a été modifié.');return}
+ if(c['pacHisto.v1']){const H=LS.get(KHIS,{h:{}});H.h=H.h||{};for(const e of Object.values(c['pacHisto.v1'].h)){const k=serKey(e.s);if(!H.h[k]||(e.t||0)>(H.h[k].t||0))H.h[k]=e}
+  const ks=Object.keys(H.h);if(ks.length>HMAX)ks.sort((a,b)=>(H.h[a].t||0)-(H.h[b].t||0)).slice(0,ks.length-HMAX).forEach(x=>delete H.h[x]);LS.set(KHIS,H)}
+ if(c['pacParc.v1']){const stocke=!!LS.get(KPARC,null),Pl=stocke?parc():{items:[],last:[]},lb=new Set(Pl.items.map(parcLab));  /* téléphone sans parc enregistré : le parc du fichier tel quel (un appareil retiré n'est pas réintroduit) */
+  c['pacParc.v1'].items.forEach(a=>{const it={l:a.l.trim(),r:String(a.r||'').trim()};if(!lb.has(parcLab(it))){Pl.items.push(it);lb.add(parcLab(it))}});
+  if(!stocke)Pl.last=(c['pacParc.v1'].last||[]).filter(x=>lb.has(x));LS.set(KPARC,Pl)}
+ if(c['pacModeles.v1']){const L=LS.get(KMOD,{m:{}});L.m=L.m||{};for(const [k,e] of Object.entries(c['pacModeles.v1'].m)){const l=L.m[k];
+   if(!l)L.m[k]=e;else{const nv=(e.t||0)>(l.t||0),a=nv?l:e,b=nv?e:l;L.m[k]={mq:b.mq,mod:b.mod,d:Object.assign({},a.d||{},b.d||{}),t:Math.max(l.t||0,e.t||0)}}}LS.set(KMOD,L)}
+ if(c['pacChecklist.v5']&&impVisite==='remplacer')remplacerVisite(JSON.parse(JSON.stringify(c['pacChecklist.v5'])));
+ impEnCours=null;save();$('#prmc').innerHTML=prmHtml();msg('Import effectué.'+(c['pacChecklist.v5']?impVisite==='remplacer'?' Visite remplacée par celle du fichier.':' Visite de ce téléphone conservée.':''))}
+function remplacerVisite(o){for(const k of ['v','n1','st']){for(const x of Object.keys(S[k]))delete S[k][x];Object.assign(S[k],objPur(o[k])?o[k]:{})}
+ S.pg=Number.isInteger(o.pg)&&o.pg>=0&&o.pg<NAV.length?o.pg:0;S.ver=VER;undoMod=null;undoHis=null;mesAll=false}
+function sauvAnnuler(){const A=LS.get(KAVANT,null);if(!A||!objPur(A.cles))return;
+ try{for(const k of KSAUV){const r=A.cles[k];if(r==null)localStorage.removeItem(k);else localStorage.setItem(k,r)}}catch(e){msg('Annulation impossible : stockage indisponible.');return}
+ let o=null;try{o=JSON.parse(A.cles['pacChecklist.v5']||'null')}catch(e){}if(o&&objPur(o.v))remplacerVisite(o);
+ try{localStorage.removeItem(KAVANT)}catch(e){}save();$('#prmc').innerHTML=prmHtml();msg('Import annulé : données d’avant l’import rétablies.')}
+/* F-2 : version autonome (pages/) : service worker, nouvelle version, état hors réseau, aide d'installation.
+   Jamais dans l'artifact (window.claude présent, ou page dans un cadre) ; seulement pour une version construite, en https ou sur localhost. */
+const DANS_CADRE=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const AUTONOME=()=>!window.claude&&!DANS_CADRE;
+const INSTALLEE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+let swReg=null,swPret=false,swRecharge=false;
+function swInit(){if(!AUTONOME()||APPV.v==='source'||!('serviceWorker' in navigator))return;
+ if(!(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))return;
+ try{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swRecharge){save();location.reload()}else swEtat()});
+  navigator.serviceWorker.register('./sw.js').then(reg=>{swReg=reg;
+   const suivre=w=>{if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)nouvelle();swEtat()})};
+   if(reg.waiting&&navigator.serviceWorker.controller)nouvelle();
+   suivre(reg.installing);reg.addEventListener('updatefound',()=>suivre(reg.installing));swEtat()}).catch(()=>{})}catch(e){}}
+function nouvelle(){const b=$('#nv');if(b)b.hidden=false}  /* jamais de rechargement automatique : l'utilisateur choisit le moment */
+function recharger(){save();const w=swReg&&swReg.waiting;if(w){swRecharge=true;w.postMessage({type:'SKIP_WAITING'})}else location.reload()}
+async function swEtat(){let ok=false;try{if('caches' in window&&await caches.has('pac-'+APPV.v)){const c=await caches.open('pac-'+APPV.v);ok=(await c.keys()).length>=APPV.n&&APPV.n>0}}catch(e){}
+ swPret=ok;const z=$('#appz');if(z)z.outerHTML=appHtml()}
+function appHtml(){const v=APPV.v==='source'?'version de travail (fichier source)':'version '+esc(APPV.v)+(APPV.d?' du '+esc(dFr(APPV.d)):'');
+ return `<div id="appz"><h3>Application</h3><p class="note">Entretien PAC, ${v}.${APPV.v==='source'?'':swPret?' <b>Hors réseau prêt</b> : l’application fonctionne sans connexion.':' Préparation du fonctionnement hors réseau…'}</p>`+
+  (AUTONOME()&&!INSTALLEE()?`<p class="note aidei"><b>Installer sur l’iPhone.</b> Chrome : bouton Partager → Ajouter à l’écran d’accueil. Toujours ouvrir l’application par cette icône : ses données sont séparées de celles du navigateur.</p>`:'')+'</div>'}
+function sauvHtml(){const A=LS.get(KAVANT,null);
+ return `<h3>Sauvegarde des données</h3><p class="note">Un fichier qui contient la visite en cours, l’historique, le parc et les modèles de ce téléphone. Gardez-le hors du téléphone (Fichiers, Mail) ; il sert aussi à passer à un autre appareil.</p>
+ <button class="pbtn" data-sexp="1">Exporter une sauvegarde</button><button class="pbtn" data-simp="1">Importer une sauvegarde</button><input type="file" id="bimp" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde">`+
+ (impErreur?`<p class="note err" role="alert">Import refusé : ${esc(impErreur)}. Rien n’a été modifié.</p>`:'')+(impEnCours?sauvApercu():'')+
+ (A&&A.cree?`<p class="note">Dernier import le ${esc(dFr(String(A.cree).slice(0,10)))} : l’état d’avant est gardé.</p><button class="pbtn sec" data-sundo="1">Annuler l’import</button>`:'')}
+function histoHtml(){const h=Object.values(LS.get(KHIS,{h:{}}).h||{}).sort((a,b)=>(b.t||0)-(a.t||0));
+ return `<h3>Historique des machines (N-1)</h3><p class="note">${h.length} machine(s) sur ${HMAX} au plus. Valeurs enregistrées à la génération du PDF ou à « Nouvelle visite », reprises en N-1 à la saisie d’un n° de série connu. Aucune donnée client : n° de série, date, référence d’intervention et commune.</p>`+
+  (h.length?`<ul class="pl">${h.map(e=>`<li><span>${esc(e.s)}<small>${esc(dFr(e.d))}${e.site?' · '+esc(e.site):''}${e.ref?' · '+esc(e.ref):''}</small></span><button data-delhis="${esc(serKey(e.s))}" aria-label="Supprimer l’historique de ${esc(e.s)}">Supprimer</button></li>`).join('')}</ul><button class="purge" data-purge="1">Vider l’historique</button>`:'<p class="note">Historique vide.</p>')}
+function openP(){$('#prmc').innerHTML=prmHtml();const s=$('#prm');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('#prmback').focus()}
+function closeP(){impEnCours=null;impErreur='';$('#prm').hidden=true;document.body.style.overflow='';$('#bprm').focus();render(true)}
+function openM(m,from){back=from;$('#mt').textContent=m+' · '+M[m].t;$('#mc').innerHTML=M[m].h;const sh=$('#sheet');sh.hidden=false;sh.scrollTop=0;document.body.style.overflow='hidden';$('#mback').focus()}
+function closeM(){$('#sheet').hidden=true;document.body.style.overflow='';const el=back&&document.getElementById('it-'+back);
+ if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);const b=el.querySelector('.mb');if(b)b.focus({preventScroll:true})}}
+let tt;function msg(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
+
+main.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.k){S.v[t.dataset.k]=t.value;save();refresh()}
+ else if(t.dataset.n1){S.n1[t.dataset.n1]=t.value;save();refresh()}});
+main.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.sk){S.v[t.dataset.sk]=t.value;save();if(t.dataset.sk==='mq'){undoMod=null;modApply()||modStore()}render(true)}
+ else if(t.dataset.k==='mod'){undoMod=null;if(modApply())render(true);else modStore()}
+ else if(t.dataset.k==='ser'){undoHis=null;histoApply();render(true)}
+ else if(t.dataset.k&&KF.includes(t.dataset.k))modStore()});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ch){const k=b.dataset.ch,o=b.dataset.o;S.v[k]=V(k)===o?'':o;save();render(true)}
+ else if(b.dataset.tag){const k=b.dataset.tag,o=b.dataset.o,none=/^Aucun/.test(o);let a=(V(k)||[]).slice();
+  if(a.includes(o))a=a.filter(x=>x!==o);else{a=none?[o]:a.filter(x=>!/^Aucun/.test(x)).concat(o)}S.v[k]=a;if(k==='mes')parcLast(a);save();render(true)}
+ else if(b.dataset.addmes){const lb=parcAdd($('#mesl').value,$('#mesr').value);if(!lb){msg('Saisir le libellé de l’appareil.');return}const a=(Array.isArray(V('mes'))?V('mes'):[]).filter(x=>x!==lb).concat(lb);S.v.mes=a;parcLast(a);save();render(true);msg('Appareil ajouté au parc.')}
+ else if(b.dataset.ax){const k=b.dataset.ax+'_x';S.v[k]=!V(k);save();render(true)}
+ else if(b.dataset.pv){propToggle(b.dataset.pv,b.dataset.t);save();render(true)}
+ else if(b.dataset.pall){PROPS[b.dataset.pall]().forEach(x=>{const t=x.t||x;const a=pvArr(b.dataset.pall);if(!a.includes(t))a.push(t)});save();render(true)}
+ else if(b.dataset.padd){propAdd(b.dataset.padd);save();render(true)}
+ else if(b.dataset.pdel){const a=paArr(b.dataset.pdel);a.splice(+b.dataset.i,1);save();render(true)}
+ else if(b.dataset.mesall){mesAll=true;render(true)}
+ else if(b.dataset.mesclose){mesAll=false;render(true)}
+ else if(b.dataset.pq){const a=paArr(b.dataset.pq),t=b.dataset.t,j=a.findIndex(x=>(x.t||x)===t);if(j>=0)a.splice(j,1);else a.push(t);save();render(true)}
+ else if(b.dataset.pm){const k=b.dataset.pm,x=String(V(k)??'').trim();S.v[k]=x.startsWith('-')?x.slice(1):'-'+x;const inp=main.querySelector(`input[data-k="${k}"]`);if(inp)inp.value=S.v[k];save();refresh()}
+ else if(b.dataset.s){const id=b.closest('[data-st]').dataset.st,s=b.dataset.s;if(S.st[id]===s)delete S.st[id];else S.st[id]=s;save();refresh()}
+ else if(b.dataset.m)openM(b.dataset.m,b.dataset.from);
+ else if(b.dataset.gi)goItem(b.dataset.gi);
+ else if(b.dataset.gd)goDiag(b.dataset.gd);
+ else if(b.dataset.gc)goCat(b.dataset.gc);
+ else if(b.dataset.go)go(+b.dataset.go);
+ else if(b.dataset.undo==='his'){if(undoHis){undoHis.keys.forEach(k=>delete S.n1[k]);if(undoHis.der)delete S.v.der}undoHis=null;save();render(true);msg('Valeurs N-1 retirées.')}
+ else if(b.dataset.undo==='mod'){if(undoMod)undoMod.keys.forEach(k=>delete S.v[k]);undoMod=null;save();render(true);msg('Données constructeur retirées.')}
+ else if(b.id==='bpdf')doPdf();
+ else if(b.id==='bcopy')doCopy();
+ else if(b.id==='bnew'){$('#dlg').hidden=false;$('#dno').focus()}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)go(+b.dataset.pg)});
+$('#prev').addEventListener('click',()=>go(S.pg-1));
+$('#next').addEventListener('click',()=>go(S.pg+1));
+$('#mback').addEventListener('click',closeM);
+$('#bprm').addEventListener('click',openP);$('#prmback').addEventListener('click',closeP);
+$('#prmc').addEventListener('change',e=>{if(e.target.id==='bimp'){const f=e.target.files&&e.target.files[0];e.target.value='';sauvLire(f)}});
+$('#prmc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sexp){sauvExport();return}
+ if(b.dataset.simp){$('#bimp').click();return}
+ if(b.dataset.impv){impVisite=b.dataset.impv;$('#prmc').innerHTML=prmHtml();return}
+ if(b.dataset.impok){if(impEnCours)sauvAppliquer();return}
+ if(b.dataset.impno){impEnCours=null;impErreur='';$('#prmc').innerHTML=prmHtml();msg('Import abandonné : rien n’a été modifié.');return}
+ if(b.dataset.sundo){sauvAnnuler();return}
+ if(b.dataset.delparc!=null&&b.dataset.delparc!==''){const P=parc();P.items.splice(+b.dataset.delparc,1);LS.set(KPARC,P);$('#prmc').innerHTML=prmHtml();msg('Appareil retiré du parc.');return}
+ if(b.dataset.addparc){if(!parcAdd($('#prl').value,$('#prr').value)){msg('Saisir le libellé de l’appareil.');return}$('#prmc').innerHTML=prmHtml();msg('Appareil ajouté au parc.');return}
+ if(b.dataset.delhis){const H=LS.get(KHIS,{h:{}});delete (H.h||{})[b.dataset.delhis];LS.set(KHIS,H);$('#prmc').innerHTML=prmHtml();msg('Machine retirée de l’historique.');return}
+ if(b.dataset.purge==='1'){b.dataset.purge='2';b.textContent='Confirmer : vider tout l’historique';return}
+ if(b.dataset.purge==='2'){LS.set(KHIS,{h:{}});$('#prmc').innerHTML=prmHtml();msg('Historique vidé.');return}
+ if(b.dataset.delmod){const L=LS.get(KMOD,{m:{}});delete (L.m||{})[b.dataset.delmod];LS.set(KMOD,L);$('#prmc').innerHTML=prmHtml();msg('Modèle supprimé de la bibliothèque.')}});
+const closeD=()=>{$('#dlg').hidden=true;const b=$('#bnew');if(b)b.focus()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#sheet').hidden)closeM();else if(!$('#prm').hidden)closeP();else if(!$('#dlg').hidden)closeD()}
+ else if(e.key==='Tab'){if(!$('#sheet').hidden){e.preventDefault();$('#mback').focus()}
+  else if(!$('#prm').hidden){const f=[...$('#prm').querySelectorAll('button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}
+  else if(!$('#dlg').hidden){e.preventDefault();(document.activeElement===$('#dno')?$('#dyes'):$('#dno')).focus()}}});
+$('#dno').addEventListener('click',closeD);
+$('#dyes').addEventListener('click',()=>{histoRecord();const tech=V('tech'),mode=V('mode');S.v=Object.assign({date:today(),mes:parc().last.slice()},tech?{tech}:{},DEF,mode?{mode}:{});undoMod=null;undoHis=null;mesAll=false;S.n1={};S.st={};S.pg=0;save();$('#dlg').hidden=true;render();msg('Nouvelle visite prête.')});
+
+/* ---------- Rapport ---------- */
+const clean=s=>String(s??'').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/↔/g,'<->').replace(/→/g,'->').replace(/₂/g,'2').replace(/≈/g,'~').replace(/Ω/g,'ohm').replace(/[−–—]/g,'-').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/·/g,'-').replace(/×/g,'x').replace(/…/g,'...').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[  ]/g,' ').replace(/∞/g,'OL').replace(/€/g,'EUR').replace(/✓/g,'OK').replace(/[\u200d\ufe0f]/g,'').replace(/\p{Extended_Pictographic}/gu,'').replace(/[^\x00-\xff]/g,'?');
+function groups(){const out=[];SEC.filter(s=>s.id!=='Z'&&s.id!=='id').forEach(s=>{const rows=s.items.filter(i=>i.id&&vis(i)&&(s.id!=='P'||eff(i.id)||(i.when&&i.when()))).map(i=>({l:lab(i),v:shown(i.id),r:(F(i.src)?'['+F(i.src)+'] ':'')+cleanRef(i.t==='vase'?'H/10 + 0,3 bar':i.t==='resist'?'U²/P, écart ≤ 10 %':(F(i.ref)||''),F(i.src)),s:hasSt(i)?(eff(i.id)||''):'',n:i.n1?(S.n1[i.id]||''):'',tg:s.id==='P'&&i.when&&i.when()}));if(rows.length)out.push({s,rows})});return out}
+function counts(){const n={C:0,S:0,H:0};allItems().forEach(i=>{const e=eff(i.id);if(e)n[e]++});return n}
+const zoneTxt=n=>`${em(n)||'-'}${V('c'+n)?', '+V('c'+n).toLowerCase():''}`;
+function idRows(){const r=[['Type de visite',V('mode')||'-'],['Marque / modèle',[V('mq'),V('mod')].filter(Boolean).join(' ')||'-'],['N° de série',V('ser')||'-'],['Type',V('typ')||'-'],['Usage',V('rev')||'-'],['Fluide / charge',(V('fl')||'-')+(V('chg')?' / '+V('chg')+' kg':'')],['Tonnage éq. CO₂',shown('teq')],['Puissance',V('pw')?V('pw')+' kW':'-'],['Alimentation',V('ali')||'-'],['Zone 1',zoneTxt(1)]];
+ if(two())r.push(['Zone 2',zoneTxt(2)]);r.push(['Tampon',V('tamp')||'-'],['ECS',V('ecs')||'-']);if(ecsOn())r.push(['Ballon',V('ano')||'-']);r.push(['Appoint',V('appt')||'-'],['T ext. / fréquence',`${shown('text')} / ${shown('frq')}`]);return r}
+function txt(){const n=counts(),E=etat(),PR=priorites(E),L=[`RAPPORT D'ENTRETIEN PAC — ${V('ref')||'sans réf.'} — ${V('date')||''}`,`Technicien : ${V('tech')||'—'} · Site : ${V('site')||'—'}`,
+  /* E-5 : bandeau d'état et priorités en tête du résumé */
+  `ÉTAT : ${E.t} (${E.sub})`,...(PR.top.length?['À FAIRE EN PRIORITÉ',...PR.top.map((d,x)=>`${x+1}. ${d.t} : ${d.a}`)]:[]),'',...idRows().map(r=>`${r[0]} : ${r[1]}`),`Bilan : ${n.C} C / ${n.S} S / ${n.H} H`,''];
+ const dl=diags();if(dl.length){L.push('DIAGNOSTIC (hypothèses à vérifier)');dl.forEach(d=>L.push(`- [${CAT[d.k].n}] ${d.t} : ${d.w} À vérifier : ${d.a}`));L.push('')}
+ groups().forEach(g=>{L.push(`[${g.s.c}] ${g.s.n}`);g.rows.forEach(r=>L.push(`- ${r.l} : ${r.v}${r.s?' ['+r.s+']':''}${r.n?' (N-1 '+r.n+')':''}`));L.push('')});return L.join('\n')}
+async function doCopy(){const t=txt();try{await navigator.clipboard.writeText(t);msg('Résumé copié.')}catch(e){$('#cpbox').innerHTML='<p class="note">Copie automatique refusée : sélectionnez le texte ci-dessous.</p><textarea class="ta" readonly></textarea>';const ta=$('#cpbox textarea');ta.value=t;ta.focus();ta.select()}}
+let DL=null;
+try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
+ const doc=new J.jsPDF({unit:'mm',format:'a4'}),L=14,W=182,BOT=283;let y=0;
+ const COL={C:[23,128,74],S:[176,106,0],H:[212,0,42],coh:[0,87,184],sec:[212,0,42],pan:[176,106,0],perf:[130,130,130]};
+ const T=(s,x,yy,o)=>doc.text(clean(s),x,yy,o);
+ doc.setFillColor(17,17,17);doc.rect(0,0,210,26,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);T("Rapport d'entretien - PAC air/eau",L,11);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);T(`Réf. ${V('ref')||'-'}   ·   ${V('date')||''}   ·   Technicien : ${V('tech')||'-'}   ·   Site : ${V('site')||'-'}`,L,18);
+ doc.setFillColor(0,87,184);doc.rect(0,26,105,1.6,'F');doc.setFillColor(212,0,42);doc.rect(105,26,105,1.6,'F');
+ doc.setTextColor(17);y=36;
+ const id=idRows();doc.setFontSize(9);doc.setFont('helvetica','normal');let yy=y;  /* valeurs complètes, retour à la ligne (plus de troncature) */
+ for(let k=0;k<id.length;k+=2){const two=[id[k],id[k+1]],ls=two.map(r=>r?doc.splitTextToSize(clean(r[1]),56):[]);
+  two.forEach((r,c)=>{if(!r)return;const x=L+c*93;doc.setFont('helvetica','bold');T(r[0],x,yy);doc.setFont('helvetica','normal');doc.text(ls[c],x+33,yy)});
+  yy+=Math.max(5.6,Math.max(ls[0].length,ls[1].length)*4+1.6)}
+ y=yy+4;
+ const n=counts();doc.setFont('helvetica','bold');doc.setFontSize(11);T('Bilan',L,y);y+=3;
+ ['C','S','H'].forEach((s,k)=>{const x=L+k*61;doc.setFillColor(...COL[s]);doc.rect(x,y,58,13,'F');doc.setTextColor(255);doc.setFontSize(16);T(String(n[s]),x+4,y+9);doc.setFontSize(9);T({C:'Conforme',S:'À surveiller',H:'Hors tolérance'}[s],x+16,y+8.5)});
+ doc.setTextColor(17);y+=19;
+ /* E-5 : sous les cases C/S/H, le bandeau d'état (texte et couleur) et les 3 priorités (titre et action), avant la section Diagnostic. */
+ {const E=etat(),PR=priorites(E),BC={H:COL.H,S:[154,92,0],C:COL.C,N:[90,90,90]};
+  doc.setFontSize(9);const sl=doc.splitTextToSize(clean(E.sub),W-8),h=8.5+sl.length*4;
+  doc.setFillColor(...BC[E.c]);doc.rect(L,y,W,h,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(12);T(E.t,L+4,y+6.2);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(sl,L+4,y+11);doc.setTextColor(17);y+=h+6;
+  if(PR.top.length){doc.setFont('helvetica','bold');doc.setFontSize(10);T('À faire en priorité',L,y);y+=5;doc.setFontSize(9);
+   PR.top.forEach((d,x)=>{const ls=doc.splitTextToSize(clean(`${x+1}. ${d.t} : ${d.a}`),W-6);if(y+ls.length*4>BOT){doc.addPage();y=16}
+    doc.setFillColor(...(COL[d.k]||COL.H));doc.rect(L,y-3,2.5,ls.length*4,'F');doc.setFont('helvetica','normal');doc.text(ls,L+5,y);y+=ls.length*4+1.5});
+   y+=3}}
+ const grp=groups(),flag=grp.flatMap(g=>g.rows.filter(r=>r.s==='H'||r.s==='S').map(r=>({...r,c:g.s.c})));
+ const sug=suggested().filter(i=>!eff(i.id));
+ const para=(head,arr,fn)=>{if(!arr.length)return;if(y>262){doc.addPage();y=16}doc.setFont('helvetica','bold');doc.setFontSize(10);T(head,L,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
+  arr.forEach(a=>{const ls=doc.splitTextToSize(clean(fn(a)),W-6);if(y+ls.length*4>BOT){doc.addPage();y=16}if(a.s){doc.setFillColor(...COL[a.s]);doc.rect(L,y-3,2.5,ls.length*4,'F')}doc.text(ls,L+5,y);y+=ls.length*4+1.5});y+=3};
+ para('Diagnostic - hypothèses à vérifier sur place',diags().map(d=>({...d,s:d.k})),d=>`[${CAT[d.k].n}] ${d.t} : ${d.w}  À vérifier : ${d.a}`);
+ para('Points hors tolérance et à surveiller',flag.sort((a,b)=>a.s===b.s?0:a.s==='H'?-1:1),r=>`[${r.s}] ${r.c} - ${r.l} : ${r.v}${r.n?'  (N-1 : '+r.n+')':''}`);
+ para('Contrôles approfondis déclenchés, non réalisés',sug,i=>`${lab(i)} - ${i.trig}`);
+ const trv=shown('trv');if(trv!=='—')para('Travaux à prévoir',[{}],()=>trv);
+ const cw=[64,50,44,10,14],cx=cw.reduce((a,w,k)=>(a.push(k?a[k-1]+cw[k-1]:L),a),[]);
+ const th=()=>{doc.setFillColor(235,235,235);doc.rect(L,y-3.6,W,5.4,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);['Point','Valeur','Référence','Statut','N-1'].forEach((h,k)=>T(h,cx[k]+1,y));y+=4.5;doc.setFont('helvetica','normal')};
+ grp.forEach(g=>{if(y>255){doc.addPage();y=16}y+=3;doc.setFont('helvetica','bold');doc.setFontSize(11);T(`${g.s.c} - ${g.s.n}`,L,y);y+=5;th();doc.setFontSize(8);
+  g.rows.forEach(r=>{const cells=[r.l+(r.tg?' (déclenché)':''),r.v,r.r,'',r.n].map((c,k)=>doc.splitTextToSize(clean(c),cw[k]-2));const h=Math.max(...cells.map(c=>c.length))*3.4+1.6;
+   if(y+h>BOT){doc.addPage();y=16;th();doc.setFontSize(8)}
+   cells.forEach((c,k)=>doc.text(c,cx[k]+1,y));
+   if(r.s){doc.setFillColor(...COL[r.s]);doc.rect(cx[3]+1,y-3,7,4.2,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');T(r.s,cx[3]+3.2,y);doc.setTextColor(17);doc.setFont('helvetica','normal')}
+   doc.setDrawColor(225);doc.line(L,y+h-3.2,L+W,y+h-3.2);y+=h})});
+ const np=doc.getNumberOfPages();for(let p=1;p<=np;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(110);T(`Réf. ${V('ref')||'-'} - ${V('date')||''} - Références : [I] indicatif, [K] constructeur ou norme, [R] réglementaire. La notice du constructeur prime.`,L,291);T(`${p} / ${np}`,196,291,{align:'right'})}
+ return doc.output('blob')}
+async function doPdf(){let blob;try{blob=buildPdf()}catch(e){msg('Erreur pendant la création du PDF.');return}
+ if(blob)histoRecord();
+ if(!blob){msg(window.__jsf?'Module PDF indisponible (pas de connexion ?) : utilisez « Copier le résumé ».':'Le module PDF se charge encore. Réessayez dans un instant.');return}
+ const fn=('Entretien-PAC_'+(V('ref')||'')+'_'+(V('date')||today())).replace(/[^\w.-]+/g,'-')+'.pdf';
+ await exporter(blob,fn,'PDF')}
+/* F-1 : sortie d'un fichier (PDF ou sauvegarde), dans cet ordre :
+   1. capacité « downloads » de Claude si window.claude existe (comportement de l'artifact, inchangé) ;
+   2. sinon feuille de partage du système (navigator.canShare puis navigator.share avec le fichier) ;
+   3. sinon lien de téléchargement <a download> sur un Blob ;
+   4. en dernier recours, ouverture du Blob dans un nouvel onglet.
+   Un message distinct pour chaque issue. Renvoie l'issue (pour les tests). */
+async function exporter(blob,fn,quoi,fem){const e_=fem?'e':'';
+ if(window.claude){if(!DL){msg('Export de fichier indisponible dans cette vue. Utilisez « Copier le résumé ».');return 'indisponible'}
+  try{const r=await DL.save({filename:fn,data:blob});msg(r&&r.status==='delivered'?quoi+' transmis'+e_+'.':quoi+' prêt'+e_+' : choisissez où l’enregistrer ou l’envoyer.');return 'claude'}
+  catch(e){const c=e&&e.code;msg(c==='declined'?'Enregistrement annulé.':c==='rate_limited'?'Une demande est déjà ouverte, réessayez.':c==='host_unavailable'?'Cette app ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.':'Export indisponible dans cette vue.');return 'echec'}}
+ let f=null;try{f=new File([blob],fn,{type:blob.type||'application/octet-stream'})}catch(e){}
+ if(f&&navigator.share&&navigator.canShare){let can=false;try{can=navigator.canShare({files:[f]})}catch(e){}
+  if(can){try{await navigator.share({files:[f],title:fn});msg(quoi+' partagé'+e_+'.');return 'partage'}
+   catch(e){if(e&&e.name==='AbortError'){msg('Partage annulé.');return 'annule'}}}}  /* autre refus du partage : on passe au téléchargement */
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;a.rel='noopener';a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);msg(quoi+' téléchargé'+e_+' : '+fn);return 'telecharge'}catch(e){}
+ try{const u=URL.createObjectURL(blob);if(window.open(u,'_blank')){msg(quoi+' ouvert'+e_+' dans un nouvel onglet : enregistrez-'+(fem?'la':'le')+' depuis le navigateur.');return 'onglet'}}catch(e){}
+ msg('Échec de l’export. Utilisez « Copier le résumé ».');return 'echec'}
+
+/* E-6 : ordre de visite. La navigation suit le déroulé de la visite (étapes) ; les catégories (SEC) restent le modèle de données :
+   PDF, résumé, grille du bilan, diagnostics (pg), historique et statuts ne changent pas. La page + disparaît : chaque contrôle approfondi est dans son étape. */
+const ETAPES=[
+ {id:'E1',c:'1',ch:'1 Arrivée',n:'Arrivée, machine en marche',d:'Avant toute intervention : écouter le client, lire les défauts, les compteurs et l’historique.',L:[
+  {g:'Client'},'plt',{g:'Lecture de la machine'},'def','defc','ddr','dgv','hrs','dem','rat','app',{g:'Historique'},'der','msv']},
+ {id:'E2',c:'2',ch:'2 Marche',n:'Relevés en marche stable',d:'PAC en chauffage depuis 15 à 20 min, compresseur stable, hors dégivrage. Tous les relevés de cette étape au même moment.',L:[
+  {g:'Conditions du relevé'},'text','frq',{g:'Circuit frigorifique'},'hp','tcs','tci','tc','bp','tes','tei','te','sr','sh','trf','dsh','ic','voy','fui','fu2',
+  {g:'Circuit primaire'},'tdp','trp','dtp','pin','deb','pth','pel','cop','cpp',{g:'Zone 1'},'cz1','td1','tr1','dz1',{g:'Zone 2'},'cz2','td2','tr2','dz2',
+  {g:'Tension et sondes'},'u1','sx','sd1','sd2','sb']},
+ {id:'E3',c:'3',ch:'3 Arrêt',n:'Machine arrêtée',d:'Relever la tension au repos, puis consigner. Nettoyages, serrages, hydraulique et contrôles hors tension.',L:[
+  {g:'Avant consignation'},'u0',{g:'Électricité (consigné)'},'bor','res','isr','iso','ter','ohm',{g:'Unité extérieure'},'bat','cdz','ven',
+  {g:'Pot à boues et qualité de l’eau'},'pot','glc','ph','cnd','th','inh',{g:'Module intérieur'},'uin',{g:'Vase, pression et sécurité'},'vas','pf','sou','pur','fue',{g:'Réseaux'},'isol']},
+ {id:'E4',c:'4',ch:'4 Remise',n:'Remise en service et réglages',d:'Remettre sous tension et purger ; vérifier l’appoint, la régulation, les lois d’eau et l’ECS.',L:[
+  {g:'Fonctions'},'apc','inv',{g:'Lois d’eau et régulation'},'lw1','lw2','vm','tsp','reg','prg','rbt',{g:'ECS et sécurité'},'gs','ecs_c','leg','mit','anod',{g:'Fin de remise en service'},'bas','act']},
+ {id:'E5',c:'5',ch:'5 Clôture',n:'Clôture',d:'Traçabilité, documents et propositions au client.',L:['cap','cet','fin','att','car','mes','actp','cnsp','trv']}];
+ETAPES.forEach(e=>{e.items=e.L.map(x=>typeof x==='string'?IT[x]:x).filter(Boolean)});
+const NAV=[SEC.find(s=>s.id==='id'),...ETAPES,SEC.find(s=>s.id==='Z')];
+/* Migration de S.pg (indice de page) : l'ancien indice du bilan pointe sur le bilan ; tout indice hors bornes revient à l'Identification. Aucune donnée touchée. */
+S.pg=S.pg===SEC.length-1?NAV.length-1:(S.pg>=0&&S.pg<NAV.length?S.pg:0);
+const stepIdx=id=>NAV.findIndex(s=>s.id!=='Z'&&s.items.some(i=>i.id===id));
+const epIt=id=>{const k=stepIdx(id);return k<0?null:NAV[k].id};
+/* Rattachement des diagnostics : tendance -> étape de son point ; règle -> table par catégorie, sauf exceptions. */
+const EPC={id:'id',A:'E1',B:'E2',C:'E2',D:'E2',E:'E4',F:'E4',G:'E5',P:'E3'};
+const EPT={'Conditions du relevé manquantes':'E2','Pression d’eau élevée':'E3','Défaut d’isolement du compresseur probable':'E3','Résistance d’appoint en défaut':'E3','Coupures répétées sans cause trouvée':'E3',
+ 'Vase d’expansion dégonflé':'E3','Vase surgonflé':'E3','Fuite d’eau probable':'E3','Sonde de départ en cause':'E2','Sonde extérieure faussée':'E2'};
+const epOf=d=>(d.it&&epIt(d.it))||EPT[d.t]||EPC[d.pg];
+/* Points cités par une règle (lus dans son texte source) : sert à amener à la première carte S/H liée à la règle. */
+const ruleIds=r=>r._ids||(r._ids=new Set([...(String(r.f)+String(r.w)).matchAll(/'([a-z][a-z0-9_]*)'/g)].map(m=>m[1]).map(x=>IT[x]?x:x.replace(/_(a|b|t|p|u|r|h|d|m|x|np|nd)$/,'')).filter(x=>IT[x]&&!IT[x].g)));
+function flashIt(id){const el=document.getElementById('it-'+id);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}
+function goItem(id){const k=stepIdx(id);go(k<0?0:k);flashIt(id)}
+function goDiag(t){const d=diags().find(x=>x.t===t);if(!d)return;if(d.it){goItem(d.it);return}
+ const k=NAV.findIndex(s=>s.id===epOf(d)),r=RULES.find(x=>x.t===t),ids=r?ruleIds(r):new Set();
+ const c=k>=0?NAV[k].items.find(i=>i.id&&ids.has(i.id)&&vis(i)&&['S','H'].includes(eff(i.id))):null;
+ if(c)goItem(c.id);else go(k<0?0:k)}
+function goCat(sid){const s=SEC.find(x=>x.id===sid);if(!s)return;const its=s.items.filter(i=>i.id&&hasSt(i)&&vis(i));
+ const f=its.find(i=>eff(i.id)==='H')||its.find(i=>eff(i.id)==='S')||its.find(i=>!eff(i.id))||its[0]||s.items.find(i=>i.id&&vis(i));if(f)goItem(f.id)}
+/* E-2 : points masqués en « Entretien annuel » et conditions de retour (spécification du lot E, §E-2.3). */
+let mesAll=false;
+const cmp=o=>inc('plt',o);
+const cnt=()=>has('hrs')||has('dem')||['hrs','dem','rat'].some(k=>filled(S.n1[k]))||cmp('Arrêts / défauts')||cmp('Bruit')||V('def')==='Récurrent';
+const zret=n=>()=>bad('lw'+n)||cold()||hotc();
+const hyd=()=>bad('dtp')||(val('pin')??0)>5;
+const noTab=()=>!!V('fl')&&!satTab(V('fl'));
+const RET={
+ defc:()=>['Ponctuel','Récurrent'].includes(V('def')),
+ hrs:cnt,dem:cnt,rat:cnt,
+ msv:()=>false,                                   /* revient seulement si déjà saisie (l'historique D-11 la rappelle) */
+ app:()=>cold()||cmp('Consommation élevée')||ddrOn(),
+ deb:hyd,pth:()=>has('deb')||hyd(),              /* le débit minimal est en Identification (D-2) : toujours affiché */
+ pel:()=>cmp('Consommation élevée'),cop:()=>has('pel')||cmp('Consommation élevée'),
+ td1:zret(1),tr1:zret(1),dz1:()=>has('td1')||has('tr1')||zret(1)(),
+ td2:zret(2),tr2:zret(2),dz2:()=>has('td2')||has('tr2')||zret(2)(),
+ tcs:()=>V('tcs')==='Lue au manifold'||noTab(),tes:()=>V('tes')==='Lue au manifold'||noTab(),
+ dsh:()=>bad('trf'),
+ ic:()=>bad('trf')||ddrOn()||V('def')==='Récurrent',
+ voy:()=>(num('sr')??9)<3,
+ u0:()=>eff('u1')==='H',
+ apc:()=>cold()||bad('app'),
+ inv:()=>false,                                   /* revient seulement si déjà saisie */
+ sd1:zret(1),sd2:zret(2),
+ sb:()=>cmp('ECS insuffisante')||(num('ecs_c')??99)<55};
+for(const k in RET)if(IT[k])IT[k].ret=RET[k];
+/* Page + : en entretien, seuls les contrôles déclenchés ou déjà saisis ; ceux sans déclencheur (continuité de terre) restent. */
+SEC.find(s=>s.id==='P').items.forEach(i=>{if(i.id&&i.when)i.ret=()=>i.when()});
+/* Titres de groupe masqués quand tous leurs points le sont. */
+const cardsOf=s=>{const it=s.items;return it.map((i,x)=>{if(!i.g)return card(i);for(let y=x+1;y<it.length&&!it[y].g;y++)if(vis(it[y]))return card(i);return ''}).join('')};
+$('#bnv').addEventListener('click',recharger);
+swInit();
+window.__pac={diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
+render();
+}
+</script>
+</body>
+</html>
