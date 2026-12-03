@@ -27,6 +27,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+.oblig{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
+.it.manq{border-left-color:var(--red)}.it.manq input[data-k=ser]{border:2px solid var(--red)}
+.prov{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}
+.serw{border:2px solid var(--red);border-left-width:6px;border-radius:6px;padding:8px 10px;margin:0 0 14px;background:var(--bg);font-size:15px}
+.serw .lk2{display:block;margin-top:6px;min-height:44px;padding:0 12px;border:1px solid var(--red);border-radius:6px;background:var(--bg);color:var(--red);font-weight:700}
+.psm{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:10px 10px 10px 8px;margin:0 0 8px;border:1px solid var(--red);border-left:6px solid var(--red);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.psm i{font-style:normal;font-weight:800;font-size:20px;color:var(--red)}.psm b{display:block;font-size:15px}.psm small{display:block;font-size:14px;margin-top:3px}.psm small.pg{color:var(--mut);font-size:13px}
 .nv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px max(5vw,16px) 8px;font-weight:700;font-size:15px}.nv[hidden]{display:none}.nv button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
 .bar{display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px) 6px}
 .bar b{font-stretch:112%;font-weight:800;font-size:17px;white-space:nowrap}
@@ -159,10 +166,15 @@ h3{font-size:17px;margin:18px 0 6px}
 .act .pr{background:var(--red);border-color:var(--red);color:#fff}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 .toast[hidden]{display:none}
+.vl{list-style:none;padding:0;margin:8px 0}.vl li{border:1px solid var(--line);border-left:6px solid var(--mut);border-radius:6px;padding:8px 10px;margin:0 0 10px}
+.vl li.H{border-left-color:var(--red)}.vl li.S{border-left-color:var(--amb)}.vl li.C{border-left-color:var(--grn)}
+.vl b{display:block;font-size:15px}.vl small{display:block;color:var(--mut);font-size:13px}.vl .sansn{color:var(--red);font-weight:700}
+.va{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.va button{flex:1 1 90px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}.va button.dz2{flex-basis:100%;border:2px solid var(--red);color:var(--red)}
 .dlg{position:fixed;inset:0;z-index:25;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
-.dlg div{background:var(--bg);border-radius:10px;padding:20px;max-width:380px}
+.dlg>div{background:var(--bg);border-radius:10px;padding:20px;max-width:380px}
+.dlg .dw{border-left:5px solid var(--red);padding-left:10px}
 .dlg p{margin:0 0 16px}
-.dlg .row{display:flex;gap:10px}.dlg button{flex:1;min-height:48px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
+.dlg .row{display:flex;flex-wrap:wrap;gap:10px}.dlg button{flex:1 1 140px;min-height:48px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
 .dlg .dz{background:var(--red);border-color:var(--red);color:#fff}
 .ta{width:100%;min-height:200px;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)}
 .note{font-size:13px;color:var(--mut)}
@@ -187,7 +199,12 @@ h3{font-size:17px;margin:18px 0 6px}
   <div class="mc" id="prmc"></div>
   <div class="back"><button id="prmback">Fermer</button></div>
 </section>
-<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><p id="dlgt">Commencer une nouvelle visite ? Les saisies de la visite sont effacées ; le technicien, le type de visite, le parc, les modèles et l’historique sont conservés.</p><div class="row"><button id="dno">Annuler</button><button id="dyes" class="dz">Effacer</button></div></div></div>
+<section class="sheet" id="vis" hidden aria-modal="true" role="dialog" aria-labelledby="vist">
+  <header><h2 id="vist">Visites récentes</h2></header>
+  <div class="mc" id="visc"></div>
+  <div class="back"><button id="visback">Fermer</button></div>
+</section>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><div id="dlgt"></div><div class="row" id="dlgb"></div></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>/* F-1 : jsPDF 2.5.1. Copie locale d'abord (./jspdf.umd.min.js, version autonome), repli sur le CDN seulement en cas d'échec (artifact).
    window.__jsf = module indisponible (les deux sources ont échoué). */
@@ -199,7 +216,7 @@ h3{font-size:17px;margin:18px 0 6px}
 {
 const $=s=>document.querySelector(s);
 /* F-4 : version de construction, remplacée par tools/build_pages.py (empreinte du contenu, date, nombre de fichiers pré-cachés). */
-const APPV={v:'299b760f66',d:'2026-12-02',n:9};
+const APPV={v:'3ded6f55b8',d:'2026-12-03',n:9};
 const KEY='pacChecklist.v5',KEY_V4='pacChecklist.v4',KEY_V3='pacChecklist.v3',KEY_V2='pacChecklist.v2',VER=5;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arrondi symétrique (demi vers l'extérieur), sans « -0 ». */
@@ -327,7 +344,7 @@ const SEC=[
  {g:'Machine'},
  {id:'mq',t:'choice',sel:1,l:'Marque',o:BRANDS,ns:1},
  {id:'mod',t:'text',l:'Modèle',ns:1},
- {id:'ser',t:'text',l:'Numéro de série',ns:1},
+ {id:'ser',t:'text',l:'Numéro de série',ns:1,req:1},
  {id:'typ',t:'choice',sel:1,l:'Type de PAC',o:['Split (bibloc)','Monobloc','Hybride (PAC + chaudière)'],ns:1},
  {id:'fl',t:'choice',sel:1,l:'Fluide frigorigène',o:['R32','R410A','R290','R134a','R407C','Autre'],ns:1,ref:'Calcul automatique de Tc et Te : R32, R410A, R290, R134a, R407C (R407C : Te et pincement au point de rosée, Tc au point de bulle affichée pour le sous-refroidissement)'},
  {id:'det',t:'choice',sel:1,l:'Détendeur',o:['Électronique','Thermostatique','Capillaire / orifice'],ns:1},
@@ -533,6 +550,7 @@ try{let r=localStorage.getItem(KEY);if(!r){r=localStorage.getItem(KEY_V4)||local
 for(const k of ['v','n1','st'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
 S.pg=parseInt(S.pg,10)||0;S.ver=VER;  /* ramené aux étapes plus bas (E-6) */
 if(!S.v.date)S.v.date=today();
+if(typeof S.deb!=='string'||!S.deb)S.deb=new Date().toISOString();  /* G-3 : début de la visite (identifiant stable dans le journal) */
 const DEF={mode:'Entretien annuel',tcs:'Calcul depuis la HP',tes:'Calcul depuis la BP'};for(const k in DEF)if(!S.v[k])S.v[k]=DEF[k];
 let saveKo=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveKo=false}catch(e){if(!saveKo){saveKo=true;setTimeout(()=>msg('Sauvegarde impossible sur cet appareil : ne rechargez pas la page, copiez le résumé.'),0)}}};
@@ -739,7 +757,8 @@ function ctl(i){const v=k=>esc(V(k)??''),L=esc(lab(i)),ph=i.ph?` placeholder="${
  const old=(id,os)=>{const c=V(id);return c&&typeof c==='string'&&!os.some(o=>(Array.isArray(o)?o[0]:o)===c)?c:null};  /* valeur d'une version antérieure, conservée */
  const seg=(id,os)=>`<div class="seg">${os.map(o=>{const l=Array.isArray(o)?o[0]:o;return `<button data-ch="${id}" data-o="${esc(l)}" class="${V(id)===l?'on':''}">${esc(l)}</button>`}).join('')}${old(id,os)?`<button data-ch="${id}" data-o="${esc(old(id,os))}" class="on">${esc(old(id,os))} (ancienne saisie : à préciser)</button>`:''}</div>`;
  switch(i.t){
-  case 'text':return `<input data-k="${i.id}" value="${v(i.id)}"${ph} aria-label="${L}">`;
+  case 'text':if(i.id==='ser')return `<input data-k="ser" value="${v('ser')}" aria-label="${L} (obligatoire)" aria-required="true"><button class="prov" data-prov="1">Plaque illisible</button><p class="note provn" id="provn"${/^PROV-/.test(V('ser')||'')?'':' hidden'}>Identifiant provisoire : à remplacer par le vrai n° à la prochaine visite.</p>`;
+   return `<input data-k="${i.id}" value="${v(i.id)}"${ph} aria-label="${L}">`;
   case 'date':return `<input type="date" data-k="${i.id}" value="${v(i.id)}" aria-label="${L}">`;
   case 'num':return box(i.id,i.u);
   case 'range':return `<div class="nw"><div class="nr"><input inputmode="decimal" autocomplete="off" data-k="${i.id}_a" value="${v(i.id+'_a')}" aria-label="${L} : minimum"><span class="u">à</span><input inputmode="decimal" autocomplete="off" data-k="${i.id}_b" value="${v(i.id+'_b')}" aria-label="${L} : maximum"><span class="u">${i.u}</span></div></div>`;
@@ -834,12 +853,12 @@ function card(i){
  const n1=i.n1?`<label class="n1">N-1 <input inputmode="decimal" data-n1="${i.id}" value="${esc(S.n1[i.id]??'')}"></label>`:'<span></span>';
  const st=hasSt(i)?`<div class="st" data-st="${i.id}" role="group" aria-label="Statut">${['C','S','H'].map(s=>`<button data-s="${s}" class="${s}" aria-label="${{C:'Conforme',S:'À surveiller',H:'Hors tolérance'}[s]}">${s}</button>`).join('')}</div>`:'';
  const bh=i.id==='ser'&&undoHis?`<div class="bn" role="status">N-1 repris de la visite du ${dFr(undoHis.d)} — <button data-undo="his">Annuler</button></div>`:'';
- return `<div class="it" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}</label>${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
+ return `<div class="it${i.req&&!serOk()?' manq':''}" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}${i.req?' <span class="oblig">obligatoire</span>':''}</label>${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
 
 const baseItems=()=>SEC.filter(s=>'ABCDEFG'.includes(s.id)).flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
 const allItems=()=>SEC.filter(s=>s.id!=='id'&&s.id!=='Z').flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
 function worst(sid){const s=NAV.find(x=>x.id===sid);let w='';for(const i of s.items){const e=hasSt(i)?eff(i.id):null;if(e==='H')return 'H';if(e==='S')w='S';else if(e==='C'&&!w)w='C'}return w}
-function chips(){$('#chips').innerHTML=NAV.map((s,k)=>`<button class="chip${k===S.pg?' cur':''}" data-pg="${k}"${k===S.pg?' aria-current="page"':''}><span class="dot ${s.id==='Z'||s.id==='id'?'':worst(s.id)}"></span>${esc(s.ch||s.c)}${s.id==='Z'?(n=>n?' · '+n:'')(diags().length):''}</button>`).join('');
+function chips(){$('#chips').innerHTML=NAV.map((s,k)=>`<button class="chip${k===S.pg?' cur':''}" data-pg="${k}"${k===S.pg?' aria-current="page"':''}><span class="dot ${s.id==='Z'?'':s.id==='id'?(serOk()?'':'H'):worst(s.id)}"></span>${esc(s.ch||s.c)}${s.id==='Z'?(n=>n?' · '+n:'')(diags().length):''}</button>`).join('');
  const c=$('#chips .cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})}
 function header(){const B=baseItems();$('#rf').textContent=V('ref')?'· '+V('ref'):'';$('#pc').textContent=`${B.filter(i=>eff(i.id)).length}/${B.length}`}
 function cvHtml(i){const id=i.id;
@@ -871,6 +890,8 @@ function refresh(){
  /* E-6 : diagnostics de l'étape, bloc replié d'une ligne ; l'état ouvert (bloc et hypothèses) est gardé pendant la saisie. */
  const dp=$('#dgp');if(dp){const l=diags().filter(d=>epOf(d)===NAV[S.pg].id),o=dp.querySelector('details.dgs'),op=!!(o&&o.open),oi=new Set([...dp.querySelectorAll('details.dl[open]')].map(x=>x.dataset.t));
   dp.innerHTML=l.length?`<details class="bx dgs"${op?' open':''}><summary>Diagnostics de cette étape (${l.length})</summary><div class="in">${l.map(d=>`<details class="dl ${d.k}" data-t="${esc(d.t)}"${oi.has(d.t)?' open':''}><summary>${esc(CAT[d.k].n)} · ${esc(d.t)}</summary><p>${esc(d.w)}</p><p class="dga">À vérifier : ${esc(d.a)}</p></details>`).join('')}<p class="note">Hypothèses issues de règles indicatives : à confirmer sur place.</p></div></details>`:''}
+ const sw=$('#serw');if(sw)sw.innerHTML=serOk()?'':serAlerte();
+ const cs=$('#it-ser');if(cs)cs.classList.toggle('manq',!serOk());const pn_=$('#provn');if(pn_)pn_.hidden=!/^PROV-/.test(V('ser')||'');
  chips();header()}
 const suggested=()=>SEC.find(s=>s.id==='P').items.filter(i=>vis(i)&&i.when&&i.when());
 /* E-1 : bilan, présentation B (remplace A). etat() et priorites() servent aussi au PDF et au résumé (E-5). */
@@ -893,6 +914,10 @@ function etat(){const all=allItems(),n={C:0,S:0,H:0};all.forEach(i=>{const e=eff
 function priorites(E){E=E||etat();const pr=E.dl.slice().sort((a,b)=>PRK.indexOf(a.k)-PRK.indexOf(b.k)).map(d=>({k:d.k,t:d.t,a:d.a,pg:d.pg,c:CAT[d.k].n}));
  const Hs=E.all.filter(i=>eff(i.id)==='H').map(i=>({k:'H',id:i.id,t:lab(i),a:'Valeur relevée : '+shown(i.id),pg:i.sec,c:'Hors tolérance'}));
  const top=(pr.length<3?pr.concat(Hs):pr).slice(0,3);return {top,rest:pr.length+Hs.length-top.length}}
+/* G-1 : n° de série obligatoire (sans blocage de la saisie), avec un identifiant provisoire si la plaque est illisible. */
+const serOk=()=>!!String(V('ser')||'').trim();
+const serAlerte=()=>'<div class="serw" role="alert"><b>N° de série manquant</b> : la visite ne sera pas enregistrée dans l’historique. <button class="lk2" data-gi="ser">Saisir le n° de série</button></div>';
+const provId=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `PROV-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`};
 function bilan(){const E=etat(),{dl,all}=E,P=priorites(E);
  const verdict=`<div class="vd ${E.c}" role="status"><b>${esc(E.t)}</b><span>${esc(E.sub)}</span></div>`;
  const priHtml=P.top.length?`<h3>À faire en priorité</h3>${P.top.map((d,x)=>{const g=d.id?stepIdx(d.id):NAV.findIndex(s=>s.id===epOf(d));return `<button class="pi ${d.k}" ${d.id?`data-gi="${d.id}"`:`data-gd="${esc(d.t)}"`}><i>${x+1}</i><span><b>${esc(d.t)}</b><small>${esc(d.a)}</small><small class="pg">${esc(d.c)} · étape ${esc(NAV[g<0?0:g].ch||NAV[g<0?0:g].n)} ›</small></span></button>`}).join('')}${P.rest>0?`<p class="note">${pl(P.rest,'autre point','autres points')} dans « Diagnostics » et « Points relevés » ci-dessous.</p>`:''}`:'';
@@ -905,14 +930,15 @@ function bilan(){const E=etat(),{dl,all}=E,P=priorites(E);
  const li=(i,c)=>`<li class="${c}">${esc(lab(i))}<small>${esc(shown(i.id))}</small></li>`;
  const pts=H.length+Sv.length?`<details class="bx" id="bxp"><summary>Points relevés : ${H.length} H · ${Sv.length} S</summary><div class="in"><ul class="ls">${H.map(i=>li(i,'H')).join('')}${Sv.map(i=>li(i,'S')).join('')}</ul></div></details>`:'';
  const B=baseItems(),miss=B.filter(i=>!eff(i.id)),done=B.length-miss.length,pct=B.length?Math.round(done/B.length*100):0;
- return `${verdict}${priHtml}${trq}${grid}${dgx}${pts}
+ const serB=serOk()?'':`${serAlerte()}<h3>À faire en priorité</h3><button class="psm" data-gi="ser"><i>!</i><span><b>N° de série manquant</b><small>Saisir le n° de la plaque, ou « Plaque illisible » : sans n°, la visite n’entre pas dans l’historique de la machine.</small><small class="pg">Identification ›</small></span></button>`;
+ return `${verdict}${serB}${serOk()?priHtml:priHtml.replace('<h3>À faire en priorité</h3>','')}${trq}${grid}${dgx}${pts}
  <h3>Avancement</h3><div class="pb" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="note">${done} points sur ${B.length} renseignés.${miss.length?' Restent : '+esc(miss.slice(0,4).map(lab).join(' ; '))+(miss.length>4?'…':''):''}</p>
- <div class="act"><button class="pr" id="bpdf">Générer le PDF de clôture</button><button id="bcopy">Copier le résumé (texte)</button><button id="bnew">Nouvelle visite</button></div>
+ <div class="act"><button class="pr" id="bpdf">Générer le PDF de clôture</button><button id="bcopy">Copier le résumé (texte)</button><button id="bnew">Nouvelle visite</button><button id="bvis">Visites récentes</button></div>
  <p class="note">Les saisies sont gardées sur ce téléphone jusqu’à « Nouvelle visite ». Les valeurs de référence sont des ordres de grandeur : la notice du constructeur prime.</p>
  <div id="cpbox"></div>`}
 function render(keep){const s=NAV[S.pg],y=window.scrollY;
  let body=s.id==='Z'?bilan():cardsOf(s);
- main.innerHTML=`<h1>${s.id==='Z'||s.id==='id'?'':esc(s.c)+' · '}${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p>`+(s.id==='Z'?'':'<div id="dgp"></div>')+body;
+ main.innerHTML=`<h1>${s.id==='Z'||s.id==='id'?'':esc(s.c)+' · '}${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p>`+(s.id!=='Z'&&s.id!=='id'?'<div id="serw"></div>':'')+(s.id==='Z'?'':'<div id="dgp"></div>')+body;
  $('#prev').disabled=S.pg===0;$('#next').disabled=S.pg===NAV.length-1;
  $('#next').textContent=S.pg===NAV.length-2?'Bilan ›':'Suivant ›';
  refresh();window.scrollTo(0,keep?y:0)}
@@ -921,13 +947,13 @@ function go(k){if(k<0||k>=NAV.length)return;modStore();S.pg=k;mesAll=false;save(
 let back=null;
 function prmHtml(){const L=LS.get(KMOD,{m:{}}),m=Object.entries(L.m||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
  const dk=d=>Object.entries(d||{}).map(([k,v])=>({ksh_a:'SH min',ksh_b:'SH max',ksr_a:'SR min',ksr_b:'SR max',ktrf:'protection refoulement',kdeb:'débit min.',kdt_a:'ΔT min',kdt_b:'ΔT max'}[k]||k)+' '+v).join(', ');
- return appHtml()+sauvHtml()+`<h3>Bibliothèque de modèles</h3><p class="note">Données constructeur mémorisées sur ce téléphone par marque et modèle ; reprises automatiquement à la saisie d’un modèle connu.</p>`+
+ return appHtml()+`<h3>Visites récentes</h3><p class="note">Les ${VMAX} dernières visites de ce téléphone, avec ou sans n° de série : rouvrir, refaire le PDF, supprimer.</p><button class="pbtn" data-vopen="1">Visites récentes (${journal().length})</button>`+sauvHtml()+`<h3>Bibliothèque de modèles</h3><p class="note">Données constructeur mémorisées sur ce téléphone par marque et modèle ; reprises automatiquement à la saisie d’un modèle connu.</p>`+
   (m.length?`<ul class="pl">${m.map(([k,e])=>`<li><span>${esc(e.mq)} ${esc(e.mod)}<small>${esc(dk(e.d))}</small></span><button data-delmod="${esc(k)}" aria-label="Supprimer ${esc(e.mq+' '+e.mod)}">Supprimer</button></li>`).join('')}</ul>`:'<p class="note">Aucun modèle mémorisé.</p>')+
   `<h3>Parc d’appareils de mesure</h3><p class="note">Liste proposée à l’étape 5 (Clôture) ; la sélection de la visite précédente est précochée.</p><ul class="pl">${parc().items.map((a,k)=>`<li><span>${esc(parcLab(a))}</span><button data-delparc="${k}" aria-label="Supprimer ${esc(parcLab(a))}">Supprimer</button></li>`).join('')}</ul><div class="addr"><input id="prl" placeholder="Appareil" aria-label="Nouvel appareil : libellé"><input id="prr" placeholder="Référence ou n° de série (facultatif)" aria-label="Nouvel appareil : référence ou numéro de série"><button data-addparc="1">+ Ajouter un appareil</button></div>`+histoHtml()}
 /* F-3 : sauvegarde. Export : un fichier JSON avec la visite en cours, l'historique, le parc et les modèles, tels qu'ils sont stockés.
    Import : validation stricte, aperçu, fusion (historique : le plus récent par n° de série ; parc : union ; modèles : fusion comme modStore ;
    visite : garder celle du téléphone par défaut, ou la remplacer). L'état d'avant l'import est gardé (pacAvantImport.v1) pour « Annuler l'import ». */
-const KSAUV=['pacChecklist.v5','pacHisto.v1','pacParc.v1','pacModeles.v1'],KAVANT='pacAvantImport.v1',SAUVMAX=5*1024*1024;
+const KSAUV=['pacChecklist.v5','pacHisto.v1','pacParc.v1','pacModeles.v1','pacVisites.v1'],KAVANT='pacAvantImport.v1',SAUVMAX=5*1024*1024;
 let impEnCours=null,impVisite='garder',impErreur='';
 const objPur=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const clesSures=x=>{if(Array.isArray(x))return x.every(clesSures);if(objPur(x))return Object.keys(x).every(k=>!['__proto__','constructor','prototype'].includes(k)&&clesSures(x[k]));return x==null||['string','number','boolean'].includes(typeof x)};
@@ -938,11 +964,13 @@ function valSauv(o){
  if(typeof o.cree!=='string'||!objPur(o.cles))return 'format incomplet';
  const ks=Object.keys(o.cles);if(!ks.length||ks.some(k=>!KSAUV.includes(k)))return 'contenu inattendu';
  if(!clesSures(o.cles))return 'contenu non valide';
- const c=o.cles,v=c['pacChecklist.v5'],h=c['pacHisto.v1'],pa=c['pacParc.v1'],m=c['pacModeles.v1'];
+ const c=o.cles,v=c['pacChecklist.v5'],h=c['pacHisto.v1'],pa=c['pacParc.v1'],m=c['pacModeles.v1'],jv=c['pacVisites.v1'];
+ const visOk=x=>objPur(x)&&objPur(x.v)&&(x.n1==null||objPur(x.n1))&&(x.st==null||objPur(x.st))&&x.ver===VER&&['date','der','msv'].every(k=>x.v[k]==null||x.v[k]===''||/^\d{4}-\d{2}-\d{2}$/.test(String(x.v[k])));
  if(v!==undefined&&(!objPur(v)||!objPur(v.v)||(v.n1!=null&&!objPur(v.n1))||(v.st!=null&&!objPur(v.st))||v.ver!==VER||['date','der','msv'].some(k=>v.v[k]!=null&&v.v[k]!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.v[k])))))return 'visite en cours non valide';
  if(h!==undefined&&(!objPur(h)||!objPur(h.h)||Object.values(h.h).some(e=>!objPur(e)||typeof e.s!=='string'||!e.s.trim()||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.site)||(e.n1!=null&&!objPur(e.n1))||(e.t!=null&&typeof e.t!=='number'))))return 'historique non valide';
  if(pa!==undefined&&(!objPur(pa)||!Array.isArray(pa.items)||pa.items.some(a=>!objPur(a)||typeof a.l!=='string'||!a.l.trim()||!txtOk(a.r))||(pa.last!=null&&(!Array.isArray(pa.last)||pa.last.some(x=>typeof x!=='string')))))return 'parc non valide';
  if(m!==undefined&&(!objPur(m)||!objPur(m.m)||Object.values(m.m).some(e=>!objPur(e)||!txtOk(e.mq)||!txtOk(e.mod)||(e.d!=null&&!objPur(e.d))||(e.t!=null&&typeof e.t!=='number'))))return 'modèles non valides';
+ if(jv!==undefined&&(!objPur(jv)||!Array.isArray(jv.v)||jv.v.length>VMAX*10||jv.v.some(e=>!objPur(e)||typeof e.k!=='string'||!e.k||typeof e.id!=='string'||typeof e.a!=='number'||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.ser)||!txtOk(e.mq)||!txtOk(e.mod)||(e.e!=null&&!objPur(e.e))||!visOk(e.s))))return 'visites récentes non valides';
  return null}
 function sauvExport(){save();const cles={'pacChecklist.v5':JSON.parse(JSON.stringify(S))};
  for(const k of KSAUV.slice(1)){const x=LS.get(k,null);if(x)cles[k]=x}
@@ -956,11 +984,12 @@ async function sauvLire(f){impEnCours=null;impErreur='';impVisite='garder';
  if(impErreur)msg('Import refusé : '+impErreur+'. Rien n’a été modifié.');
  $('#prmc').innerHTML=prmHtml()}
 function sauvApercu(){const o=impEnCours,c=o.cles,v=c['pacChecklist.v5'],nh=c['pacHisto.v1']?Object.keys(c['pacHisto.v1'].h).length:0,np=c['pacParc.v1']?c['pacParc.v1'].items.length:0,nm=c['pacModeles.v1']?Object.keys(c['pacModeles.v1'].m).length:0;
+ const nv=c['pacVisites.v1']?c['pacVisites.v1'].v.length:0;
  const vt=v?`référence ${esc(v.v.ref||'sans référence')}, du ${esc(dFr(v.v.date)||'—')}`:'aucune';
  return `<div class="impv" role="region" aria-label="Aperçu de l’import"><p><b>Sauvegarde du ${esc(dFr(String(o.cree).slice(0,10))||'—')}</b></p><ul>
-  <li>Historique : ${pl(nh,'machine','machines')}</li><li>Parc : ${pl(np,'appareil','appareils')}</li><li>Modèles : ${nm}</li><li>Visite en cours dans le fichier : ${vt}</li></ul>`+
+  <li>Historique : ${pl(nh,'machine','machines')}</li><li>Parc : ${pl(np,'appareil','appareils')}</li><li>Modèles : ${nm}</li><li>Visites récentes : ${nv}</li><li>Visite en cours dans le fichier : ${vt}</li></ul>`+
   (v?`<p class="sub">Visite en cours</p><div class="seg">${[['garder','Garder la visite de ce téléphone'],['remplacer','Remplacer par celle du fichier']].map(([k,l])=>`<button data-impv="${k}" class="${impVisite===k?'on':''}" aria-pressed="${impVisite===k}">${l}</button>`).join('')}</div>`:'')+
-  `<p class="note">Historique : l’entrée la plus récente l’emporte, n° de série par n° de série. Parc et modèles : fusionnés.</p><button class="pbtn" data-impok="1">Importer</button><button class="pbtn sec" data-impno="1">Abandonner</button></div>`}
+  `<p class="note">Historique : l’entrée la plus récente l’emporte, n° de série par n° de série. Visites récentes : fusionnées visite par visite. Parc et modèles : fusionnés.</p><button class="pbtn" data-impok="1">Importer</button><button class="pbtn sec" data-impno="1">Abandonner</button></div>`}
 function sauvAppliquer(){const c=impEnCours.cles;save();
  const avant={cree:new Date().toISOString(),cles:{}};KSAUV.forEach(k=>{let r=null;try{r=localStorage.getItem(k)}catch(e){}avant.cles[k]=r});
  if(!LS.set(KAVANT,avant)){msg('Import impossible : stockage plein. Rien n’a été modifié.');return}
@@ -971,9 +1000,11 @@ function sauvAppliquer(){const c=impEnCours.cles;save();
   if(!stocke)Pl.last=(c['pacParc.v1'].last||[]).filter(x=>lb.has(x));LS.set(KPARC,Pl)}
  if(c['pacModeles.v1']){const L=LS.get(KMOD,{m:{}});L.m=L.m||{};for(const [k,e] of Object.entries(c['pacModeles.v1'].m)){const l=L.m[k];
    if(!l)L.m[k]=e;else{const nv=(e.t||0)>(l.t||0),a=nv?l:e,b=nv?e:l;L.m[k]={mq:b.mq,mod:b.mod,d:Object.assign({},a.d||{},b.d||{}),t:Math.max(l.t||0,e.t||0)}}}LS.set(KMOD,L)}
+ if(c['pacVisites.v1']){const m_=new Map(journal().map(x=>[x.k,x]));for(const e of c['pacVisites.v1'].v){const l=m_.get(e.k);if(!l||(e.a||0)>(l.a||0))m_.set(e.k,e)}
+  LS.set(KVIS,{v:[...m_.values()].sort((a,b)=>(b.a||0)-(a.a||0)).slice(0,VMAX)})}  /* G-3 : fusion par visite, la plus récente l'emporte ; 30 au plus */
  if(c['pacChecklist.v5']&&impVisite==='remplacer')remplacerVisite(JSON.parse(JSON.stringify(c['pacChecklist.v5'])));
  impEnCours=null;save();$('#prmc').innerHTML=prmHtml();msg('Import effectué.'+(c['pacChecklist.v5']?impVisite==='remplacer'?' Visite remplacée par celle du fichier.':' Visite de ce téléphone conservée.':''))}
-function remplacerVisite(o){for(const k of ['v','n1','st']){for(const x of Object.keys(S[k]))delete S[k][x];Object.assign(S[k],objPur(o[k])?o[k]:{})}
+function remplacerVisite(o){if(typeof o.pdf==='string')S.pdf=o.pdf;else delete S.pdf;if(typeof o.deb==='string'&&o.deb)S.deb=o.deb;for(const k of ['v','n1','st']){for(const x of Object.keys(S[k]))delete S[k][x];Object.assign(S[k],objPur(o[k])?o[k]:{})}
  S.pg=Number.isInteger(o.pg)&&o.pg>=0&&o.pg<NAV.length?o.pg:0;S.ver=VER;undoMod=null;undoHis=null;mesAll=false}
 function sauvAnnuler(){const A=LS.get(KAVANT,null);if(!A||!objPur(A.cles))return;
  try{for(const k of KSAUV){const r=A.cles[k];if(r==null)localStorage.removeItem(k);else localStorage.setItem(k,r)}}catch(e){msg('Annulation impossible : stockage indisponible.');return}
@@ -1000,7 +1031,7 @@ function appHtml(){const v=APPV.v==='source'?'version de travail (fichier source
  return `<div id="appz"><h3>Application</h3><p class="note">Entretien PAC, ${v}.${APPV.v==='source'?'':swPret?' <b>Hors réseau prêt</b> : l’application fonctionne sans connexion.':' Préparation du fonctionnement hors réseau…'}</p>`+
   (AUTONOME()&&!INSTALLEE()?`<p class="note aidei"><b>Installer sur l’iPhone.</b> Chrome : bouton Partager → Ajouter à l’écran d’accueil. Toujours ouvrir l’application par cette icône : ses données sont séparées de celles du navigateur.</p>`:'')+'</div>'}
 function sauvHtml(){const A=LS.get(KAVANT,null);
- return `<h3>Sauvegarde des données</h3><p class="note">Un fichier qui contient la visite en cours, l’historique, le parc et les modèles de ce téléphone. Gardez-le hors du téléphone (Fichiers, Mail) ; il sert aussi à passer à un autre appareil.</p>
+ return `<h3>Sauvegarde des données</h3><p class="note">Un fichier qui contient la visite en cours, les visites récentes, l’historique, le parc et les modèles de ce téléphone. Gardez-le hors du téléphone (Fichiers, Mail) ; il sert aussi à passer à un autre appareil.</p>
  <button class="pbtn" data-sexp="1">Exporter une sauvegarde</button><button class="pbtn" data-simp="1">Importer une sauvegarde</button><input type="file" id="bimp" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde">`+
  (impErreur?`<p class="note err" role="alert">Import refusé : ${esc(impErreur)}. Rien n’a été modifié.</p>`:'')+(impEnCours?sauvApercu():'')+
  (A&&A.cree?`<p class="note">Dernier import le ${esc(dFr(String(A.cree).slice(0,10)))} : l’état d’avant est gardé.</p><button class="pbtn sec" data-sundo="1">Annuler l’import</button>`:'')}
@@ -1038,22 +1069,31 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(b.dataset.pm){const k=b.dataset.pm,x=String(V(k)??'').trim();S.v[k]=x.startsWith('-')?x.slice(1):'-'+x;const inp=main.querySelector(`input[data-k="${k}"]`);if(inp)inp.value=S.v[k];save();refresh()}
  else if(b.dataset.s){const id=b.closest('[data-st]').dataset.st,s=b.dataset.s;if(S.st[id]===s)delete S.st[id];else S.st[id]=s;save();refresh()}
  else if(b.dataset.m)openM(b.dataset.m,b.dataset.from);
- else if(b.dataset.gi)goItem(b.dataset.gi);
+ else if(b.dataset.prov){S.v.ser=provId();save();render(true);const f=$('[data-k=ser]');if(f){f.focus();f.select()}msg('Identifiant provisoire créé : modifiable.')}
+ else if(b.dataset.gi){goItem(b.dataset.gi);if(b.dataset.gi==='ser'){const f=$('[data-k=ser]');if(f)f.focus({preventScroll:true})}}
  else if(b.dataset.gd)goDiag(b.dataset.gd);
  else if(b.dataset.gc)goCat(b.dataset.gc);
  else if(b.dataset.go)go(+b.dataset.go);
  else if(b.dataset.undo==='his'){if(undoHis){undoHis.keys.forEach(k=>delete S.n1[k]);if(undoHis.der)delete S.v.der}undoHis=null;save();render(true);msg('Valeurs N-1 retirées.')}
  else if(b.dataset.undo==='mod'){if(undoMod)undoMod.keys.forEach(k=>delete S.v[k]);undoMod=null;save();render(true);msg('Données constructeur retirées.')}
- else if(b.id==='bpdf')doPdf();
+ else if(b.id==='bpdf')doPdf(false);
  else if(b.id==='bcopy')doCopy();
- else if(b.id==='bnew'){$('#dlg').hidden=false;$('#dno').focus()}});
+ else if(b.id==='bnew')demanderNouvelle();
+ else if(b.id==='bvis')openV()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)go(+b.dataset.pg)});
 $('#prev').addEventListener('click',()=>go(S.pg-1));
 $('#next').addEventListener('click',()=>go(S.pg+1));
 $('#mback').addEventListener('click',closeM);
+$('#visback').addEventListener('click',closeV);
+$('#visc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vro){rouvrir(b.dataset.vro);return}
+ if(b.dataset.vpdf){pdfArchive(b.dataset.vpdf);return}
+ if(b.dataset.vdel){b.dataset.vok=b.dataset.vdel;delete b.dataset.vdel;b.textContent='Confirmer la suppression';b.classList.add('dz2');return}
+ if(b.dataset.vok){const k=b.dataset.vok;LS.set(KVIS,{v:journal().filter(x=>x.k!==k)});$('#visc').innerHTML=visHtml();msg('Visite supprimée du journal.')}});
 $('#bprm').addEventListener('click',openP);$('#prmback').addEventListener('click',closeP);
 $('#prmc').addEventListener('change',e=>{if(e.target.id==='bimp'){const f=e.target.files&&e.target.files[0];e.target.value='';sauvLire(f)}});
 $('#prmc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vopen){closeP();openV();return}
  if(b.dataset.sexp){sauvExport();return}
  if(b.dataset.simp){$('#bimp').click();return}
  if(b.dataset.impv){impVisite=b.dataset.impv;$('#prmc').innerHTML=prmHtml();return}
@@ -1066,14 +1106,60 @@ $('#prmc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.purge==='1'){b.dataset.purge='2';b.textContent='Confirmer : vider tout l’historique';return}
  if(b.dataset.purge==='2'){LS.set(KHIS,{h:{}});$('#prmc').innerHTML=prmHtml();msg('Historique vidé.');return}
  if(b.dataset.delmod){const L=LS.get(KMOD,{m:{}});delete (L.m||{})[b.dataset.delmod];LS.set(KMOD,L);$('#prmc').innerHTML=prmHtml();msg('Modèle supprimé de la bibliothèque.')}});
-const closeD=()=>{$('#dlg').hidden=true;const b=$('#bnew');if(b)b.focus()};
+/* G-2 : dialogue commun (focus, Échap, Tab dans le dialogue), sans alert ni confirm. */
+let dAct={},dDe=null;
+function ouvrirD(html,bs,foc){dDe=document.activeElement;$('#dlgt').innerHTML=html;$('#dlgb').innerHTML=bs.map(x=>`<button id="${x.id}"${x.cls?` class="${x.cls}"`:''}>${x.l}</button>`).join('');
+ dAct=Object.fromEntries(bs.map(x=>[x.id,x.f]));$('#dlg').hidden=false;$('#'+foc).focus()}
+const closeD=()=>{$('#dlg').hidden=true;const b=dDe&&document.contains(dDe)?dDe:$('#bnew');if(b&&b.focus)b.focus()};
+$('#dlgb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&dAct[b.id])dAct[b.id]()});
+/* Une visite « contient des saisies » dès qu'un point hors Identification est renseigné (valeur, sous-champ, statut), qu'une proposition est validée ou ajoutée, ou qu'un N-1 est présent. */
+const aSaisies=()=>SEC.some(s=>s.id!=='id'&&s.id!=='Z'&&s.items.some(i=>i.id&&i.t!=='prop'&&i.id!=='mes'&&has(i.id)))||['actv','acta','cnsv','cnsa','trvv','trva'].some(k=>filled(S.v[k]))||Object.values(S.n1).some(filled);
+/* G-3 : journal des visites récentes (pacVisites.v1), avec ou sans n° de série. 30 visites au plus, la plus ancienne sort.
+   Entrée : clé = début de la visite (S.deb) ; identifiant affiché = date, heure de début, référence ; état complet de la visite (S). */
+const KVIS='pacVisites.v1',VMAX=30;
+const JPLEIN='Journal des visites plein (stockage du téléphone) : la visite en cours reste à l’écran. Exportez une sauvegarde, puis supprimez d’anciennes visites (⚙ › Visites récentes).';
+const aGarder=()=>aSaisies()||serOk()||!!String(V('ref')||'').trim();
+const hhmm=iso=>{const d=new Date(iso);if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return z(d.getHours())+':'+z(d.getMinutes())};
+const journal=()=>{const J=LS.get(KVIS,null);return J&&Array.isArray(J.v)?J.v.filter(objPur):[]};
+function archiver(){if(!S.deb)S.deb=new Date().toISOString();const E=etat(),ref=String(V('ref')||'').trim();
+ const e={k:S.deb,id:`${V('date')||''} ${hhmm(S.deb)}${ref?' '+ref:''}`,a:Date.now(),d:V('date')||'',ref,ser:String(V('ser')||'').trim(),mq:V('mq')||'',mod:V('mod')||'',e:{c:E.c,t:E.t},pdf:!!S.pdf,s:JSON.parse(JSON.stringify(S))};
+ const L=[e,...journal().filter(x=>x.k!==e.k)].sort((a,b)=>(b.a||0)-(a.a||0)).slice(0,VMAX);return LS.set(KVIS,{v:L})}
+function visHtml(){const L=journal();
+ if(!L.length)return '<p class="note">Aucune visite archivée. Une visite est rangée ici à « Nouvelle visite » et à chaque génération du PDF.</p>';
+ return `<p class="note">${pl(L.length,'visite','visites')} sur ${VMAX} au plus ; la plus ancienne sort. Données gardées sur ce téléphone et dans la sauvegarde.</p><ul class="vl">${L.map(e=>{const c=['H','S','C','N'].includes(e.e&&e.e.c)?e.e.c:'N',k=esc(e.k);
+  return `<li class="${c}"><div><b>${esc(dFr(e.d)||'—')} ${esc(hhmm(e.k))}${e.ref?' · '+esc(e.ref):''}</b><small>${e.ser?'N° '+esc(e.ser):'<span class="sansn">sans n° de série</span>'}${e.mq||e.mod?' · '+esc([e.mq,e.mod].filter(Boolean).join(' ')):''}</small><small>${esc(e.e&&e.e.t||'')} · PDF ${e.pdf?'généré':'non généré'}</small></div>
+   <div class="va"><button data-vro="${k}">Rouvrir</button><button data-vpdf="${k}">PDF</button><button data-vdel="${k}" aria-label="Supprimer la visite ${esc(dFr(e.d)||'')} ${esc(e.ref||'')}">Supprimer</button></div></li>`}).join('')}</ul>`}
+function openV(){$('#visc').innerHTML=visHtml();const s=$('#vis');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('#visback').focus()}
+function closeV(){$('#vis').hidden=true;document.body.style.overflow='';render(true);const b=$('#bvis');if(b)b.focus()}
+function rouvrir(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s)||!objPur(e.s.v))return;
+ const go_=()=>{if(aGarder()&&S.deb!==k&&!archiver()){closeD();msg(JPLEIN+' La visite n’a pas été rouverte.');return}
+  remplacerVisite(JSON.parse(JSON.stringify(e.s)));S.deb=e.s.deb||e.k;save();closeD();$('#vis').hidden=true;document.body.style.overflow='';render();msg('Visite du '+(dFr(e.d)||'')+' rouverte.')};
+ if(aSaisies()&&S.deb!==k)ouvrirD(`<p>La visite en cours sera rangée dans « Visites récentes », puis remplacée par la visite du ${esc(dFr(e.d)||'')} ${esc(hhmm(e.k))}${e.ref?' ('+esc(e.ref)+')':''}.</p>`,[{id:'dno',l:'Annuler',f:closeD},{id:'dro',l:'Rouvrir',cls:'dz',f:go_}],'dno');
+ else go_()}
+/* PDF d'une visite archivée, sans la rouvrir : la visite archivée est prise le temps de construire le PDF, puis la visite en cours est remise à l'identique. */
+function avecVisite(o,fn){const sv={v:S.v,n1:S.n1,st:S.st,pdf:S.pdf,deb:S.deb,has:'pdf' in S},c=JSON.parse(JSON.stringify(o));
+ S.v=objPur(c.v)?c.v:{};S.n1=objPur(c.n1)?c.n1:{};S.st=objPur(c.st)?c.st:{};
+ try{return fn()}finally{S.v=sv.v;S.n1=sv.n1;S.st=sv.st;if(sv.has)S.pdf=sv.pdf;else delete S.pdf;S.deb=sv.deb}}
+async function pdfArchive(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s))return;let blob=null;
+ try{blob=avecVisite(e.s,buildPdf)}catch(x){msg('Erreur pendant la création du PDF.');return}
+ if(!blob){msg(window.__jsf?'Module PDF indisponible (pas de connexion ?).':'Le module PDF se charge encore. Réessayez dans un instant.');return}
+ const fn=('Entretien-PAC_'+(e.s.v.ref||'')+'_'+(e.s.v.date||today())).replace(/[^\w.-]+/g,'-')+'.pdf';await exporter(blob,fn,'PDF')}
+function allerSer(){closeD();goItem('ser');const f=$('[data-k=ser]');if(f)f.focus({preventScroll:true})}
+const NV_TXT='Commencer une nouvelle visite ? La visite en cours sera rangée dans « Visites récentes ». Le technicien, le type de visite, le parc, les modèles et l’historique sont conservés.';
+function demanderNouvelle(){const sv=aSaisies(),pdfm=sv&&!S.pdf?'<p class="dw">Le PDF de clôture n’a pas été généré.</p>':'';
+ if(sv&&!serOk())ouvrirD(`<p class="dw"><b>Cette visite n’a pas de n° de série.</b> Elle sera gardée dans le journal des visites, mais pas dans l’historique de la machine.</p>${pdfm}<p>${NV_TXT}</p>`,
+  [{id:'dser',l:'Saisir le n°',f:allerSer},{id:'dyes',l:'Continuer',cls:'dz',f:nouvelleVisite}],'dser');
+ else ouvrirD(`${pdfm}<p>${NV_TXT}</p>`,[{id:'dno',l:'Annuler',f:closeD},{id:'dyes',l:'Commencer',cls:'dz',f:nouvelleVisite}],'dno')}
+function nouvelleVisite(){if(aGarder()&&!archiver()){closeD();msg(JPLEIN+' La nouvelle visite n’a pas été commencée.');return}
+ histoRecord();const tech=V('tech'),mode=V('mode');S.v=Object.assign({date:today(),mes:parc().last.slice()},tech?{tech}:{},DEF,mode?{mode}:{});undoMod=null;undoHis=null;mesAll=false;S.n1={};S.st={};S.pg=0;delete S.pdf;S.deb=new Date().toISOString();save();$('#dlg').hidden=true;render();msg('Nouvelle visite prête.')}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(!$('#sheet').hidden)closeM();else if(!$('#prm').hidden)closeP();else if(!$('#dlg').hidden)closeD()}
- else if(e.key==='Tab'){if(!$('#sheet').hidden){e.preventDefault();$('#mback').focus()}
+ if(e.key==='Escape'){if(!$('#dlg').hidden)closeD();else if(!$('#sheet').hidden)closeM();else if(!$('#prm').hidden)closeP();else if(!$('#vis').hidden)closeV()}
+ else if(e.key==='Tab'){if(!$('#dlg').hidden){e.preventDefault();const f=[...$('#dlgb').querySelectorAll('button')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?f.length-1:1)+f.length)%f.length].focus()}
+  else if(!$('#vis').hidden){const f=[...$('#vis').querySelectorAll('button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1)+f.length)%f.length].focus()}
+  else if(!$('#sheet').hidden){e.preventDefault();$('#mback').focus()}
   else if(!$('#prm').hidden){const f=[...$('#prm').querySelectorAll('button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}
-  else if(!$('#dlg').hidden){e.preventDefault();(document.activeElement===$('#dno')?$('#dyes'):$('#dno')).focus()}}});
-$('#dno').addEventListener('click',closeD);
-$('#dyes').addEventListener('click',()=>{histoRecord();const tech=V('tech'),mode=V('mode');S.v=Object.assign({date:today(),mes:parc().last.slice()},tech?{tech}:{},DEF,mode?{mode}:{});undoMod=null;undoHis=null;mesAll=false;S.n1={};S.st={};S.pg=0;save();$('#dlg').hidden=true;render();msg('Nouvelle visite prête.')});
+  else if(!$('#dlg').hidden){e.preventDefault();const f=[...$('#dlgb').querySelectorAll('button')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?f.length-1:1)+f.length)%f.length].focus()}}});
+
 
 /* ---------- Rapport ---------- */
 const clean=s=>String(s??'').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/↔/g,'<->').replace(/→/g,'->').replace(/₂/g,'2').replace(/≈/g,'~').replace(/Ω/g,'ohm').replace(/[−–—]/g,'-').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/·/g,'-').replace(/×/g,'x').replace(/…/g,'...').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[  ]/g,' ').replace(/∞/g,'OL').replace(/€/g,'EUR').replace(/✓/g,'OK').replace(/[\u200d\ufe0f]/g,'').replace(/\p{Extended_Pictographic}/gu,'').replace(/[^\x00-\xff]/g,'?');
@@ -1133,11 +1219,14 @@ function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
    doc.setDrawColor(225);doc.line(L,y+h-3.2,L+W,y+h-3.2);y+=h})});
  const np=doc.getNumberOfPages();for(let p=1;p<=np;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(110);T(`Réf. ${V('ref')||'-'} - ${V('date')||''} - Références : [I] indicatif, [K] constructeur ou norme, [R] réglementaire. La notice du constructeur prime.`,L,291);T(`${p} / ${np}`,196,291,{align:'right'})}
  return doc.output('blob')}
-async function doPdf(){let blob;try{blob=buildPdf()}catch(e){msg('Erreur pendant la création du PDF.');return}
+async function doPdf(force){
+ if(!force&&!serOk()){ouvrirD('<p class="dw"><b>Cette visite n’a pas de n° de série.</b> Le PDF peut être généré, mais la visite n’entrera pas dans l’historique de la machine.</p>',[{id:'dser',l:'Saisir le n°',f:allerSer},{id:'dgen',l:'Générer quand même',cls:'dz',f:()=>{closeD();doPdf(true)}}],'dser');return}
+ let blob;try{blob=buildPdf()}catch(e){msg('Erreur pendant la création du PDF.');return}
+ let arch=true;if(blob){S.pdf=new Date().toISOString();save();arch=archiver()}  /* G-2 : PDF généré ; G-3 : la visite est archivée (entrée remplacée) */
  if(blob)histoRecord();
  if(!blob){msg(window.__jsf?'Module PDF indisponible (pas de connexion ?) : utilisez « Copier le résumé ».':'Le module PDF se charge encore. Réessayez dans un instant.');return}
  const fn=('Entretien-PAC_'+(V('ref')||'')+'_'+(V('date')||today())).replace(/[^\w.-]+/g,'-')+'.pdf';
- await exporter(blob,fn,'PDF')}
+ await exporter(blob,fn,'PDF');if(!arch)setTimeout(()=>msg(JPLEIN),3600)}
 /* F-1 : sortie d'un fichier (PDF ou sauvegarde), dans cet ordre :
    1. capacité « downloads » de Claude si window.claude existe (comportement de l'artifact, inchangé) ;
    2. sinon feuille de partage du système (navigator.canShare puis navigator.share avec le fichier) ;
@@ -1224,7 +1313,7 @@ SEC.find(s=>s.id==='P').items.forEach(i=>{if(i.id&&i.when)i.ret=()=>i.when()});
 const cardsOf=s=>{const it=s.items;return it.map((i,x)=>{if(!i.g)return card(i);for(let y=x+1;y<it.length&&!it[y].g;y++)if(vis(it[y]))return card(i);return ''}).join('')};
 $('#bnv').addEventListener('click',recharger);
 swInit();
-window.__pac={diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
+window.__pac={diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,serOk,provId,aSaisies,demanderNouvelle,archiver,journal,openV,rouvrir,pdfArchive,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
 render();
 }
 </script>

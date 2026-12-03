@@ -1,6 +1,6 @@
 # Entretien PAC — version autonome
 
-Version 299b760f66, construite le 2026-12-02.
+Version 3ded6f55b8, construite le 2026-12-03.
 
 ## Ce que c'est
 Entretien PAC est la check-list d'entretien des pompes à chaleur air/eau, avec diagnostic et rapport PDF de clôture.
@@ -19,11 +19,15 @@ Les valeurs de référence sont des ordres de grandeur : **la notice du construc
 **Ouvrez toujours l'application par l'icône de l'écran d'accueil.**
 Les données (visite en cours, historique des machines, parc d'appareils, modèles) sont rangées sur le téléphone et rattachées à la façon d'ouvrir l'application. Ouverte par l'icône ou ouverte dans un onglet de Chrome, l'application ne voit pas les mêmes données.
 
+## N° de série et visites récentes
+- **Le n° de série est obligatoire** : c'est lui qui relie la visite à l'historique de la machine (valeurs N-1 de la visite suivante). Si la plaque est illisible, le bouton « Plaque illisible » crée un identifiant provisoire `PROV-…`, à remplacer par le vrai n° à la visite suivante.
+- **Rien ne se perd** : chaque visite est rangée dans ⚙ › **Visites récentes** (les 30 dernières), avec ou sans n° de série, à « Nouvelle visite » et à chaque PDF. Depuis cet écran : rouvrir une visite, refaire son PDF, ou la supprimer.
+
 ## Sauvegarder et restaurer
-Les données ne quittent jamais le téléphone d'elles-mêmes. Pensez à les sauvegarder, par exemple une fois par semaine :
+Les données (visite en cours, visites récentes, historique, parc, modèles) ne quittent jamais le téléphone d'elles-mêmes. Pensez à les sauvegarder, par exemple une fois par semaine :
 - ⚙ Paramètres → **Exporter une sauvegarde**. Un fichier `Entretien-PAC_sauvegarde_AAAA-MM-JJ.json` est proposé : enregistrez-le dans Fichiers ou envoyez-le par Mail.
 - Pour restaurer, ou pour passer à un autre téléphone : ⚙ Paramètres → **Importer une sauvegarde**, choisissez le fichier, vérifiez l'aperçu, puis **Importer**.
-  - L'historique et le parc sont fusionnés.
+  - L'historique, les visites récentes et le parc sont fusionnés.
   - Pour la visite en cours, vous choisissez : garder celle du téléphone (par défaut) ou la remplacer par celle du fichier.
 - En cas d'erreur, **Annuler l'import** remet le téléphone dans l'état d'avant l'import.
 
