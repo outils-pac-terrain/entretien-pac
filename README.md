@@ -1,6 +1,6 @@
 # Entretien PAC — version autonome
 
-Version 3ded6f55b8, construite le 2026-12-03.
+Version e9a6eb66a6, construite le 2026-12-03.
 
 ## Ce que c'est
 Entretien PAC est la check-list d'entretien des pompes à chaleur air/eau, avec diagnostic et rapport PDF de clôture.
@@ -21,7 +21,8 @@ Les données (visite en cours, historique des machines, parc d'appareils, modèl
 
 ## N° de série et visites récentes
 - **Le n° de série est obligatoire** : c'est lui qui relie la visite à l'historique de la machine (valeurs N-1 de la visite suivante). Si la plaque est illisible, le bouton « Plaque illisible » crée un identifiant provisoire `PROV-…`, à remplacer par le vrai n° à la visite suivante.
-- **Rien ne se perd** : chaque visite est rangée dans ⚙ › **Visites récentes** (les 30 dernières), avec ou sans n° de série, à « Nouvelle visite » et à chaque PDF. Depuis cet écran : rouvrir une visite, refaire son PDF, ou la supprimer.
+- **Machine connue** : à la saisie d'un n° déjà vu (une liste de choix s'affiche dès 2 caractères), l'identification, le client et les mesures de la dernière visite (en N-1) sont rappelés ; aucune mesure n'est recopiée dans la nouvelle visite.
+- **Rien ne se perd** : chaque visite est rangée dans ⚙ › **Visites récentes** (les 30 dernières), avec ou sans n° de série, à « Nouvelle visite » et à chaque PDF. Depuis cet écran : « Nouvelle visite sur cette machine », « Reprendre ou corriger cette visite », refaire son PDF, ou la supprimer.
 
 ## Sauvegarder et restaurer
 Les données (visite en cours, visites récentes, historique, parc, modèles) ne quittent jamais le téléphone d'elles-mêmes. Pensez à les sauvegarder, par exemple une fois par semaine :
@@ -39,7 +40,7 @@ L'application ne se recharge jamais d'elle-même pendant une visite. Touchez **R
 - Le serveur (GitHub Pages) ne fait que fournir les fichiers de l'application. **Aucune donnée client ni aucune saisie n'y est envoyée.**
 - Il n'y a ni compte, ni mesure d'audience.
 - Les données restent sur le téléphone et dans les sauvegardes que vous faites vous-même.
-- Utilisez une référence d'intervention plutôt que le nom du client.
+- Le nom du client est facultatif. Il reste sur le téléphone, avec la fiche de la machine, et dans vos sauvegardes. ⚙ permet de supprimer une machine et d'effacer tous les noms de clients.
 
 ## Contenu du dossier
 | Fichier | Rôle |

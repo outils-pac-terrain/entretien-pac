@@ -29,6 +29,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
 .oblig{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
 .it.manq{border-left-color:var(--red)}.it.manq input[data-k=ser]{border:2px solid var(--red)}
+.sug button{display:block;width:100%;min-height:44px;text-align:left;margin:6px 0 0;padding:6px 10px;border:1px solid var(--blue);border-left:5px solid var(--blue);border-radius:6px;background:var(--bg);color:var(--ink)}.sug b{display:block;font-size:15px}.sug small{display:block;color:var(--mut);font-size:13px}
+.catb{margin-left:6px;padding:0 8px;min-height:44px;min-width:44px;border:1px solid var(--blue);border-radius:4px;background:var(--bg);color:var(--blue);font-size:12px;font-weight:700;vertical-align:middle}
+#catq{width:100%;min-height:44px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.catl{margin:6px 0 0;padding-left:18px;font-size:14px}.catl small{color:var(--mut)}
+.plq{display:flex;flex-wrap:wrap;gap:8px}.nett{margin:8px 0 0}.nett .lk3{display:block;margin-top:6px;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}
 .prov{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}
 .serw{border:2px solid var(--red);border-left-width:6px;border-radius:6px;padding:8px 10px;margin:0 0 14px;background:var(--bg);font-size:15px}
 .serw .lk2{display:block;margin-top:6px;min-height:44px;padding:0 12px;border:1px solid var(--red);border-radius:6px;background:var(--bg);color:var(--red);font-weight:700}
@@ -169,9 +174,10 @@ h3{font-size:17px;margin:18px 0 6px}
 .vl{list-style:none;padding:0;margin:8px 0}.vl li{border:1px solid var(--line);border-left:6px solid var(--mut);border-radius:6px;padding:8px 10px;margin:0 0 10px}
 .vl li.H{border-left-color:var(--red)}.vl li.S{border-left-color:var(--amb)}.vl li.C{border-left-color:var(--grn)}
 .vl b{display:block;font-size:15px}.vl small{display:block;color:var(--mut);font-size:13px}.vl .sansn{color:var(--red);font-weight:700}
-.va{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.va button{flex:1 1 90px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}.va button.dz2{flex-basis:100%;border:2px solid var(--red);color:var(--red)}
+.va{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.va button{flex:1 1 90px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}.va button.vp{flex-basis:100%;background:var(--ink);color:var(--bg);font-weight:700}.va button.dz2{flex-basis:100%;border:2px solid var(--red);color:var(--red)}
 .dlg{position:fixed;inset:0;z-index:25;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
 .dlg>div{background:var(--bg);border-radius:10px;padding:20px;max-width:380px}
+.dlg .lpv{flex-basis:100%;text-align:left;padding:6px 12px}.dlg .lpv small{display:block;font-weight:400;color:var(--mut)}
 .dlg .dw{border-left:5px solid var(--red);padding-left:10px}
 .dlg p{margin:0 0 16px}
 .dlg .row{display:flex;flex-wrap:wrap;gap:10px}.dlg button{flex:1 1 140px;min-height:48px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700}
@@ -206,6 +212,8 @@ h3{font-size:17px;margin:18px 0 6px}
 </section>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><div id="dlgt"></div><div class="row" id="dlgb"></div></div></div>
 <div class="toast" id="toast" hidden></div>
+<!-- H-1 : catalogue constructeur embarqué (source : catalogue/catalogue.prod.json, tools/embarquer_catalogue.py) -->
+<script type="application/json" id="catalogue">{"format":"pac-catalogue","version":"1.0","date":"2026-12-03","test":false,"documents":{},"variantes":[]}</script>
 <script>/* F-1 : jsPDF 2.5.1. Copie locale d'abord (./jspdf.umd.min.js, version autonome), repli sur le CDN seulement en cas d'échec (artifact).
    window.__jsf = module indisponible (les deux sources ont échoué). */
 (function(){var C='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',ok=function(){return !!(window.jspdf&&window.jspdf.jsPDF)};
@@ -216,7 +224,7 @@ h3{font-size:17px;margin:18px 0 6px}
 {
 const $=s=>document.querySelector(s);
 /* F-4 : version de construction, remplacée par tools/build_pages.py (empreinte du contenu, date, nombre de fichiers pré-cachés). */
-const APPV={v:'3ded6f55b8',d:'2026-12-03',n:9};
+const APPV={v:'e9a6eb66a6',d:'2026-12-03',n:10};
 const KEY='pacChecklist.v5',KEY_V4='pacChecklist.v4',KEY_V3='pacChecklist.v3',KEY_V2='pacChecklist.v2',VER=5;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arrondi symétrique (demi vers l'extérieur), sans « -0 ». */
@@ -334,17 +342,19 @@ const zoneItems=n=>[
  {id:'dz'+n,t:'calc',l:()=>'ΔT '+zl(n),u:'K',m:'M4',n1:1,ref:()=>dtRef(n),rule:v=>dtRule(n)(v),show:n===2?two:null}];
 
 const SEC=[
-{id:'id',n:'Identification et configuration',c:'Id',d:'La configuration adapte la check-list : seuls les points utiles à cette installation s’affichent ensuite. Utilisez une référence plutôt que le nom du client.',items:[
+{id:'id',n:'Identification et configuration',c:'Id',d:'La configuration adapte la check-list : seuls les points utiles à cette installation s’affichent ensuite. Le nom du client est facultatif et reste sur ce téléphone.',items:[
  {g:'Intervention'},
  {id:'mode',t:'choice',l:'Type de visite',o:['Entretien annuel','Complet'],ns:1,aide:'Entretien annuel : points essentiels ; un point masqué revient dès qu’un symptôme ou une saisie le justifie. Complet : tous les points.'},
  {id:'ref',t:'text',l:'Référence d’intervention',ns:1},
  {id:'date',t:'date',l:'Date',ns:1},
  {id:'tech',t:'text',l:'Technicien',ns:1},
  {id:'site',t:'text',l:'Site (commune)',ns:1},
+ {id:'cli',t:'text',l:'Client',ns:1,aide:'Facultatif. Gardé sur ce téléphone avec la fiche de la machine, et dans les sauvegardes. Aucune autre donnée personnelle (ni adresse, ni téléphone, ni e-mail).'},
  {g:'Machine'},
- {id:'mq',t:'choice',sel:1,l:'Marque',o:BRANDS,ns:1},
- {id:'mod',t:'text',l:'Modèle',ns:1},
- {id:'ser',t:'text',l:'Numéro de série',ns:1,req:1},
+ {id:'catal',t:'cat',l:'Catalogue constructeur',ns:1,show:()=>!!CATALOGUE},
+ {id:'mq',t:'choice',sel:1,l:'Marque',o:()=>mqOpts(),ns:1},
+ {id:'mod',t:'text',l:'Modèle',ns:1,aide:'Lire la plaque : touchez le champ → Remplir → Scanner le texte.',plaque:1},
+ {id:'ser',t:'text',l:'Numéro de série',ns:1,req:1,aide:'Lire la plaque : touchez le champ → Remplir → Scanner le texte.',plaque:1},
  {id:'typ',t:'choice',sel:1,l:'Type de PAC',o:['Split (bibloc)','Monobloc','Hybride (PAC + chaudière)'],ns:1},
  {id:'fl',t:'choice',sel:1,l:'Fluide frigorigène',o:['R32','R410A','R290','R134a','R407C','Autre'],ns:1,ref:'Calcul automatique de Tc et Te : R32, R410A, R290, R134a, R407C (R407C : Te et pincement au point de rosée, Tc au point de bulle affichée pour le sous-refroidissement)'},
  {id:'det',t:'choice',sel:1,l:'Détendeur',o:['Électronique','Thermostatique','Capillaire / orifice'],ns:1},
@@ -501,7 +511,7 @@ const SRC={teq:'R',cet:'R',fin:'R',der:'R',leg:'R',mit:'R',gly:'I',rat:'I',app:'
 for(const k in SRC)if(IT[k])IT[k].src=SRC[k];
 const refOf=i=>i.t==='vase'?'Cible = H statique / 10 + 0,3 bar ; écart ≤ 0,2 bar ; à contrôler à chaque entretien (arrêté du 24/07/2020, annexe 1)':i.t==='resist'?'R attendue = U² / P ; écart ≤ 10 %':F(i.ref);
 const cleanRef=(r,s)=>s==='I'?String(r).replace(/\s*\[indicatif\]/g,''):r;  /* D-1 : pas de doublon quand toute la ligne est indicative */
-const refTxt=i=>{const s=F(i.src),r=cleanRef(refOf(i),s);return r?'Réf.'+(s?' ('+SRCL[s]+')':'')+' '+r:''};
+const refTxt=i=>{const s=F(i.src),r=cleanRef(refOf(i),s);return r?'Réf.'+(s?' ('+SRCL[s]+')':'')+' '+r+catRefSeuil(i.id):''};
 const F=x=>typeof x==='function'?x():x;
 const lab=i=>F(i.l);
 const opts=i=>F(i.o)||[];
@@ -574,19 +584,31 @@ if(!('mes' in S.v)){S.v.mes=parc().last.slice();if(fromV2)save()}
 if(MIGFROM&&Array.isArray(S.v.mes)){const P=parc(),lb=new Set(P.items.map(parcLab)),src=MIGFROM<4?MESTXT:(LS.get(KPARC,null)?[]:S.v.mes),nw=[...new Set(src)].filter(x=>!lb.has(x));
  if(nw.length){nw.forEach(x=>P.items.push({l:x,r:''}));P.last=[...new Set([...(P.last||[]),...nw])];LS.set(KPARC,P)}}
 /* D-11 : historique local par n° de série (pacHisto.v1) : valeurs de la visite qui serviront de N-1, 200 machines au plus.
-   Aucune donnée client : n° de série, date, référence d'intervention, commune et valeurs techniques seulement. */
+   H-5 : chaque machine garde aussi ses données fixes (f) : l'Identification hors référence, date, technicien et type de visite, données constructeur, client et commune. */
 const KHIS='pacHisto.v1',HMAX=200;
 let undoHis=null;
 const serKey=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,' ');
-function histoRecord(){const k=serKey(V('ser'));if(!k)return false;const n1={};
- Object.values(IT).forEach(i=>{if(!i.n1||!vis(i))return;const x=val(i.id);if(x!=null&&isFinite(x))n1[i.id]=String(rnd(x,2)).replace('.',',')});
- const H=LS.get(KHIS,{h:{}});H.h=H.h||{};H.h[k]={s:String(V('ser')).trim(),d:V('date')||today(),ref:V('ref')||'',site:V('site')||'',n1,t:Date.now()};
+function n1Courant(){const n1={};Object.values(IT).forEach(i=>{if(!i.n1||!vis(i))return;const x=val(i.id);if(x!=null&&isFinite(x))n1[i.id]=String(rnd(x,2)).replace('.',',')});return n1}
+function histoRecord(){const k=serKey(V('ser'));if(!k)return false;const n1=n1Courant();
+ const H=LS.get(KHIS,{h:{}});H.h=H.h||{};H.h[k]={s:String(V('ser')).trim(),d:V('date')||today(),ref:V('ref')||'',site:V('site')||'',f:fixeDe(S.v),n1,t:Date.now()};
  const ks=Object.keys(H.h);if(ks.length>HMAX)ks.sort((a,b)=>(H.h[a].t||0)-(H.h[b].t||0)).slice(0,ks.length-HMAX).forEach(x=>delete H.h[x]);
  return LS.set(KHIS,H)}
-function histoApply(){const k=serKey(V('ser'));if(!k)return false;const e=(LS.get(KHIS,{h:{}}).h||{})[k];if(!e||!e.n1||e.d===V('date'))return false;
- const keys=[];for(const id in e.n1){if(S.n1[id]==null||String(S.n1[id]).trim()===''){S.n1[id]=e.n1[id];keys.push(id)}}
- const der=!V('der')&&!!e.d;if(der)S.v.der=e.d;if(!keys.length&&!der)return false;
- undoHis={d:e.d,keys,der};save();return true}
+/* H-5 : données fixes d'une machine (Identification hors champs propres à la visite) ; rappel d'une machine connue :
+   données fixes dans les champs vides, mesures de la dernière visite en N-1, dernier entretien ; aucune mesure recopiée dans la visite. */
+const FIXE_EXCL=['ref','date','tech','mode','ser'];
+const cleFixe=()=>SEC.find(s=>s.id==='id').items.filter(i=>i.id&&i.t!=='calc'&&!FIXE_EXCL.includes(i.id)).flatMap(i=>[i.id,...SUBK.map(s=>i.id+s)]);
+function fixeDe(v){const f={};for(const k of [...cleFixe(),'catv','catf'])if(filled(v[k]))f[k]=v[k];return f}
+function rappel(e){if(!e)return false;const fk=[],keys=[];
+ if(e.f&&typeof e.f==='object')for(const k of [...cleFixe(),'catv','catf'])if(filled(e.f[k])&&!filled(S.v[k])){S.v[k]=e.f[k];fk.push(k)}
+ if(e.site&&!filled(S.v.site)&&!fk.includes('site')){S.v.site=e.site;fk.push('site')}
+ let der=false;if(e.d!==V('date')){if(e.n1)for(const id in e.n1){if(S.n1[id]==null||String(S.n1[id]).trim()===''){S.n1[id]=e.n1[id];keys.push(id)}}der=!V('der')&&!!e.d;if(der)S.v.der=e.d}
+ if(!keys.length&&!der&&!fk.length)return false;
+ undoHis={d:e.d,keys,der,fk};save();msg('Machine connue (dernière visite le '+(dFr(e.d)||'—')+') : identification et N-1 rappelés.');return true}
+function histoApply(){const k=serKey(V('ser'));if(!k)return false;return rappel((LS.get(KHIS,{h:{}}).h||{})[k])}
+/* Migration (sans perte) des fiches enregistrées avant H-5 : données fixes reprises de la visite la plus récente du journal pour ce n°, sinon vides. */
+function migHisto(){const H=LS.get(KHIS,null);if(!H||!H.h||H.ver===2)return;const J=journal();
+ for(const [k,e] of Object.entries(H.h)){if(!e||typeof e!=='object'||e.f)continue;const a=J.filter(x=>serKey(x.ser)===k&&x.s&&x.s.v).sort((x,y)=>(y.a||0)-(x.a||0))[0];e.f=a?fixeDe(a.s.v):{}}
+ H.ver=2;LS.set(KHIS,H)}
 function modStore(){const k=modKey();if(!k||!kHas())return;const L=LS.get(KMOD,{m:{}});L.m=L.m||{};const d={};KF.forEach(f=>{if(S.v[f]!=null&&String(S.v[f]).trim()!=='')d[f]=S.v[f]});L.m[k]={mq:V('mq'),mod:V('mod'),d:Object.assign({},(L.m[k]||{}).d||{},d),t:Date.now()};LS.set(KMOD,L)}  /* fusion : une valeur mémorisée n'est retirée que dans Paramètres */
 function modApply(){const k=modKey();if(!k||kHas())return false;const e=(LS.get(KMOD,{m:{}}).m||{})[k];if(!e||!e.d)return false;
  undoMod={mod:e.mod,keys:Object.keys(e.d)};Object.assign(S.v,e.d);save();return true}
@@ -757,7 +779,8 @@ function ctl(i){const v=k=>esc(V(k)??''),L=esc(lab(i)),ph=i.ph?` placeholder="${
  const old=(id,os)=>{const c=V(id);return c&&typeof c==='string'&&!os.some(o=>(Array.isArray(o)?o[0]:o)===c)?c:null};  /* valeur d'une version antérieure, conservée */
  const seg=(id,os)=>`<div class="seg">${os.map(o=>{const l=Array.isArray(o)?o[0]:o;return `<button data-ch="${id}" data-o="${esc(l)}" class="${V(id)===l?'on':''}">${esc(l)}</button>`}).join('')}${old(id,os)?`<button data-ch="${id}" data-o="${esc(old(id,os))}" class="on">${esc(old(id,os))} (ancienne saisie : à préciser)</button>`:''}</div>`;
  switch(i.t){
-  case 'text':if(i.id==='ser')return `<input data-k="ser" value="${v('ser')}" aria-label="${L} (obligatoire)" aria-required="true"><button class="prov" data-prov="1">Plaque illisible</button><p class="note provn" id="provn"${/^PROV-/.test(V('ser')||'')?'':' hidden'}>Identifiant provisoire : à remplacer par le vrai n° à la prochaine visite.</p>`;
+  case 'text':if(i.id==='ser')return `<input data-k="ser" value="${v('ser')}" aria-label="${L} (obligatoire)" aria-required="true" autocomplete="off" aria-controls="sersug"><div id="sersug" class="sug" role="listbox" aria-label="Machines connues"></div><div class="plq"><button class="prov" data-coller="ser" aria-label="Coller le numéro de série">Coller</button><button class="prov" data-prov="1">Plaque illisible</button>${provsHisto().length?'<button class="prov" data-lier="1">Lier à un identifiant provisoire</button>':''}</div>${nettHtml('ser')}<p class="note provn" id="provn"${/^PROV-/.test(V('ser')||'')?'':' hidden'}>Identifiant provisoire : à remplacer par le vrai n° à la prochaine visite.</p>`;
+   if(i.plaque)return `<input data-k="${i.id}" value="${v(i.id)}"${ph} aria-label="${L}"><div class="plq"><button class="prov" data-coller="${i.id}" aria-label="Coller : ${L}">Coller</button></div>${nettHtml(i.id)}`;
    return `<input data-k="${i.id}" value="${v(i.id)}"${ph} aria-label="${L}">`;
   case 'date':return `<input type="date" data-k="${i.id}" value="${v(i.id)}" aria-label="${L}">`;
   case 'num':return box(i.id,i.u);
@@ -766,6 +789,7 @@ function ctl(i){const v=k=>esc(V(k)??''),L=esc(lab(i)),ph=i.ph?` placeholder="${
   case 'tags':{const a=V(i.id)||[];if(i.add==='mes'&&ESS()&&!mesAll)return (a.length?`<div class="seg">${a.map(l=>`<button data-tag="${i.id}" data-o="${esc(l)}" class="on" aria-pressed="true">${esc(l)}</button>`).join('')}</div>`:'<p class="note">Aucun appareil sélectionné.</p>')+'<button class="mesm" data-mesall="1">Modifier la sélection</button>';
    return `<div class="seg">${opts(i).map(l=>`<button data-tag="${i.id}" data-o="${esc(l)}" class="${a.includes(l)?'on':''}" aria-pressed="${a.includes(l)}">${esc(l)}</button>`).join('')}</div>`+(i.nt?'':`<input data-k="${i.id}_t" value="${v(i.id+'_t')}" placeholder="Précisions (facultatif)" aria-label="Précisions">`)+(i.add==='mes'?`<div class="addr"><input id="mesl" placeholder="Appareil" aria-label="Nouvel appareil : libellé"><input id="mesr" placeholder="Référence ou n° de série (facultatif)" aria-label="Nouvel appareil : référence ou numéro de série"><button data-addmes="1">+ Ajouter un appareil</button></div>`:'')+(i.add==='mes'&&ESS()&&mesAll?'<button class="mesm" data-mesclose="1">Fermer la liste</button>':'')}
   case 'prop':return propHtml(i.k);
+  case 'cat':return catHtml();
   case 'calc':return `<div class="cv" data-cv="${i.id}"></div>`;
   case 'pair':return box(i.id+'_a','°C','Affiché')+box(i.id+'_b','°C','Mesuré')+`<div class="cv" data-cv="${i.id}"></div>`;
   case 'ratio':return (V('appt')==='Chaudière en relève'?box(i.id+'_a','kWh','Chaudière')+box(i.id+'_t','kWh','Total'):box(i.id+'_a','kWh','Appoint')+box(i.id+'_t','kWh','Total'))+`<div class="cv" data-cv="${i.id}"></div>`;
@@ -852,8 +876,8 @@ function card(i){
  const ref=refTxt(i);
  const n1=i.n1?`<label class="n1">N-1 <input inputmode="decimal" data-n1="${i.id}" value="${esc(S.n1[i.id]??'')}"></label>`:'<span></span>';
  const st=hasSt(i)?`<div class="st" data-st="${i.id}" role="group" aria-label="Statut">${['C','S','H'].map(s=>`<button data-s="${s}" class="${s}" aria-label="${{C:'Conforme',S:'À surveiller',H:'Hors tolérance'}[s]}">${s}</button>`).join('')}</div>`:'';
- const bh=i.id==='ser'&&undoHis?`<div class="bn" role="status">N-1 repris de la visite du ${dFr(undoHis.d)} — <button data-undo="his">Annuler</button></div>`:'';
- return `<div class="it${i.req&&!serOk()?' manq':''}" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}${i.req?' <span class="oblig">obligatoire</span>':''}</label>${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
+ const bh=i.id==='ser'&&undoHis?`<div class="bn" role="status">Machine connue (dernière visite le ${dFr(undoHis.d)}) : identification et N-1 rappelés — <button data-undo="his">Annuler</button></div>`:'';
+ return `<div class="it${i.req&&!serOk()?' manq':''}" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}${i.req?' <span class="oblig">obligatoire</span>':''}</label>${catChamp(i.id)?`<button class="catb" data-catsrc="${i.id}" aria-label="Source catalogue : ${esc(lab(i))}">catalogue</button>`:''}${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
 
 const baseItems=()=>SEC.filter(s=>'ABCDEFG'.includes(s.id)).flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
 const allItems=()=>SEC.filter(s=>s.id!=='id'&&s.id!=='Z').flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
@@ -916,8 +940,93 @@ function priorites(E){E=E||etat();const pr=E.dl.slice().sort((a,b)=>PRK.indexOf(
  const top=(pr.length<3?pr.concat(Hs):pr).slice(0,3);return {top,rest:pr.length+Hs.length-top.length}}
 /* G-1 : n° de série obligatoire (sans blocage de la saisie), avec un identifiant provisoire si la plaque est illisible. */
 const serOk=()=>!!String(V('ser')||'').trim();
+const SER_MANQ='N° de série manquant : la visite n’entre pas dans l’historique de la machine.';
+/* H-3 : identifiants provisoires. Quand le n° passe de PROV-… à un vrai n°, proposer de renommer l'entrée d'historique PROV-… (après confirmation,
+   sans fusion : refusé si le vrai n° a déjà un historique). Bouton « Lier à un identifiant provisoire » pour reprendre un PROV-… existant. */
+const RPROV=/^PROV-\d{8}-\d{4}/;
+let serPrec=null;
+const provsHisto=()=>Object.values(LS.get(KHIS,{h:{}}).h||{}).filter(e=>e&&RPROV.test(String(e.s||''))).sort((a,b)=>(b.t||0)-(a.t||0));
+function serChange(){const anc=serPrec,nv=String(V('ser')||'').trim();serPrec=nv;if(!anc||!RPROV.test(anc)||!nv||RPROV.test(nv)||serKey(anc)===serKey(nv))return;
+ const H=LS.get(KHIS,{h:{}});H.h=H.h||{};const ka=serKey(anc),kn=serKey(nv);if(!H.h[ka])return;
+ if(H.h[kn]){msg('Le n° '+nv+' a déjà un historique : l’entrée '+anc+' est gardée telle quelle (pas de fusion automatique).');return}
+ ouvrirD(`<p>Le n° de série passe de « ${esc(anc)} » à « ${esc(nv)} ».</p><p>Renommer l’historique de la machine (valeurs N-1 enregistrées sous « ${esc(anc)} ») avec le vrai n° ?</p>`,
+  [{id:'dno',l:'Ne pas renommer',f:closeD},{id:'dren',l:'Renommer',cls:'dz',f:()=>{const H2=LS.get(KHIS,{h:{}});const e=H2.h&&H2.h[ka];
+    if(e&&!H2.h[kn]){delete H2.h[ka];H2.h[kn]=Object.assign({},e,{s:nv});LS.set(KHIS,H2);closeD();histoApply();render(true);msg('Historique renommé : '+anc+' → '+nv+'.')}else closeD()}}],'dno')}
+/* H-5 : liste de choix au fil de la saisie du n° (dès 2 caractères, 6 au plus) : n°, client, commune, modèle, dernière visite.
+   Correspondance sans casse, espaces ni tirets, aussi sur le client et la commune. Un toucher remplit le n° et rappelle la machine. */
+const normS=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s\-–_.\/]/g,'');
+function sugListe(q){const n=normS(q);if(n.length<2)return [];return Object.entries(LS.get(KHIS,{h:{}}).h||{}).map(([k,e])=>({k,e})).filter(({e})=>e&&typeof e==='object'&&
+ [e.s,e.site,e.f&&e.f.cli,e.f&&e.f.site].some(x=>normS(x).includes(n))).sort((a,b)=>(b.e.t||0)-(a.e.t||0)).slice(0,6)}
+function sugHtml(q){const L=sugListe(q);if(!L.length)return '';
+ return L.map(({k,e})=>{const f=e.f||{},mm=[f.mq,f.mod].filter(Boolean).join(' ');return `<button type="button" role="option" data-sug="${esc(k)}"><b>${esc(e.s)}</b><small>${[f.cli,e.site||f.site,mm].filter(Boolean).map(esc).join(' · ')||'—'}</small><small>Dernière visite le ${esc(dFr(e.d)||'—')}</small></button>`}).join('')}
+let sugT=0;
+function choisirSug(k){if(Date.now()-sugT<600)return;sugT=Date.now();const e=(LS.get(KHIS,{h:{}}).h||{})[k];if(!e)return;
+ S.v.ser=e.s;serPrec=e.s;delete nett.ser;undoHis=null;save();histoApply();render(true)}
+function lierProv(){const L=provsHisto();if(!L.length){msg('Aucun identifiant provisoire dans l’historique.');return}
+ ouvrirD(`<p>Choisir l’identifiant provisoire de cette machine :</p>`,[...L.slice(0,8).map((e,j)=>({id:'lp'+j,l:esc(e.s)+'<small>'+esc(dFr(e.d)||'')+(e.site?' · '+esc(e.site):'')+'</small>',cls:'lpv',f:()=>{S.v.ser=e.s;serPrec=e.s;save();closeD();undoHis=null;histoApply();render(true);msg('Identifiant provisoire repris : '+e.s+'.')}})),{id:'dno',l:'Annuler',f:closeD}],'dno')}
 const serAlerte=()=>'<div class="serw" role="alert"><b>N° de série manquant</b> : la visite ne sera pas enregistrée dans l’historique. <button class="lk2" data-gi="ser">Saisir le n° de série</button></div>';
 const provId=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `PROV-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`};
+/* H-4 : saisie depuis la plaque. Nettoyage du texte lu ou collé (espaces, retours à la ligne, préfixes S/N, N°, Serial) ;
+   la valeur retenue est montrée à côté du texte lu, avec un retour possible au texte lu : jamais de correction silencieuse. */
+const nett={};
+const nettoyer=t=>{let s=String(t??'').replace(/[\r\n\t ]+/g,' ').replace(/ {2,}/g,' ').trim();
+ s=s.replace(/^(?:S\s*\/\s*N|SN|N\s*°|N\s*º|No\.?|Num(?:é|e)ro|Serial(?:\s*(?:No\.?|Number|N°))?)(?:\s*[:#]\s*|\s+)(?=\S)/i,'').replace(/^S\s*\/\s*N(?=[A-Z0-9])/i,'').trim();return s};
+function nettHtml(k){const n=nett[k];if(!n)return '';const ch=n.raw!==n.clean;
+ return `<p class="note nett" id="nett-${k}" role="status">${n.colle?'Collé':'Texte lu'} : « ${esc(n.raw.replace(/[\r\n]+/g,' ⏎ '))} »${ch?` ; retenu : « <b>${esc(n.clean)}</b> »`:''}. Vérifiez sur la plaque.${ch?` <button class="lk3" data-brut="${k}">Garder le texte lu</button>`:''}</p>`}
+async function coller(k){let t='';try{t=await navigator.clipboard.readText()}catch(e){msg('Collage refusé par le téléphone : touchez le champ, puis « Coller » dans le menu, ou « Remplir → Scanner le texte ».');return}
+ if(!String(t||'').trim()){msg('Presse-papiers vide.');return}
+ const c=nettoyer(t);nett[k]={raw:String(t),clean:c,colle:true};S.v[k]=c;save();
+ if(k==='ser'){undoHis=null;histoApply();setTimeout(serChange,0)}else if(k==='mod'){undoMod=null;modApply()||modStore()}
+ render(true);msg('Collé : vérifiez la valeur retenue.')}
+/* H-1 : catalogue constructeur embarqué (balise #catalogue, générée par tools/embarquer_catalogue.py depuis catalogue/catalogue.v1.json).
+   Sélection marque → gamme → puissance, ou recherche tolérante par référence ; remplissage des champs vides, conflits soumis à confirmation ;
+   valeurs modifiables ; chaque valeur venue du catalogue est marquée et montre sa source. Seuls les champs au statut « verifie » sont utilisés. */
+const CATALOGUE=(()=>{try{const c=JSON.parse(document.getElementById('catalogue').textContent);return c&&Array.isArray(c.variantes)&&c.variantes.length?c:null}catch(e){return null}})();   /* H-P2 : vide = aucun catalogue */
+const CATV=()=>CATALOGUE?CATALOGUE.variantes:[];
+const varCat=id=>CATV().find(v=>v.id===id)||null;
+const CMAP={typ:['type',{split:'Split (bibloc)',monobloc:'Monobloc',hybride:'Hybride (PAC + chaudière)'}],fl:['fluide',null],chg:['charge_kg',null],det:['detendeur',{electronique:'Électronique',thermostatique:'Thermostatique',capillaire:'Capillaire / orifice'}],
+ pw:['puissance_kW',null],ali:['alimentation',{monophase:'Monophasé',triphase:'Triphasé'}],kdeb:['debit_min_lh',null],ksr_a:['sr_min',null],ksr_b:['sr_max',null],ksh_a:['sh_min',null],ksh_b:['sh_max',null],ktrf:['trf_protection_C',null]};
+const CINFO=[['debit_nominal_lh','Débit nominal','l/h'],['dT_nominal_K','ΔT nominal','K'],['vase_l','Vase d’expansion','l'],['vase_gonflage_bar','Gonflage du vase','bar'],['soupape_bar','Soupape','bar'],['temp_depart_max_C','Départ maximal','°C']];
+const catNum=x=>String(x).replace('.',',');
+function catValeurs(v){const o={};for(const [k,[c,m]] of Object.entries(CMAP)){const f=v[c];if(!f||f.statut!=='verifie'||f.valeur==null)continue;const x=m?m[f.valeur]:typeof f.valeur==='number'?catNum(f.valeur):f.valeur;if(x!=null)o[k]=x}
+ if(v.marque)o.mq=v.marque;o.mod=v.gamme+' '+v.variante;return o}
+const docTxt=s=>{const d=CATALOGUE&&s&&CATALOGUE.documents[s.document];return d?`${d.titre} (${d.reference}${d.version?', version '+d.version:''}${d.date?', '+d.date:''}), p. ${s.page}`:'source inconnue'};
+const catF=()=>Array.isArray(S.v.catf)&&varCat(S.v.catv)?S.v.catf:[];   /* H-P2 : sans variante du catalogue, aucun champ marqué */
+const mqOpts=()=>{const v=varCat(S.v.catv),m=v&&v.marque;return m&&!BRANDS.includes(m)?[...BRANDS.slice(0,-1),m,BRANDS[BRANDS.length-1]]:BRANDS};   /* H-P2 : marque du catalogue hors liste ajoutée pour la visite */
+const catChamp=id=>{const f=catF();return f.includes(id)||SUBK.some(s=>f.includes(id+s))};
+function catOte(k){const f=catF();if(f.includes(k)){S.v.catf=f.filter(x=>x!==k)}}
+function catSrcDe(k){const v=varCat(S.v.catv);if(!v)return null;if(k==='mq'||k==='mod')return {doc:'Identification de la variante',page:null};const m=CMAP[k];return m&&v[m[0]]?v[m[0]].source:null}
+function catRefSeuil(id){const M={sr:['ksr_a','ksr_b'],sh:['ksh_a','ksh_b'],trf:['ktrf']}[id];if(!M||!M.every(k=>catF().includes(k)))return '';const s=catSrcDe(M[0]);return s?` Source : catalogue ${CATALOGUE.version}, ${docTxt(s)}.`:''}
+function catLigne(){if(!CATALOGUE)return null;const v=varCat(S.v.catv),f=catF(),man=KF.some(k=>filled(S.v[k])&&!f.includes(k));
+ if(v&&f.length){const docs=[...new Set(Object.values(CMAP).map(([c])=>v[c]).filter(x=>x&&x.statut==='verifie').map(x=>x.source.document))].map(d=>{const x=CATALOGUE.documents[d];return x?`${x.titre} (${x.reference}${x.version?', '+x.version:''})`:d});
+  return `catalogue ${CATALOGUE.version}${CATALOGUE.test?' (TEST)':''} : ${v.marque} ${v.gamme} ${v.variante} ; sources : ${docs.join(' ; ')}${man?' ; complétées par saisie manuelle':''}`}
+ return man?'saisie manuelle':'-'}
+function catHtml(){if(!CATALOGUE)return '<p class="note">Catalogue indisponible.</p>';const v=varCat(S.v.catv);
+ return `<div class="plq"><button class="prov" data-catm="1">Choisir dans le catalogue</button></div>
+ <input id="catq" placeholder="Saisir la référence (plaque)" aria-label="Rechercher une référence dans le catalogue" autocomplete="off"><div id="catr" class="sug" role="listbox" aria-label="Correspondances du catalogue"></div>`+
+ (v?`<p class="note catinfo">Machine du catalogue : <b>${esc(v.marque)} ${esc(v.gamme)} ${esc(v.variante)}</b>${v.test?' <span class="oblig">TEST</span>':''}. Champs marqués « catalogue » : touchez la marque pour voir la source.</p>`+
+  `<ul class="catl">${CINFO.map(([c,l,u])=>{const f=v[c];return `<li>${esc(l)} : ${f&&f.statut==='verifie'?esc(catNum(f.valeur))+' '+u+' <small>('+esc(docTxt(f.source))+')</small>':'<i>absent du catalogue</i>'}</li>`}).join('')}</ul>`:
+  `<p class="note">Catalogue ${esc(CATALOGUE.version)}${CATALOGUE.test?' (TEST, données fictives)':''} : ${CATV().length} variantes. Les valeurs remplissent les champs vides ; une saisie n’est jamais remplacée sans votre accord.</p>`)}
+function catResHtml(q){const n=normS(q);if(n.length<3)return '';
+ const L=CATV().filter(v=>(v.references||[]).some(r=>{const m=normS(r.motif);return m.includes(n)||n.includes(m)})).slice(0,6);
+ if(!L.length)return '<p class="note">Aucune correspondance dans le catalogue.</p>';
+ return L.map(v=>`<button type="button" data-catv="${esc(v.id)}"><b>${esc(v.marque)} ${esc(v.gamme)}</b><small>${esc(v.variante)} · ${(v.references||[]).map(r=>esc(r.motif)).join(', ')}</small></button>`).join('')}
+function catChoisir(){const V_=CATV();if(!V_.length){msg('Catalogue indisponible.');return}
+ const marques=[...new Set(V_.map(v=>v.marque))];
+ const etape=(titre,items,suite)=>ouvrirD(`<p>${titre}</p>`,[...items.map((x,j)=>({id:'cc'+j,l:esc(x),cls:'lpv',f:()=>suite(x)})),{id:'dno',l:'Annuler',f:closeD}],'cc0');
+ etape('Marque :',marques,m=>{const g=[...new Set(V_.filter(v=>v.marque===m).map(v=>v.gamme))];
+  etape(esc(m)+' — gamme :',g,gm=>{const L=V_.filter(v=>v.marque===m&&v.gamme===gm);
+   ouvrirD(`<p>${esc(m)} ${esc(gm)} — puissance et alimentation :</p>`,[...L.map((v,j)=>({id:'cc'+j,l:esc(v.variante),cls:'lpv',f:()=>{closeD();catAppliquer(v.id)}})),{id:'dno',l:'Annuler',f:closeD}],'cc0')})})}
+function catAppliquer(id){const v=varCat(id);if(!v)return;const o=catValeurs(v),conf=[];
+ for(const [k,x] of Object.entries(o)){const c=S.v[k];if(filled(c)&&String(c).trim()!==String(x))conf.push(k)}
+ const faire=remplacer=>{const f=new Set(catF().filter(k=>S.v.catv===id));let n=0;
+  for(const [k,x] of Object.entries(o)){if(!filled(S.v[k])||String(S.v[k]).trim()===String(x)){if(!filled(S.v[k]))n++;S.v[k]=x;f.add(k)}else if(remplacer){S.v[k]=x;f.add(k);n++}}
+  S.v.catv=id;S.v.catf=[...f];modStore();save();closeD();render(true);msg(`Catalogue appliqué : ${n} champ(s) rempli(s)${conf.length&&!remplacer?', vos saisies gardées':''}. Valeurs modifiables.`)};
+ if(!conf.length){faire(false);return}
+ ouvrirD(`<p>Des valeurs déjà saisies diffèrent du catalogue :</p><ul>${conf.map(k=>`<li>${esc(lab(IT[k.replace(/_(a|b)$/,'')]||{l:k}))}${/_a$/.test(k)?' (min.)':/_b$/.test(k)?' (max.)':''} : saisi « ${esc(S.v[k])} », catalogue « ${esc(o[k])} »</li>`).join('')}</ul><p>Les champs vides sont remplis dans tous les cas.</p>`,
+  [{id:'dno',l:'Garder mes saisies',f:()=>faire(false)},{id:'dcat',l:'Remplacer par le catalogue',cls:'dz',f:()=>faire(true)}],'dno')}
+function catSource(k){const ks=[k,...SUBK.map(s=>k+s)].filter(x=>catF().includes(x));const v=varCat(S.v.catv);if(!v)return;
+ ouvrirD(`<p><b>Source catalogue ${esc(CATALOGUE.version)}${CATALOGUE.test?' (TEST)':''}</b> — ${esc(v.marque)} ${esc(v.gamme)} ${esc(v.variante)}</p><ul>${ks.map(x=>{const s=catSrcDe(x);return `<li>${esc(x)} : ${s&&s.document?esc(docTxt(s)):'identification de la variante'}</li>`}).join('')}</ul><p class="note">La valeur reste modifiable ; une modification retire la marque « catalogue ».</p>`,[{id:'dno',l:'Fermer',f:closeD}],'dno')}
 function bilan(){const E=etat(),{dl,all}=E,P=priorites(E);
  const verdict=`<div class="vd ${E.c}" role="status"><b>${esc(E.t)}</b><span>${esc(E.sub)}</span></div>`;
  const priHtml=P.top.length?`<h3>À faire en priorité</h3>${P.top.map((d,x)=>{const g=d.id?stepIdx(d.id):NAV.findIndex(s=>s.id===epOf(d));return `<button class="pi ${d.k}" ${d.id?`data-gi="${d.id}"`:`data-gd="${esc(d.t)}"`}><i>${x+1}</i><span><b>${esc(d.t)}</b><small>${esc(d.a)}</small><small class="pg">${esc(d.c)} · étape ${esc(NAV[g<0?0:g].ch||NAV[g<0?0:g].n)} ›</small></span></button>`}).join('')}${P.rest>0?`<p class="note">${pl(P.rest,'autre point','autres points')} dans « Diagnostics » et « Points relevés » ci-dessous.</p>`:''}`:'';
@@ -967,7 +1076,7 @@ function valSauv(o){
  const c=o.cles,v=c['pacChecklist.v5'],h=c['pacHisto.v1'],pa=c['pacParc.v1'],m=c['pacModeles.v1'],jv=c['pacVisites.v1'];
  const visOk=x=>objPur(x)&&objPur(x.v)&&(x.n1==null||objPur(x.n1))&&(x.st==null||objPur(x.st))&&x.ver===VER&&['date','der','msv'].every(k=>x.v[k]==null||x.v[k]===''||/^\d{4}-\d{2}-\d{2}$/.test(String(x.v[k])));
  if(v!==undefined&&(!objPur(v)||!objPur(v.v)||(v.n1!=null&&!objPur(v.n1))||(v.st!=null&&!objPur(v.st))||v.ver!==VER||['date','der','msv'].some(k=>v.v[k]!=null&&v.v[k]!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.v[k])))))return 'visite en cours non valide';
- if(h!==undefined&&(!objPur(h)||!objPur(h.h)||Object.values(h.h).some(e=>!objPur(e)||typeof e.s!=='string'||!e.s.trim()||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.site)||(e.n1!=null&&!objPur(e.n1))||(e.t!=null&&typeof e.t!=='number'))))return 'historique non valide';
+ if(h!==undefined&&(!objPur(h)||!objPur(h.h)||Object.values(h.h).some(e=>!objPur(e)||typeof e.s!=='string'||!e.s.trim()||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.site)||(e.n1!=null&&!objPur(e.n1))||(e.f!=null&&!objPur(e.f))||(e.t!=null&&typeof e.t!=='number'))))return 'historique non valide';
  if(pa!==undefined&&(!objPur(pa)||!Array.isArray(pa.items)||pa.items.some(a=>!objPur(a)||typeof a.l!=='string'||!a.l.trim()||!txtOk(a.r))||(pa.last!=null&&(!Array.isArray(pa.last)||pa.last.some(x=>typeof x!=='string')))))return 'parc non valide';
  if(m!==undefined&&(!objPur(m)||!objPur(m.m)||Object.values(m.m).some(e=>!objPur(e)||!txtOk(e.mq)||!txtOk(e.mod)||(e.d!=null&&!objPur(e.d))||(e.t!=null&&typeof e.t!=='number'))))return 'modèles non valides';
  if(jv!==undefined&&(!objPur(jv)||!Array.isArray(jv.v)||jv.v.length>VMAX*10||jv.v.some(e=>!objPur(e)||typeof e.k!=='string'||!e.k||typeof e.id!=='string'||typeof e.a!=='number'||!txtOk(e.d)||!txtOk(e.ref)||!txtOk(e.ser)||!txtOk(e.mq)||!txtOk(e.mod)||(e.e!=null&&!objPur(e.e))||!visOk(e.s))))return 'visites récentes non valides';
@@ -1005,7 +1114,7 @@ function sauvAppliquer(){const c=impEnCours.cles;save();
  if(c['pacChecklist.v5']&&impVisite==='remplacer')remplacerVisite(JSON.parse(JSON.stringify(c['pacChecklist.v5'])));
  impEnCours=null;save();$('#prmc').innerHTML=prmHtml();msg('Import effectué.'+(c['pacChecklist.v5']?impVisite==='remplacer'?' Visite remplacée par celle du fichier.':' Visite de ce téléphone conservée.':''))}
 function remplacerVisite(o){if(typeof o.pdf==='string')S.pdf=o.pdf;else delete S.pdf;if(typeof o.deb==='string'&&o.deb)S.deb=o.deb;for(const k of ['v','n1','st']){for(const x of Object.keys(S[k]))delete S[k][x];Object.assign(S[k],objPur(o[k])?o[k]:{})}
- S.pg=Number.isInteger(o.pg)&&o.pg>=0&&o.pg<NAV.length?o.pg:0;S.ver=VER;undoMod=null;undoHis=null;mesAll=false}
+ S.pg=Number.isInteger(o.pg)&&o.pg>=0&&o.pg<NAV.length?o.pg:0;S.ver=VER;serPrec=String(S.v.ser||'').trim();undoMod=null;undoHis=null;mesAll=false}
 function sauvAnnuler(){const A=LS.get(KAVANT,null);if(!A||!objPur(A.cles))return;
  try{for(const k of KSAUV){const r=A.cles[k];if(r==null)localStorage.removeItem(k);else localStorage.setItem(k,r)}}catch(e){msg('Annulation impossible : stockage indisponible.');return}
  let o=null;try{o=JSON.parse(A.cles['pacChecklist.v5']||'null')}catch(e){}if(o&&objPur(o.v))remplacerVisite(o);
@@ -1029,6 +1138,7 @@ async function swEtat(){let ok=false;try{if('caches' in window&&await caches.has
  swPret=ok;const z=$('#appz');if(z)z.outerHTML=appHtml()}
 function appHtml(){const v=APPV.v==='source'?'version de travail (fichier source)':'version '+esc(APPV.v)+(APPV.d?' du '+esc(dFr(APPV.d)):'');
  return `<div id="appz"><h3>Application</h3><p class="note">Entretien PAC, ${v}.${APPV.v==='source'?'':swPret?' <b>Hors réseau prêt</b> : l’application fonctionne sans connexion.':' Préparation du fonctionnement hors réseau…'}</p>`+
+  (CATALOGUE?`<p class="note">Catalogue constructeur ${esc(CATALOGUE.version)} du ${esc(dFr(CATALOGUE.date))}${CATALOGUE.test?' (TEST, données fictives)':''} : ${CATV().length} variantes.</p>`:'<p class="note">Catalogue : aucun.</p>')+
   (AUTONOME()&&!INSTALLEE()?`<p class="note aidei"><b>Installer sur l’iPhone.</b> Chrome : bouton Partager → Ajouter à l’écran d’accueil. Toujours ouvrir l’application par cette icône : ses données sont séparées de celles du navigateur.</p>`:'')+'</div>'}
 function sauvHtml(){const A=LS.get(KAVANT,null);
  return `<h3>Sauvegarde des données</h3><p class="note">Un fichier qui contient la visite en cours, les visites récentes, l’historique, le parc et les modèles de ce téléphone. Gardez-le hors du téléphone (Fichiers, Mail) ; il sert aussi à passer à un autre appareil.</p>
@@ -1036,8 +1146,8 @@ function sauvHtml(){const A=LS.get(KAVANT,null);
  (impErreur?`<p class="note err" role="alert">Import refusé : ${esc(impErreur)}. Rien n’a été modifié.</p>`:'')+(impEnCours?sauvApercu():'')+
  (A&&A.cree?`<p class="note">Dernier import le ${esc(dFr(String(A.cree).slice(0,10)))} : l’état d’avant est gardé.</p><button class="pbtn sec" data-sundo="1">Annuler l’import</button>`:'')}
 function histoHtml(){const h=Object.values(LS.get(KHIS,{h:{}}).h||{}).sort((a,b)=>(b.t||0)-(a.t||0));
- return `<h3>Historique des machines (N-1)</h3><p class="note">${h.length} machine(s) sur ${HMAX} au plus. Valeurs enregistrées à la génération du PDF ou à « Nouvelle visite », reprises en N-1 à la saisie d’un n° de série connu. Aucune donnée client : n° de série, date, référence d’intervention et commune.</p>`+
-  (h.length?`<ul class="pl">${h.map(e=>`<li><span>${esc(e.s)}<small>${esc(dFr(e.d))}${e.site?' · '+esc(e.site):''}${e.ref?' · '+esc(e.ref):''}</small></span><button data-delhis="${esc(serKey(e.s))}" aria-label="Supprimer l’historique de ${esc(e.s)}">Supprimer</button></li>`).join('')}</ul><button class="purge" data-purge="1">Vider l’historique</button>`:'<p class="note">Historique vide.</p>')}
+ return `<h3>Machines connues (fiche et N-1)</h3><p class="note">${h.length} machine(s) sur ${HMAX} au plus. Fiche enregistrée à la génération du PDF ou à « Nouvelle visite » : identification, données constructeur, client et commune, et les mesures qui servent de N-1. Rappelée à la saisie d’un n° connu.</p><p class="note"><b>Données personnelles :</b> seul le nom du client (facultatif) est gardé, sur ce téléphone et dans les sauvegardes que vous faites ; rien n’est envoyé ailleurs.</p>`+
+  (h.length?`<ul class="pl">${h.map(e=>`<li><span>${esc(e.s)}<small>${esc(dFr(e.d))}${e.f&&e.f.cli?' · '+esc(e.f.cli):''}${e.site?' · '+esc(e.site):''}${e.ref?' · '+esc(e.ref):''}</small></span><button data-delhis="${esc(serKey(e.s))}" aria-label="Supprimer la machine ${esc(e.s)}">Supprimer</button></li>`).join('')}</ul><button class="purge" data-noms="1">Effacer les noms de clients</button> <button class="purge" data-purge="1">Vider l’historique</button>`:'<p class="note">Aucune machine enregistrée.</p>')}
 function openP(){$('#prmc').innerHTML=prmHtml();const s=$('#prm');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('#prmback').focus()}
 function closeP(){impEnCours=null;impErreur='';$('#prm').hidden=true;document.body.style.overflow='';$('#bprm').focus();render(true)}
 function openM(m,from){back=from;$('#mt').textContent=m+' · '+M[m].t;$('#mc').innerHTML=M[m].h;const sh=$('#sheet');sh.hidden=false;sh.scrollTop=0;document.body.style.overflow='hidden';$('#mback').focus()}
@@ -1045,16 +1155,21 @@ function closeM(){$('#sheet').hidden=true;document.body.style.overflow='';const 
  if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);const b=el.querySelector('.mb');if(b)b.focus({preventScroll:true})}}
 let tt;function msg(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
+main.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sug]');if(b){e.preventDefault();choisirSug(b.dataset.sug)}});  /* avant la perte du focus du champ */
 main.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='catq'){const z=$('#catr');if(z)z.innerHTML=catResHtml(t.value);return}
+ if(t.dataset.k)catOte(t.dataset.k);
+ if(t.dataset.k==='ser'){const z=$('#sersug');if(z)z.innerHTML=sugHtml(t.value)}
  if(t.dataset.k){S.v[t.dataset.k]=t.value;save();refresh()}
  else if(t.dataset.n1){S.n1[t.dataset.n1]=t.value;save();refresh()}});
 main.addEventListener('change',e=>{const t=e.target;
- if(t.dataset.sk){S.v[t.dataset.sk]=t.value;save();if(t.dataset.sk==='mq'){undoMod=null;modApply()||modStore()}render(true)}
+ if(t.dataset.k&&IT[t.dataset.k]&&IT[t.dataset.k].plaque){const k=t.dataset.k,c=nettoyer(t.value);if(c!==t.value){nett[k]={raw:t.value,clean:c};S.v[k]=c;t.value=c;save()}else delete nett[k]}
+ if(t.dataset.sk){catOte(t.dataset.sk);S.v[t.dataset.sk]=t.value;save();if(t.dataset.sk==='mq'){undoMod=null;modApply()||modStore()}render(true)}
  else if(t.dataset.k==='mod'){undoMod=null;if(modApply())render(true);else modStore()}
- else if(t.dataset.k==='ser'){undoHis=null;histoApply();render(true)}
+ else if(t.dataset.k==='ser'){if(String(V('ser')||'').trim()!==serPrec){undoHis=null;histoApply();serChange();render(true)}}  /* serPrec mis à jour avant le rendu : le retrait du champ peut relancer « change » */  /* n° inchangé (perte de focus) : rien à refaire, le bandeau Annuler reste */
  else if(t.dataset.k&&KF.includes(t.dataset.k))modStore()});
 main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ch){const k=b.dataset.ch,o=b.dataset.o;S.v[k]=V(k)===o?'':o;save();render(true)}
+ if(b.dataset.ch){const k=b.dataset.ch,o=b.dataset.o;catOte(k);S.v[k]=V(k)===o?'':o;save();render(true)}
  else if(b.dataset.tag){const k=b.dataset.tag,o=b.dataset.o,none=/^Aucun/.test(o);let a=(V(k)||[]).slice();
   if(a.includes(o))a=a.filter(x=>x!==o);else{a=none?[o]:a.filter(x=>!/^Aucun/.test(x)).concat(o)}S.v[k]=a;if(k==='mes')parcLast(a);save();render(true)}
  else if(b.dataset.addmes){const lb=parcAdd($('#mesl').value,$('#mesr').value);if(!lb){msg('Saisir le libellé de l’appareil.');return}const a=(Array.isArray(V('mes'))?V('mes'):[]).filter(x=>x!==lb).concat(lb);S.v.mes=a;parcLast(a);save();render(true);msg('Appareil ajouté au parc.')}
@@ -1069,12 +1184,19 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(b.dataset.pm){const k=b.dataset.pm,x=String(V(k)??'').trim();S.v[k]=x.startsWith('-')?x.slice(1):'-'+x;const inp=main.querySelector(`input[data-k="${k}"]`);if(inp)inp.value=S.v[k];save();refresh()}
  else if(b.dataset.s){const id=b.closest('[data-st]').dataset.st,s=b.dataset.s;if(S.st[id]===s)delete S.st[id];else S.st[id]=s;save();refresh()}
  else if(b.dataset.m)openM(b.dataset.m,b.dataset.from);
+ else if(b.dataset.sug)choisirSug(b.dataset.sug);
+ else if(b.dataset.catm)catChoisir();
+ else if(b.dataset.catv)catAppliquer(b.dataset.catv);
+ else if(b.dataset.catsrc)catSource(b.dataset.catsrc);
+ else if(b.dataset.coller)coller(b.dataset.coller);
+ else if(b.dataset.lier)lierProv();
+ else if(b.dataset.brut){const k=b.dataset.brut,n=nett[k];if(n){S.v[k]=n.raw;delete nett[k];save();render(true);msg('Texte lu conservé tel quel.')}}
  else if(b.dataset.prov){S.v.ser=provId();save();render(true);const f=$('[data-k=ser]');if(f){f.focus();f.select()}msg('Identifiant provisoire créé : modifiable.')}
  else if(b.dataset.gi){goItem(b.dataset.gi);if(b.dataset.gi==='ser'){const f=$('[data-k=ser]');if(f)f.focus({preventScroll:true})}}
  else if(b.dataset.gd)goDiag(b.dataset.gd);
  else if(b.dataset.gc)goCat(b.dataset.gc);
  else if(b.dataset.go)go(+b.dataset.go);
- else if(b.dataset.undo==='his'){if(undoHis){undoHis.keys.forEach(k=>delete S.n1[k]);if(undoHis.der)delete S.v.der}undoHis=null;save();render(true);msg('Valeurs N-1 retirées.')}
+ else if(b.dataset.undo==='his'){if(undoHis){undoHis.keys.forEach(k=>delete S.n1[k]);(undoHis.fk||[]).forEach(k=>delete S.v[k]);if(undoHis.der)delete S.v.der}undoHis=null;save();render(true);msg('Identification et N-1 rappelés retirés.')}
  else if(b.dataset.undo==='mod'){if(undoMod)undoMod.keys.forEach(k=>delete S.v[k]);undoMod=null;save();render(true);msg('Données constructeur retirées.')}
  else if(b.id==='bpdf')doPdf(false);
  else if(b.id==='bcopy')doCopy();
@@ -1086,6 +1208,7 @@ $('#next').addEventListener('click',()=>go(S.pg+1));
 $('#mback').addEventListener('click',closeM);
 $('#visback').addEventListener('click',closeV);
 $('#visc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vnm){nouvelleSurMachine(b.dataset.vnm);return}
  if(b.dataset.vro){rouvrir(b.dataset.vro);return}
  if(b.dataset.vpdf){pdfArchive(b.dataset.vpdf);return}
  if(b.dataset.vdel){b.dataset.vok=b.dataset.vdel;delete b.dataset.vdel;b.textContent='Confirmer la suppression';b.classList.add('dz2');return}
@@ -1102,7 +1225,11 @@ $('#prmc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.sundo){sauvAnnuler();return}
  if(b.dataset.delparc!=null&&b.dataset.delparc!==''){const P=parc();P.items.splice(+b.dataset.delparc,1);LS.set(KPARC,P);$('#prmc').innerHTML=prmHtml();msg('Appareil retiré du parc.');return}
  if(b.dataset.addparc){if(!parcAdd($('#prl').value,$('#prr').value)){msg('Saisir le libellé de l’appareil.');return}$('#prmc').innerHTML=prmHtml();msg('Appareil ajouté au parc.');return}
- if(b.dataset.delhis){const H=LS.get(KHIS,{h:{}});delete (H.h||{})[b.dataset.delhis];LS.set(KHIS,H);$('#prmc').innerHTML=prmHtml();msg('Machine retirée de l’historique.');return}
+ if(b.dataset.delhis){b.dataset.delok=b.dataset.delhis;delete b.dataset.delhis;b.textContent='Confirmer : supprimer la fiche et l’historique';b.classList.add('purge');return}  /* H-5 : en deux temps */
+ if(b.dataset.delok){const H=LS.get(KHIS,{h:{}});delete (H.h||{})[b.dataset.delok];LS.set(KHIS,H);$('#prmc').innerHTML=prmHtml();msg('Machine supprimée (fiche et historique).');return}
+ if(b.dataset.noms==='1'){b.dataset.noms='2';b.textContent='Confirmer : effacer tous les noms de clients';return}
+ if(b.dataset.noms==='2'){const H=LS.get(KHIS,{h:{}});Object.values(H.h||{}).forEach(e=>{if(e&&e.f)delete e.f.cli});LS.set(KHIS,H);
+  const J=journal();J.forEach(x=>{if(x.s&&x.s.v)delete x.s.v.cli});LS.set(KVIS,{v:J});delete S.v.cli;save();$('#prmc').innerHTML=prmHtml();msg('Noms de clients effacés : fiches, visites récentes et visite en cours.');return}
  if(b.dataset.purge==='1'){b.dataset.purge='2';b.textContent='Confirmer : vider tout l’historique';return}
  if(b.dataset.purge==='2'){LS.set(KHIS,{h:{}});$('#prmc').innerHTML=prmHtml();msg('Historique vidé.');return}
  if(b.dataset.delmod){const L=LS.get(KMOD,{m:{}});delete (L.m||{})[b.dataset.delmod];LS.set(KMOD,L);$('#prmc').innerHTML=prmHtml();msg('Modèle supprimé de la bibliothèque.')}});
@@ -1126,9 +1253,9 @@ function archiver(){if(!S.deb)S.deb=new Date().toISOString();const E=etat(),ref=
  const L=[e,...journal().filter(x=>x.k!==e.k)].sort((a,b)=>(b.a||0)-(a.a||0)).slice(0,VMAX);return LS.set(KVIS,{v:L})}
 function visHtml(){const L=journal();
  if(!L.length)return '<p class="note">Aucune visite archivée. Une visite est rangée ici à « Nouvelle visite » et à chaque génération du PDF.</p>';
- return `<p class="note">${pl(L.length,'visite','visites')} sur ${VMAX} au plus ; la plus ancienne sort. Données gardées sur ce téléphone et dans la sauvegarde.</p><ul class="vl">${L.map(e=>{const c=['H','S','C','N'].includes(e.e&&e.e.c)?e.e.c:'N',k=esc(e.k);
+ return `<p class="note">${pl(L.length,'visite','visites')} sur ${VMAX} au plus ; la plus ancienne sort. Données gardées sur ce téléphone et dans la sauvegarde.</p><p class="note"><b>Nouvelle visite sur cette machine</b> : prépare la visite suivante avec l’identification et les N-1 de la machine, sans aucune mesure. <b>Reprendre ou corriger cette visite</b> : rouvre la visite telle qu’elle a été saisie, mesures comprises.</p><ul class="vl">${L.map(e=>{const c=['H','S','C','N'].includes(e.e&&e.e.c)?e.e.c:'N',k=esc(e.k);
   return `<li class="${c}"><div><b>${esc(dFr(e.d)||'—')} ${esc(hhmm(e.k))}${e.ref?' · '+esc(e.ref):''}</b><small>${e.ser?'N° '+esc(e.ser):'<span class="sansn">sans n° de série</span>'}${e.mq||e.mod?' · '+esc([e.mq,e.mod].filter(Boolean).join(' ')):''}</small><small>${esc(e.e&&e.e.t||'')} · PDF ${e.pdf?'généré':'non généré'}</small></div>
-   <div class="va"><button data-vro="${k}">Rouvrir</button><button data-vpdf="${k}">PDF</button><button data-vdel="${k}" aria-label="Supprimer la visite ${esc(dFr(e.d)||'')} ${esc(e.ref||'')}">Supprimer</button></div></li>`}).join('')}</ul>`}
+   <div class="va"><button class="vp" data-vnm="${k}">Nouvelle visite sur cette machine</button><button data-vro="${k}">Reprendre ou corriger cette visite</button><button data-vpdf="${k}">PDF</button><button data-vdel="${k}" aria-label="Supprimer la visite ${esc(dFr(e.d)||'')} ${esc(e.ref||'')}">Supprimer</button></div></li>`}).join('')}</ul>`}
 function openV(){$('#visc').innerHTML=visHtml();const s=$('#vis');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('#visback').focus()}
 function closeV(){$('#vis').hidden=true;document.body.style.overflow='';render(true);const b=$('#bvis');if(b)b.focus()}
 function rouvrir(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s)||!objPur(e.s.v))return;
@@ -1150,8 +1277,20 @@ function demanderNouvelle(){const sv=aSaisies(),pdfm=sv&&!S.pdf?'<p class="dw">L
  if(sv&&!serOk())ouvrirD(`<p class="dw"><b>Cette visite n’a pas de n° de série.</b> Elle sera gardée dans le journal des visites, mais pas dans l’historique de la machine.</p>${pdfm}<p>${NV_TXT}</p>`,
   [{id:'dser',l:'Saisir le n°',f:allerSer},{id:'dyes',l:'Continuer',cls:'dz',f:nouvelleVisite}],'dser');
  else ouvrirD(`${pdfm}<p>${NV_TXT}</p>`,[{id:'dno',l:'Annuler',f:closeD},{id:'dyes',l:'Commencer',cls:'dz',f:nouvelleVisite}],'dno')}
+function viderVisite(){const tech=V('tech'),mode=V('mode');S.v=Object.assign({date:today(),mes:parc().last.slice()},tech?{tech}:{},DEF,mode?{mode}:{});undoMod=null;undoHis=null;mesAll=false;S.n1={};S.st={};S.pg=0;delete S.pdf;S.deb=new Date().toISOString();serPrec=''}
 function nouvelleVisite(){if(aGarder()&&!archiver()){closeD();msg(JPLEIN+' La nouvelle visite n’a pas été commencée.');return}
- histoRecord();const tech=V('tech'),mode=V('mode');S.v=Object.assign({date:today(),mes:parc().last.slice()},tech?{tech}:{},DEF,mode?{mode}:{});undoMod=null;undoHis=null;mesAll=false;S.n1={};S.st={};S.pg=0;delete S.pdf;S.deb=new Date().toISOString();save();$('#dlg').hidden=true;render();msg('Nouvelle visite prête.')}
+ histoRecord();viderVisite();save();$('#dlg').hidden=true;render();msg('Nouvelle visite prête.')}
+/* H-5 : « Nouvelle visite sur cette machine » depuis le journal : nouvelle visite, données fixes et N-1 de la machine (fiche de l'historique,
+   sinon la visite archivée elle-même), sans aucune mesure recopiée. */
+function nouvelleSurMachine(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s)||!objPur(e.s.v))return;
+ const go_=()=>{if(aGarder()&&!archiver()){closeD();msg(JPLEIN+' La nouvelle visite n’a pas été commencée.');return}
+  histoRecord();viderVisite();const ser=String(e.s.v.ser||'').trim();if(ser){S.v.ser=ser;serPrec=ser}
+  const h=ser?(LS.get(KHIS,{h:{}}).h||{})[serKey(ser)]:null;
+  const src=h||{f:fixeDe(e.s.v),n1:avecVisite(e.s,n1Courant),d:e.d,site:e.s.v.site};
+  save();closeD();$('#vis').hidden=true;document.body.style.overflow='';rappel(src);save();render();
+  if(!undoHis)msg('Nouvelle visite prête pour cette machine.')};
+ if(aSaisies())ouvrirD(`<p>La visite en cours sera rangée dans « Visites récentes ». Commencer une nouvelle visite sur la machine ${esc(e.ser||'sans n° de série')}${e.mq||e.mod?' ('+esc([e.mq,e.mod].filter(Boolean).join(' '))+')':''} ?</p>`,[{id:'dno',l:'Annuler',f:closeD},{id:'dnm',l:'Commencer',cls:'dz',f:go_}],'dno');
+ else go_()}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!$('#dlg').hidden)closeD();else if(!$('#sheet').hidden)closeM();else if(!$('#prm').hidden)closeP();else if(!$('#vis').hidden)closeV()}
  else if(e.key==='Tab'){if(!$('#dlg').hidden){e.preventDefault();const f=[...$('#dlgb').querySelectorAll('button')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?f.length-1:1)+f.length)%f.length].focus()}
@@ -1166,11 +1305,11 @@ const clean=s=>String(s??'').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replac
 function groups(){const out=[];SEC.filter(s=>s.id!=='Z'&&s.id!=='id').forEach(s=>{const rows=s.items.filter(i=>i.id&&vis(i)&&(s.id!=='P'||eff(i.id)||(i.when&&i.when()))).map(i=>({l:lab(i),v:shown(i.id),r:(F(i.src)?'['+F(i.src)+'] ':'')+cleanRef(i.t==='vase'?'H/10 + 0,3 bar':i.t==='resist'?'U²/P, écart ≤ 10 %':(F(i.ref)||''),F(i.src)),s:hasSt(i)?(eff(i.id)||''):'',n:i.n1?(S.n1[i.id]||''):'',tg:s.id==='P'&&i.when&&i.when()}));if(rows.length)out.push({s,rows})});return out}
 function counts(){const n={C:0,S:0,H:0};allItems().forEach(i=>{const e=eff(i.id);if(e)n[e]++});return n}
 const zoneTxt=n=>`${em(n)||'-'}${V('c'+n)?', '+V('c'+n).toLowerCase():''}`;
-function idRows(){const r=[['Type de visite',V('mode')||'-'],['Marque / modèle',[V('mq'),V('mod')].filter(Boolean).join(' ')||'-'],['N° de série',V('ser')||'-'],['Type',V('typ')||'-'],['Usage',V('rev')||'-'],['Fluide / charge',(V('fl')||'-')+(V('chg')?' / '+V('chg')+' kg':'')],['Tonnage éq. CO₂',shown('teq')],['Puissance',V('pw')?V('pw')+' kW':'-'],['Alimentation',V('ali')||'-'],['Zone 1',zoneTxt(1)]];
+function idRows(){const r=[['Type de visite',V('mode')||'-'],...(CATALOGUE?[['Données constructeur',catLigne()]]:[]),['Marque / modèle',[V('mq'),V('mod')].filter(Boolean).join(' ')||'-'],['N° de série',V('ser')||'-'],['Type',V('typ')||'-'],['Usage',V('rev')||'-'],['Fluide / charge',(V('fl')||'-')+(V('chg')?' / '+V('chg')+' kg':'')],['Tonnage éq. CO₂',shown('teq')],['Puissance',V('pw')?V('pw')+' kW':'-'],['Alimentation',V('ali')||'-'],['Zone 1',zoneTxt(1)]];
  if(two())r.push(['Zone 2',zoneTxt(2)]);r.push(['Tampon',V('tamp')||'-'],['ECS',V('ecs')||'-']);if(ecsOn())r.push(['Ballon',V('ano')||'-']);r.push(['Appoint',V('appt')||'-'],['T ext. / fréquence',`${shown('text')} / ${shown('frq')}`]);return r}
-function txt(){const n=counts(),E=etat(),PR=priorites(E),L=[`RAPPORT D'ENTRETIEN PAC — ${V('ref')||'sans réf.'} — ${V('date')||''}`,`Technicien : ${V('tech')||'—'} · Site : ${V('site')||'—'}`,
+function txt(){const n=counts(),E=etat(),PR=priorites(E),L=[`RAPPORT D'ENTRETIEN PAC — ${V('ref')||'sans réf.'} — ${V('date')||''}`,`Technicien : ${V('tech')||'—'} · Site : ${V('site')||'—'}${V('cli')?' · Client : '+V('cli'):''}`,
   /* E-5 : bandeau d'état et priorités en tête du résumé */
-  `ÉTAT : ${E.t} (${E.sub})`,...(PR.top.length?['À FAIRE EN PRIORITÉ',...PR.top.map((d,x)=>`${x+1}. ${d.t} : ${d.a}`)]:[]),'',...idRows().map(r=>`${r[0]} : ${r[1]}`),`Bilan : ${n.C} C / ${n.S} S / ${n.H} H`,''];
+  `ÉTAT : ${E.t} (${E.sub})`,...(PR.top.length||!serOk()?['À FAIRE EN PRIORITÉ',...(serOk()?[]:['! '+SER_MANQ]),...PR.top.map((d,x)=>`${x+1}. ${d.t} : ${d.a}`)]:[]),'',...idRows().map(r=>`${r[0]} : ${r[1]}`),`Bilan : ${n.C} C / ${n.S} S / ${n.H} H`,''];
  const dl=diags();if(dl.length){L.push('DIAGNOSTIC (hypothèses à vérifier)');dl.forEach(d=>L.push(`- [${CAT[d.k].n}] ${d.t} : ${d.w} À vérifier : ${d.a}`));L.push('')}
  groups().forEach(g=>{L.push(`[${g.s.c}] ${g.s.n}`);g.rows.forEach(r=>L.push(`- ${r.l} : ${r.v}${r.s?' ['+r.s+']':''}${r.n?' (N-1 '+r.n+')':''}`));L.push('')});return L.join('\n')}
 async function doCopy(){const t=txt();try{await navigator.clipboard.writeText(t);msg('Résumé copié.')}catch(e){$('#cpbox').innerHTML='<p class="note">Copie automatique refusée : sélectionnez le texte ci-dessous.</p><textarea class="ta" readonly></textarea>';const ta=$('#cpbox textarea');ta.value=t;ta.focus();ta.select()}}
@@ -1181,7 +1320,7 @@ function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
  const COL={C:[23,128,74],S:[176,106,0],H:[212,0,42],coh:[0,87,184],sec:[212,0,42],pan:[176,106,0],perf:[130,130,130]};
  const T=(s,x,yy,o)=>doc.text(clean(s),x,yy,o);
  doc.setFillColor(17,17,17);doc.rect(0,0,210,26,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);T("Rapport d'entretien - PAC air/eau",L,11);
- doc.setFont('helvetica','normal');doc.setFontSize(9);T(`Réf. ${V('ref')||'-'}   ·   ${V('date')||''}   ·   Technicien : ${V('tech')||'-'}   ·   Site : ${V('site')||'-'}`,L,18);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);T(`Réf. ${V('ref')||'-'}   ·   ${V('date')||''}   ·   Technicien : ${V('tech')||'-'}   ·   Site : ${V('site')||'-'}${V('cli')?'   ·   Client : '+V('cli'):''}`,L,18);
  doc.setFillColor(0,87,184);doc.rect(0,26,105,1.6,'F');doc.setFillColor(212,0,42);doc.rect(105,26,105,1.6,'F');
  doc.setTextColor(17);y=36;
  const id=idRows();doc.setFontSize(9);doc.setFont('helvetica','normal');let yy=y;  /* valeurs complètes, retour à la ligne (plus de troncature) */
@@ -1197,7 +1336,8 @@ function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
   doc.setFontSize(9);const sl=doc.splitTextToSize(clean(E.sub),W-8),h=8.5+sl.length*4;
   doc.setFillColor(...BC[E.c]);doc.rect(L,y,W,h,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(12);T(E.t,L+4,y+6.2);
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(sl,L+4,y+11);doc.setTextColor(17);y+=h+6;
-  if(PR.top.length){doc.setFont('helvetica','bold');doc.setFontSize(10);T('À faire en priorité',L,y);y+=5;doc.setFontSize(9);
+  if(PR.top.length||!serOk()){doc.setFont('helvetica','bold');doc.setFontSize(10);T('À faire en priorité',L,y);y+=5;doc.setFontSize(9);
+   if(!serOk()){const ls=doc.splitTextToSize(clean('! '+SER_MANQ),W-6);doc.setFillColor(...COL.H);doc.rect(L,y-3,2.5,ls.length*4,'F');doc.setFont('helvetica','bold');doc.text(ls,L+5,y);doc.setFont('helvetica','normal');y+=ls.length*4+1.5}  /* H-3 */
    PR.top.forEach((d,x)=>{const ls=doc.splitTextToSize(clean(`${x+1}. ${d.t} : ${d.a}`),W-6);if(y+ls.length*4>BOT){doc.addPage();y=16}
     doc.setFillColor(...(COL[d.k]||COL.H));doc.rect(L,y-3,2.5,ls.length*4,'F');doc.setFont('helvetica','normal');doc.text(ls,L+5,y);y+=ls.length*4+1.5});
    y+=3}}
@@ -1311,9 +1451,11 @@ for(const k in RET)if(IT[k])IT[k].ret=RET[k];
 SEC.find(s=>s.id==='P').items.forEach(i=>{if(i.id&&i.when)i.ret=()=>i.when()});
 /* Titres de groupe masqués quand tous leurs points le sont. */
 const cardsOf=s=>{const it=s.items;return it.map((i,x)=>{if(!i.g)return card(i);for(let y=x+1;y<it.length&&!it[y].g;y++)if(vis(it[y]))return card(i);return ''}).join('')};
+migHisto();
+serPrec=String(V('ser')||'').trim();
 $('#bnv').addEventListener('click',recharger);
 swInit();
-window.__pac={diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,serOk,provId,aSaisies,demanderNouvelle,archiver,journal,openV,rouvrir,pdfArchive,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
+window.__pac={diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,serOk,provId,nettoyer,provsHisto,fixeDe,rappel,nouvelleSurMachine,sugListe,CATALOGUE,catAppliquer,catLigne,etatRappel:()=>undoHis,aSaisies,demanderNouvelle,archiver,journal,openV,rouvrir,pdfArchive,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
 render();
 }
 </script>
