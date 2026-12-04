@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check-list PAC</title>
+<title>Entretien PAC</title>
 <!--F:polices : police Archivo locale (OFL, fonts/OFL-Archivo.txt), version autonome -->
 <style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'),url(fonts/archivo-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2-variations'),url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -103,10 +103,18 @@ h2.grp{font-size:13px;font-weight:700;color:var(--mut);margin:22px 0 8px;letter-
 .n1 input{width:84px;min-height:44px;padding:4px 8px;border:1px dashed var(--line);border-radius:6px;background:transparent;text-align:right;font-size:16px}
 .st{display:flex;gap:4px;margin-left:auto}
 .st button{width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:700;font-size:14px;color:var(--mut)}
-.st button.on.C{background:var(--grn);border-color:var(--grn);color:#fff}
-.st button.on.S{background:var(--amb);border-color:var(--amb);color:#fff}
-.st button.on.H{background:var(--red);border-color:var(--red);color:#fff}
-.st button.on.auto{opacity:.72}
+/* I-2 (E-07) : statut manuel = case pleine, contour plein ; statut automatique = fond clair, lettre foncée, contour pointillé (sans opacité réduite) */
+:root{--grnL:#e3f3ea;--grnD:#0b5a31;--ambL:#fdf0dc;--ambD:#6b4000;--redL:#fde3e7;--redD:#8f001c;--onst:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--grnL:#12321f;--grnD:#8ee6b3;--ambL:#3a2a0c;--ambD:#ffd08a;--redL:#3d1018;--redD:#ffb3be;--onst:#0e0e0e}}
+:root[data-theme=dark]{--grnL:#12321f;--grnD:#8ee6b3;--ambL:#3a2a0c;--ambD:#ffd08a;--redL:#3d1018;--redD:#ffb3be;--onst:#0e0e0e}
+.st button.on{border-width:2px;border-style:solid}
+.st button.on.C{background:var(--grn);border-color:var(--grn);color:var(--onst)}
+.st button.on.S{background:var(--ambv);border-color:var(--ambv);color:var(--onst)}
+.st button.on.H{background:var(--red);border-color:var(--red);color:var(--onst)}
+.st button.on.auto{border-style:dashed}
+.st button.on.auto.C{background:var(--grnL);color:var(--grnD);border-color:var(--grn)}
+.st button.on.auto.S{background:var(--ambL);color:var(--ambD);border-color:var(--amb)}
+.st button.on.auto.H{background:var(--redL);color:var(--redD);border-color:var(--red)}
 .tro{color:var(--grn);font-weight:600}
 .trn{color:var(--red);font-weight:600}
 .dl.tr summary{color:var(--grn)}
@@ -117,6 +125,14 @@ h2.grp{font-size:13px;font-weight:700;color:var(--mut);margin:22px 0 8px;letter-
 .dtw{color:var(--amb,#9a5c00);font-weight:600}
 .spl{background:var(--red);color:#fff;padding:8px 12px;font-size:15px;font-weight:600}
 .spl button{min-height:44px;margin:0 4px;padding:0 10px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font-weight:700;font-size:15px}
+.cge{display:block;font-size:13px;color:var(--mut)}
+.chip .plus{margin-left:4px;padding:0 5px;border-radius:9px;background:var(--blue);color:#fff;font-size:12px;font-weight:700}
+.rst{display:flex;flex-direction:column;gap:4px;margin:4px 0 10px}
+.rst button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px;text-align:left}
+.rst small{color:var(--mut);white-space:nowrap}
+.srap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:15px}
+.srap button{min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px}
+.srap button.sec{border-width:1px;font-weight:600}
 .stm{align-self:center;font-size:13px;color:var(--mut);margin-left:4px}
 .empty-sec{padding:16px;border:1px dashed var(--line);border-radius:6px;color:var(--mut)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -182,12 +198,12 @@ h3{font-size:17px;margin:18px 0 6px}
 .act{display:grid;gap:10px;margin-top:16px}
 .act button{min-height:52px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:700;font-size:16px}
 .act .pr{background:var(--red);border-color:var(--red);color:#fff}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 .toast[hidden]{display:none}
 .vl{list-style:none;padding:0;margin:8px 0}.vl li{border:1px solid var(--line);border-left:6px solid var(--mut);border-radius:6px;padding:8px 10px;margin:0 0 10px}
 .vl li.H{border-left-color:var(--red)}.vl li.S{border-left-color:var(--amb)}.vl li.C{border-left-color:var(--grn)}
 .vl b{display:block;font-size:15px}.vl small{display:block;color:var(--mut);font-size:13px}.vl .sansn{color:var(--red);font-weight:700}
-.va{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.va button{flex:1 1 90px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}.va button.vp{flex-basis:100%;background:var(--ink);color:var(--bg);font-weight:700}.va button.dz2{flex-basis:100%;border:2px solid var(--red);color:var(--red)}
+.va{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.va button{min-height:44px;padding:4px 8px;line-height:1.2;white-space:normal;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600}.va button.vp{flex-basis:100%;background:var(--ink);color:var(--bg);font-weight:700}.va button.dz2{flex-basis:100%;border:2px solid var(--red);color:var(--red)}
 .dlg{position:fixed;inset:0;z-index:25;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
 .dlg>div{background:var(--bg);border-radius:10px;padding:20px;max-width:380px}
 .dlg .lpv{flex-basis:100%;text-align:left;padding:6px 12px}.dlg .lpv small{display:block;font-weight:400;color:var(--mut)}
@@ -212,7 +228,7 @@ h3{font-size:17px;margin:18px 0 6px}
 <section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="mt">
   <header><h2 id="mt"></h2></header>
   <div class="mc" id="mc"></div>
-  <div class="back"><button id="mback">↩ Retour à la ligne</button></div>
+  <div class="back"><button id="mback">↩ Retour au point</button></div>
 </section>
 <section class="sheet" id="prm" hidden aria-modal="true" role="dialog" aria-labelledby="prmt">
   <header><h2 id="prmt">Paramètres</h2></header>
@@ -238,7 +254,7 @@ h3{font-size:17px;margin:18px 0 6px}
 {
 const $=s=>document.querySelector(s);
 /* F-4 : version de construction, remplacée par tools/build_pages.py (empreinte du contenu, date, nombre de fichiers pré-cachés). */
-const APPV={v:'85541798fc',d:'2026-12-03',n:10};
+const APPV={v:'638d50ec8e',d:'2026-12-04',n:10};
 const KEY='pacChecklist.v5',KEY_V4='pacChecklist.v4',KEY_V3='pacChecklist.v3',KEY_V2='pacChecklist.v2',VER=5;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arrondi symétrique (demi vers l'extérieur), sans « -0 ». */
@@ -668,7 +684,7 @@ function rappel(e,auto,pre){if(!e)return false;pre=pre||'';const fk=[],keys=[],s
  let der=false;if(src&&histLibre(V('der'),h.der)){if(V('der')!==src.d){S.v.der=src.d;der=true}h.der=src.d}
  S.hist=h;
  if(!keys.length&&!der&&!fk.length){save();if(pre)msg(pre);else if(!src&&!Object.keys(N).length&&!auto)msg(NMEME);return false}
- undoHis={d:src?src.d:e.d,keys,der,fk};save();msg(pre+(pre?' ':'')+(src?'Machine connue (dernière visite le '+(dFr(src.d)||'—')+(src.ref?', réf. '+src.ref:'')+') : identification et N-1 rappelés.':'Machine connue : identification rappelée. '+NMEME));return true}
+ undoHis={d:src?src.d:e.d,keys,der,fk};save();msg(pre+(pre?' ':'')+(src?'Machine connue (dernière visite le '+(dFr(src.d)||'—')+(src.ref?', réf. '+src.ref:'')+') : identification et N-1 rappelés.':'Machine connue : identification rappelée. '+NMEME),5000);return true}   /* I-3 : bandeau « Annuler » associé : 5 s */
 /* H-6R.5 (F-03) : changement de n° : retirer ce que le rappel précédent a posé et qui n'a pas été modifié */
 function retirerHist(){const h=S.hist;if(!h||typeof h!=='object'||!h.ser||serKey(h.ser)===serKey(V('ser')))return '';let n=0;
  for(const [id,x] of Object.entries(h.n1||{}))if(String(S.n1[id]??'')===String(x)){delete S.n1[id];if(S.n1d)delete S.n1d[id];n++}
@@ -804,7 +820,7 @@ const RULES=[
  {k:'coh',pg:'id',t:'Configuration incohérente',ids:['typ','appt'],f:()=>V('typ')==='Hybride (PAC + chaudière)'&&!!V('appt')&&V('appt')!=='Chaudière en relève',w:()=>`Type « ${V('typ')} », appoint « ${V('appt')} ».`,a:'Vérifier le type de PAC ou l’appoint dans Identification.'},
  {k:'coh',pg:'G',t:'Contrôle d’étanchéité déclaré non requis',ids:['cet'],f:()=>cetReq()===true&&V('cet')==='Non requis',w:()=>`${fmt(CALC.teq(),2)} t éq. CO₂.`,a:'Contrôle d’étanchéité obligatoire (Règl. (UE) 2024/573, art. 5) : tous les 12 mois, 24 avec détection.'},
  {k:'coh',pg:'A',t:'Appoint supérieur au total',ids:['app'],f:()=>{const a=num('app_a'),t=num('app_t');return vis(IT.app)&&nn(a)&&nn(t)&&a>t},w:()=>`Appoint ${mq(num('app_a'),'kWh',0,0)}, total ${mq(num('app_t'),'kWh',0,0)}.`,a:'Le total doit inclure l’appoint et porter sur la même énergie (électricité, ou chaleur pour une chaudière en relève) : vérifier les deux compteurs.'},
- {k:'coh',pg:'A',t:'Conditions du relevé manquantes',ids:['hp', 'sr', 'sh', 'pin', 'text', 'frq'],f:()=>[num('hp'),num('sr'),num('sh'),G('pin')].some(nn)&&(!nn(num('text'))||!nn(num('frq'))),w:()=>'Relevés saisis sans température extérieure ou sans fréquence du compresseur.',a:'Les saisir en page A : sans elles, pas de comparaison possible avec la table ni avec N-1.'},
+ {k:'coh',pg:'A',t:'Conditions du relevé manquantes',ids:['hp', 'sr', 'sh', 'pin', 'text', 'frq'],f:()=>[num('hp'),num('sr'),num('sh'),G('pin')].some(nn)&&(!nn(num('text'))||!nn(num('frq'))),w:()=>'Relevés saisis sans température extérieure ou sans fréquence du compresseur.',a:'Les saisir à l’étape 2 (Marche) : sans elles, pas de comparaison possible avec la table ni avec N-1.'},
  {k:'sec',pg:'F',t:'Risque de légionellose',ids:['leg', 'ecs_c'],f:()=>ecsOn()&&(V('leg')==='Absent'||(nn(num('ecs_c'))&&num('ecs_c')<55&&V('leg')!=='Programmé')),w:()=>`Consigne ECS ${mq(num('ecs_c'),'°C',1)}, anti-légionellose : ${V('leg')||'non renseigné'}.`,a:'Consigne ≥ 55 °C et cycle anti-légionellose programmé (60 °C pendant 1 h, ou 65 °C 4 min, ou 70 °C 2 min) ; vérifier la sonde du ballon.'},
  {k:'sec',pg:'B',t:'Pression d’eau élevée',ids:['pf'],f:()=>(num('pf')??0)>2.5,w:()=>`Pression à froid ${mq(num('pf'),'bar',1,2)}.`,a:'Risque d’ouverture de la soupape : vase (membrane percée ?), remplissage excessif, disconnecteur.'},
  {k:'sec',pg:'P',t:'Défaut d’isolement du compresseur probable',ids:['iso', 'ddr'],f:()=>ddrOn()&&bad('iso'),w:()=>`Différentiel : ${V('ddr')} ; isolement ${shw('iso',0)}.`,a:'Contrôler les bobinages phase par phase, le bornier du compresseur et l’humidité dans l’unité extérieure.'},
@@ -944,7 +960,7 @@ function propHtml(k){const P=PK[k],props=PROPS[k](),pt=props.map(x=>x.t||x),val=
  const li=(t,sub)=>{const on=val.includes(t);return `<li><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span><button data-pv="${k}" data-t="${esc(t)}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${on?'Retirer la validation':'Valider'} : ${esc(t)}">${on?'Validée':'Valider'}</button></li>`};
  const gone=val.filter(t=>!pt.includes(t));
  return `<div class="pp" data-pp="${k}">${P.head?`<p class="note">${P.head}</p>`:''}<p class="sub">Propositions (${props.length}) : à valider d’un toucher</p>`+
-  (props.length?(P.cats?P.cats.filter(c=>props.some(x=>x.c===c)).map(c=>`<h4>${esc(c)}</h4><ul>${props.filter(x=>x.c===c).map(x=>li(x.t)).join('')}</ul>`).join(''):`<ul>${props.map(x=>li(x.t||x,x.c)).join('')}</ul>`)+`<button class="pall" data-pall="${k}">Tout valider</button>`:'<p class="note">Aucune proposition pour l’instant.</p>')+
+  (props.length?(P.cats?P.cats.filter(c=>props.some(x=>x.c===c)).map(c=>`<h4>${esc(c)}</h4><ul>${props.filter(x=>x.c===c).map(x=>li(x.t)).join('')}</ul>`).join(''):`<ul>${props.map(x=>li(x.t||x,x.c)).join('')}</ul>`)+(k==='cns'?`<button class="pall" data-pall="${k}">Tout valider</button>`:'<p class="note">À valider une par une.</p>'):'<p class="note">Aucune proposition pour l’instant.</p>')+
   (gone.length?`<ul>${gone.map(t=>li(t,'validée, n’est plus proposée')).join('')}</ul>`:'')+
   (added.length?`<p class="sub">Ajoutées</p><ul>${added.map((x,j)=>`<li><span>${esc(x.t||x)}${x.c?`<small>${esc(x.c)}</small>`:''}</span><button data-pdel="${k}" data-i="${j}" aria-label="Retirer : ${esc(x.t||x)}">Retirer</button></li>`).join('')}</ul>`:'')+
   (P.quick?`<p class="sub">Ajout rapide</p><div class="seg">${P.quick.map(q=>{const on=added.some(x=>(x.t||x)===q);return `<button data-pq="${k}" data-t="${esc(q)}" class="${on?'on':''}" aria-pressed="${on}">${esc(q)}</button>`}).join('')}</div>`:'')+
@@ -974,18 +990,23 @@ function axHtml(i){if(!i.ax)return '';const on=!!V(i.id+'_x');let h=`<button cla
 function card(i){
  if(i.g)return vis(i)?`<h2 class="grp">${esc(i.g)}</h2>`+(i.bn==='mod'&&undoMod?`<div class="bn" role="status">Données constructeur reprises de la bibliothèque (modèle ${esc(undoMod.mod)}) — <button data-undo="mod">Annuler</button></div>`:''):'';
  if(!vis(i))return '';
- const mb=i.m?`<button class="mb" data-m="${i.m}" data-from="${i.id}" aria-label="Méthode ${i.m}">${i.m}</button>`:'';
+ const mb=i.m?`<button class="mb" data-m="${i.m}" data-from="${i.id}" aria-label="Méthode ${i.m}">? ${i.m}</button>`:'';
  const ref=refTxt(i);
  const n1d=S.n1d&&S.n1d[i.id]&&filled(S.n1[i.id])?S.n1d[i.id]:'';
  const n1=i.n1?`<label class="n1">N-1${n1d?` <small class="n1d">du ${esc(dFr(n1d))}</small>`:''} <input inputmode="decimal" data-n1="${i.id}" value="${esc(S.n1[i.id]??'')}"></label>`:'<span></span>';
  const st=hasSt(i)?`<div class="st" data-st="${i.id}" role="group" aria-label="Statut">${['C','S','H'].map(s=>`<button data-s="${s}" class="${s}" aria-label="${{C:'Conforme',S:'À surveiller',H:'Hors tolérance'}[s]}">${s}</button>`).join('')}</div>`:'';
  const bh=i.id==='ser'&&undoHis?`<div class="bn" role="status">Machine connue (dernière visite le ${dFr(undoHis.d)}) : identification et N-1 rappelés — <button data-undo="his">Annuler</button></div>`:'';
- return `<div class="it${i.req&&!reqOk(i.id)?' manq':''}" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}${i.req?' <span class="oblig">obligatoire</span>':''}</label>${catChamp(i.id)?`<button class="catb" data-catsrc="${i.id}" aria-label="Source catalogue : ${esc(lab(i))}">catalogue</button>`:''}${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div><div class="pz" data-pz="${i.id}"></div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
+ return `<div class="it${i.req&&!reqOk(i.id)?' manq':''}" id="it-${i.id}" data-id="${i.id}"><div class="hd"><label>${esc(lab(i))}${i.req?' <span class="oblig">obligatoire</span>':''}</label>${catChamp(i.id)?`<button class="catb" data-catsrc="${i.id}" aria-label="Source catalogue : ${esc(lab(i))}">catalogue</button>`:''}${mb}</div><div class="ctl">${ctl(i)}${axHtml(i)}</div>${VRAI_IDS.has(i.id)?`<p class="note dtw" data-vr="${i.id}" role="status" hidden></p>`:''}<div class="pz" data-pz="${i.id}"></div>${i.aide?`<p class="aide">${esc(F(i.aide))}</p>`:''}${bh}${ref?`<p class="ref" data-rf="${i.id}">${esc(ref)}</p>`:''}${i.trig?`<p class="trg" data-tg="${i.id}">Déclencheur : ${esc(i.trig)}</p>`:''}${i.n1||st?`<div class="ft">${n1}${st}</div>`:''}</div>`}
 
 const baseItems=()=>SEC.filter(s=>'ABCDEFG'.includes(s.id)).flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
 const allItems=()=>SEC.filter(s=>s.id!=='id'&&s.id!=='Z').flatMap(s=>s.items).filter(i=>hasSt(i)&&vis(i));
 function worst(sid){const s=NAV.find(x=>x.id===sid);let w='';for(const i of s.items){const e=hasSt(i)?eff(i.id):null;if(e==='H')return 'H';if(e==='S')w='S';else if(e==='C'&&!w)w='C'}return w}
-function chips(){$('#chips').innerHTML=NAV.map((s,k)=>`<button class="chip${k===S.pg?' cur':''}" data-pg="${k}"${k===S.pg?' aria-current="page"':''}><span class="dot ${s.id==='Z'?'':s.id==='id'?(serOk()&&refOk()?'':'H'):worst(s.id)}"></span>${esc(s.ch||s.c)}${s.id==='Z'?(n=>n?' · '+n:'')(diags().length):''}</button>`).join('');
+/* I-1 : point revenu = masqué en Entretien annuel, réaffiché par son déclencheur (symptôme, saisie), pas encore renseigné */
+const revenu=i=>!!i&&!!i.id&&!!i.ret&&ESS()&&SRC[i.id]!=='R'&&!has(i.id)&&(!i.show||i.show())&&!!i.ret();
+const revenus=()=>{const o={};NAV.forEach((s,k)=>{if(s.id==='Z'||s.id==='id')return;const n=s.items.filter(revenu).map(i=>i.id);if(n.length)o[k]=n});return o};
+let revPrec=null;
+function suivreRevenus(){const R_=revenus();if(revPrec){const L=[];for(const [k,ids] of Object.entries(R_)){const nv=ids.filter(id=>!(revPrec[k]||[]).includes(id));if(nv.length)L.push(`${pl(nv.length,'point ajouté','points ajoutés')} à l’étape ${k}`)}if(L.length)msgAjout(L.join(' ; ')+'.')}revPrec=R_}
+function chips(){suivreRevenus();const RV=revPrec||{};$('#chips').innerHTML=NAV.map((s,k)=>`<button class="chip${k===S.pg?' cur':''}" data-pg="${k}"${k===S.pg?' aria-current="page"':''}><span class="dot ${s.id==='Z'?'':s.id==='id'?(serOk()&&refOk()?'':'H'):worst(s.id)}"></span>${esc(s.ch||s.c)}${s.id==='Z'?(n=>n?' · '+n:'')(diags().length):''}${RV[k]?`<span class="plus" aria-label="${RV[k].length} points ajoutés">+${RV[k].length}</span>`:''}</button>`).join('');
  const c=$('#chips .cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})}
 function header(){const B=baseItems();$('#rf').textContent=V('ref')?'· '+V('ref'):'';$('#pc').textContent=`${B.filter(i=>eff(i.id)).length}/${B.length}`}
 function cvHtml(i){const id=i.id;
@@ -998,7 +1019,7 @@ function cvHtml(i){const id=i.id;
    else if(n==null)x=`—<small class="warn">${id==='tc'?'HP':'BP'} hors plage de la table (${satTab(fl)[0][0]} à ${satTab(fl)[satTab(fl).length-1][0]} °C)</small><small>Vérifier l’unité : bar relatif.</small>`;
    else x+=`<small>calculée depuis ${fmt(P,2)} bar relatifs (${esc(fl)}${SATD[fl]?', point de rosée':''})</small>`+(id==='tc'&&SATB[fl]?`<small>Point de bulle : ${fmt(CALC.tcb())} °C (référence du sous-refroidissement) ; le pincement utilise le point de rosée.</small>`:'')}
   if(id==='rat'&&n!=null)x+=ratAn()?'<small>sur l’année écoulée (compteurs N et N-1)</small>':'<small>depuis la mise en service : saisir les compteurs N-1 pour le calcul sur l’année</small>';
-  if(id==='pin'&&n==null)x='—<small>nécessite Tc et la T départ primaire (page B)</small>';
+  if(id==='pin'&&n==null)x='—<small>nécessite Tc et la T départ primaire (étape 2)</small>';
   if(id==='teq'&&n!=null)x+=cetReq()?'<small>Contrôle d’étanchéité obligatoire (12 mois, 24 avec détection)</small>':n>=5?'<small>Exempté : hermétiquement scellé et < 10 t</small>':'<small>Sous le seuil de 5 t</small>';
   return x}
  if(i.t==='pair'){const e=val(id);return e==null?'':`${e>0?'+':''}${fmt(e)} K<small>écart affiché − mesuré</small>`}
@@ -1016,6 +1037,7 @@ function refresh(){
  main.querySelectorAll('[data-rf]').forEach(el=>{const i=IT[el.dataset.rf];if(typeof i.ref==='function'||typeof i.src==='function')el.textContent=refTxt(i)});
  main.querySelectorAll('[data-tg]').forEach(el=>{const i=IT[el.dataset.tg];el.classList.toggle('hot',!!(i.when&&i.when()))});
  /* E-6 : diagnostics de l'étape, bloc replié d'une ligne ; l'état ouvert (bloc et hypothèses) est gardé pendant la saisie. */
+ main.querySelectorAll('[data-vr]').forEach(el=>{const b=invraisemblable(el.dataset.vr);el.hidden=!b;el.textContent=b?VRAI_TXT+' Vérifiez la saisie.':''});   /* I-7 */
  main.querySelectorAll('[data-pz]').forEach(el=>{const id=el.dataset.pz,op=new Set([...el.querySelectorAll('details[open]')].map(x=>x.dataset.t));   /* H-7d (E-05) */
   const l=diags().filter(d=>(d.k==='sec'||d.k==='pan')&&(d.ids||[]).includes(id));
   el.innerHTML=l.map(d=>`<details class="pzd ${d.k}${dgTraite(d)?' tr':''}" data-t="${esc(d.t)}"${op.has(d.t)?' open':''}><summary>${esc(CAT[d.k].n)} : ${esc(d.t)}${dgTraite(d)?' (traité sur place)':''} — voir</summary><p>${esc(d.w)}</p><p class="dga">À vérifier : ${esc(d.a)}</p></details>`).join('')});
@@ -1043,7 +1065,7 @@ function etat(){const all=allItems(),n={C:0,S:0,H:0};all.forEach(i=>{const e=eff
  else if(!filled){c='N';t='Visite non commencée'}  /* aucun point renseigné : jamais « conforme », même avec une piste de performance */
  else{c='C';t='Installation conforme'}
  const parts=[ns&&pl(ns,'risque sécurité','risques sécurité'),nH&&pl(nH,'point hors tolérance','points hors tolérance'),np&&pl(np,'panne probable','pannes probables'),nc&&pl(nc,'mesure à vérifier','mesures à vérifier'),nS&&pl(nS,'point à surveiller','points à surveiller'),nf&&pl(nf,'piste de performance','pistes de performance')].filter(Boolean);
- const sub=(parts.length?parts.join(' · '):filled?pl(filled,'point renseigné','points renseignés')+', aucun écart':'Aucun point renseigné.')+(B.length?` · Remplissage : ${pl(fait,'point','points')} sur ${B.length} (${taux.p} %)`:'');
+ const sub=(parts.length?parts.join(' · '):fait?pl(fait,'point renseigné','points renseignés')+', aucun écart':filled?'Aucun écart':'Aucun point renseigné.')+(B.length?` · Remplissage : ${pl(fait,'point','points')} sur ${B.length} (${taux.p} %)`:'');
  return {c,t,sub:sub+(ndT+nT?' · '+pl(ndT+nT,'élément traité sur place','éléments traités sur place'):''),n,dl,dlA,all,taux}}
 /* Priorités : diagnostics dans l'ordre sécurité > panne probable > mesure à vérifier > performance, complétés par les points H ; 3 au plus. */
 function priorites(E){E=E||etat();const pr=(E.dlA||E.dl).slice().sort((a,b)=>PRK.indexOf(a.k)-PRK.indexOf(b.k)).map(d=>({k:d.k,t:d.t,a:d.a,pg:d.pg,c:CAT[d.k].n}));
@@ -1078,6 +1100,18 @@ function lierProv(){const L=provsHisto();if(!L.length){msg('Aucun identifiant pr
  ouvrirD(`<p>Choisir l’identifiant provisoire de cette machine :</p>`,[...L.slice(0,8).map((e,j)=>({id:'lp'+j,l:esc(e.s)+'<small>'+esc(dFr(e.d)||'')+(e.site?' · '+esc(e.site):'')+'</small>',cls:'lpv',f:()=>{S.v.ser=e.s;serPrec=e.s;save();closeD();undoHis=null;histoApply();render(true);msg('Identifiant provisoire repris : '+e.s+'.')}})),{id:'dno',l:'Annuler',f:closeD}],'dno')}
 /* H-8 (F-21) : alerte douce, non bloquante */
 function alerteDates(){const d=V('date'),t=today(),L=[];if(d&&d>t)L.push('date de visite dans le futur');if(V('der')&&d&&V('der')>d)L.push('dernier entretien postérieur à la date de la visite');if(V('msv')&&V('msv')>(d||t))L.push('mise en service postérieure à la visite');return L.length?'À vérifier : '+L.join(' ; ')+'.':''}
+/* I-7 : plages physiques larges, au-delà desquelles une saisie est probablement une erreur de frappe (virgule oubliée, mauvais champ).
+   Une valeur hors plage déclenche « Valeur inhabituelle : virgule oubliée ? » ; elle reste saisie et son statut n'est pas modifié. */
+const VRAI=[
+ {ids:['text'],min:-30,max:45},                                  /* température extérieure, °C */
+ {ids:['tdp','trp','td1','tr1','td2','tr2'],max:90},             /* températures d'eau, °C */
+ {ids:['hp','bp','pf'],min:0},                                   /* pressions relatives, bar : jamais négatives */
+ {ids:['hp'],min:5,max:50},                                      /* HP relative, bar */
+ {ids:['u0','u1'],min:100,max:450},                              /* tensions, V */
+ {ids:['ic'],max:100}];                                          /* intensité du compresseur, A */
+const VRAI_IDS=new Set(VRAI.flatMap(x=>x.ids));
+function invraisemblable(id){const v=num(id);if(v==null||!isFinite(v))return false;return VRAI.some(x=>x.ids.includes(id)&&((x.min!=null&&v<x.min)||(x.max!=null&&v>x.max)))}
+const VRAI_TXT='Valeur inhabituelle : virgule oubliée ?';
 const refOk=()=>!!String(V('ref')||'').trim();
 const reqOk=id=>id==='ser'?serOk():id==='ref'?refOk():true;
 const refAlerte=()=>'<div class="serw" role="alert"><b>Référence d’intervention manquante</b> : la visite sera repérée par un identifiant interne. <button class="lk2" data-gi="ref">Saisir la référence</button></div>';
@@ -1157,15 +1191,15 @@ function bilan(){const E=etat(),{dl,all}=E,P=priorites(E);
  const T=suggested().filter(i=>!eff(i.id));
  const trq=T.length?`<button class="trq" data-gi="${T[0].id}"><b>${esc(pl(T.length,'contrôle approfondi déclenché, non fait','contrôles approfondis déclenchés, non faits'))} ›</b><small>${esc(T.map(lab).join(' ; '))}</small></button>`:'';
  const cats=SEC.filter(s=>'ABCDEFGP'.includes(s.id)).map(s=>{const its=s.items.filter(i=>hasSt(i)&&vis(i)),m={C:0,S:0,H:0};its.forEach(i=>{const e=eff(i.id);if(e)m[e]++});return {s,its,m}}).filter(o=>o.s.id!=='P'||o.m.C+o.m.S+o.m.H>0);
- const grid=`<h3>Par catégorie</h3><div class="cg">${cats.map(({s,its,m})=>{const w=m.H?'H':m.S?'S':m.C?'C':'',t=m.C+m.S+m.H;return `<button class="${w}" data-gc="${s.id}" data-cg="${s.id}"><b>${esc(s.c)} · ${esc(SHORT[s.id]||s.n)}</b><span>${t?`<em class="eC">${m.C} C</em> · <em class="eS">${m.S} S</em> · <em class="eH">${m.H} H</em>`:'non renseigné'}${t&&t<its.length?` · ${pl(its.length-t,'vide','vides')}`:''}</span></button>`}).join('')}</div>`;
+ const grid=`<h3>Par catégorie</h3><div class="cg">${cats.map(({s,its,m})=>{const w=m.H?'H':m.S?'S':m.C?'C':'',t=m.C+m.S+m.H;return `<button class="${w}" data-gc="${s.id}" data-cg="${s.id}"><b>${esc(s.c)} · ${esc(SHORT[s.id]||s.n)}</b><small class="cge">${(()=>{const k=etapesDe(its);return k.length?(k.length>1?'étapes ':'étape ')+k.join(', '):''})()}</small><span>${t?`<em class="eC">${m.C} C</em> · <em class="eS">${m.S} S</em> · <em class="eH">${m.H} H</em>`:'non renseigné'}${t&&t<its.length?` · ${pl(its.length-t,'vide','vides')}`:''}</span></button>`}).join('')}</div>`;
  const dgx=dl.length?`<details class="bx" id="bxd"><summary>Diagnostics (${dl.length})</summary><div class="in">${dl.map(d=>`<details class="dl ${d.k}${dgTraite(d)?' tr':''}"><summary>${dgTraite(d)?'✓ Traité sur place · ':''}${esc(CAT[d.k].n)} · ${esc(d.t)}</summary><p>${esc(d.w)}</p><p class="dga">À vérifier : ${esc(d.a)}</p></details>`).join('')}<p class="note">Hypothèses issues de règles indicatives : à confirmer sur place.</p></div></details>`:'<p class="note">Diagnostic : aucune anomalie croisée détectée avec les données saisies.</p>';
  const H=all.filter(i=>eff(i.id)==='H'),Sv=all.filter(i=>eff(i.id)==='S');
  const li=(i,c)=>`<li class="${c}">${esc(lab(i))}<small>${esc(shown(i.id))}</small></li>`;
  const pts=H.length+Sv.length?`<details class="bx" id="bxp"><summary>Points relevés : ${H.length} H · ${Sv.length} S</summary><div class="in"><ul class="ls">${H.map(i=>li(i,'H')).join('')}${Sv.map(i=>li(i,'S')).join('')}</ul></div></details>`:'';
  const B=baseItems(),miss=B.filter(i=>!eff(i.id)),done=B.length-miss.length,pct=B.length?Math.round(done/B.length*100):0;
  const serB=serOk()?'':`${serAlerte()}<h3>À faire en priorité</h3><button class="psm" data-gi="ser"><i>!</i><span><b>N° de série manquant</b><small>Saisir le n° de la plaque, ou « Plaque illisible » : sans n°, la visite n’entre pas dans l’historique de la machine.</small><small class="pg">Identification ›</small></span></button>`;
- return `${verdict}${refOk()?'':refAlerte()}${serB}${serOk()?priHtml:priHtml.replace('<h3>À faire en priorité</h3>','')}${trHtml}${trq}${grid}${dgx}${pts}
- <h3>Avancement</h3><div class="pb" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="note">${done} points sur ${B.length} renseignés.${miss.length?' Restent : '+esc(miss.slice(0,4).map(lab).join(' ; '))+(miss.length>4?'…':''):''}</p>
+ return `${verdict}${srapHtml()}${refOk()?'':refAlerte()}${serB}${serOk()?priHtml:priHtml.replace('<h3>À faire en priorité</h3>','')}${trHtml}${trq}${grid}${dgx}${pts}
+ <h3>Avancement</h3><div class="pb" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><p class="note">${done} points sur ${B.length} renseignés.${miss.length?' Restent :':''}</p>${miss.length?`<div class="rst">${miss.map(i=>`<button data-gi="${i.id}"><span>${esc(lab(i))}</span><small>${esc(etapeDe(i.id))} ›</small></button>`).join('')}</div>`:''}
  <div class="act"><button class="pr" id="bpdf">Générer le PDF de clôture</button><button id="bcopy">Copier le résumé (texte)</button><button id="bnew">Nouvelle visite</button><button id="bvis">Visites récentes</button></div>
  <p class="note">Les saisies sont gardées sur ce téléphone jusqu’à « Nouvelle visite ». Les valeurs de référence sont des ordres de grandeur : la notice du constructeur prime.</p>
  <div id="cpbox"></div>`}
@@ -1173,11 +1207,11 @@ function render(keep){const s=NAV[S.pg],y=window.scrollY;
  let body=s.id==='Z'?bilan():cardsOf(s);
  if(s.id!=='Z'&&s.id!=='id'&&ESS()){const mq_=(s.items||[]).filter(i=>i&&i.id&&i.n1&&filled(S.n1[i.id])&&(!i.show||i.show())&&!vis(i));
   if(mq_.length)body+=`<p class="note n1m">Masqués en Entretien annuel, avec un N-1 : ${mq_.map(i=>esc(lab(i))+' ('+esc(S.n1[i.id])+(S.n1d&&S.n1d[i.id]?' du '+esc(dFr(S.n1d[i.id])):'')+')').join(' ; ')}. Mode complet pour les afficher.</p>`}   /* H-6R.4 */
- main.innerHTML=`<h1>${s.id==='Z'||s.id==='id'?'':esc(s.c)+' · '}${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p>`+(s.id!=='Z'&&s.id!=='id'?'<div id="serw"></div>':'')+(s.id==='Z'?'':'<div id="dgp"></div>')+body;
+ main.innerHTML=`<h1>${s.id==='Z'||s.id==='id'?'':esc(s.c)+' · '}${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p>`+(s.id==='id'?LEGENDE:'')+(s.id!=='Z'&&s.id!=='id'?'<div id="serw"></div>':'')+(s.id==='Z'?'':'<div id="dgp"></div>')+body;
  $('#prev').disabled=S.pg===0;$('#next').disabled=S.pg===NAV.length-1;
  $('#next').textContent=S.pg===NAV.length-2?'Bilan ›':'Suivant ›';
  refresh();window.scrollTo(0,keep?y:0)}
-function go(k){if(k<0||k>=NAV.length)return;modStore();if(S.pg===0&&k!==0)histoApply(true);   /* H-6R.5 : départ de l'Identification */
+function go(k){if(k<0||k>=NAV.length)return;if(k!==S.pg)msgEfface();modStore();if(S.pg===0&&k!==0)histoApply(true);   /* H-6R.5 : départ de l'Identification */
  S.pg=k;mesAll=false;save();render()}
 
 let back=null;
@@ -1211,8 +1245,11 @@ function valSauv(o){
 async function sauvExport(){save();const cles={'pacChecklist.v5':JSON.parse(JSON.stringify(S))};
  for(const k of KSAUV.slice(1)){const x=LS.get(k,null);if(x)cles[k]=x}
  const o={format:'pac-sauvegarde',version:1,cree:new Date().toISOString(),app:APPV.v+(APPV.d?' du '+APPV.d:''),cles};
- const r=await exporter(new Blob([JSON.stringify(o)],{type:'application/json'}),'Entretien-PAC_sauvegarde_'+today()+'.json','Sauvegarde',true);if(['claude','partage','telecharge'].includes(r))LS.set(KSAUVD,{d:new Date().toISOString()});return r}
-const KSAUVD='pacSauvDate.v1';   /* H-6R.6 : date de la dernière sauvegarde exportée */
+ const r=await exporter(new Blob([JSON.stringify(o)],{type:'application/json'}),'Entretien-PAC_sauvegarde_'+today()+'.json','Sauvegarde',true);if(['claude','partage','telecharge'].includes(r)){LS.set(KSAUVD,{d:new Date().toISOString()});LS.set(KSRAP,{n:0,seuil:SRAP})}return r}
+const KSAUVD='pacSauvDate.v1';
+const KSRAP='pacSauvRappel.v1',SRAP=10;   /* I-8 : {n : visites clôturées depuis le dernier export, seuil} */
+const srap=()=>{const o=LS.get(KSRAP,{});return {n:+o.n||0,seuil:+o.seuil||SRAP}};
+const srapHtml=()=>{const r=srap();return r.n>=r.seuil?`<div class="srap" role="status"><span>${r.n} visites clôturées depuis la dernière sauvegarde.</span><button data-srap="exp">Exporter une sauvegarde</button><button data-srap="plus" class="sec">Plus tard</button></div>`:''};   /* H-6R.6 : date de la dernière sauvegarde exportée */
 async function sauvLire(f){impEnCours=null;impErreur='';impVisite='garder';
  if(!f){return}
  if(f.size>SAUVMAX)impErreur='fichier trop volumineux (5 Mo au plus)';
@@ -1267,9 +1304,11 @@ function nouvelle(){const b=$('#nv');if(b)b.hidden=false}  /* jamais de recharge
 function recharger(){save();const w=swReg&&swReg.waiting;if(w){swRecharge=true;w.postMessage({type:'SKIP_WAITING'})}else location.reload()}
 async function swEtat(){let ok=false;try{if('caches' in window&&await caches.has('pac-'+APPV.v)){const c=await caches.open('pac-'+APPV.v);ok=(await c.keys()).length>=APPV.n&&APPV.n>0}}catch(e){}
  swPret=ok;const z=$('#appz');if(z)z.outerHTML=appHtml()}
+/* I-5 (E-10) : légende des codes, sous le titre de l'Identification et dans ⚙ */
+const LEGENDE='<p class="note leg">C conforme · S à surveiller · H hors tolérance · auto / manuel</p>';
 function appHtml(){const v=APPV.v==='source'?'version de travail (fichier source)':'version '+esc(APPV.v)+(APPV.d?' du '+esc(dFr(APPV.d)):'');
  return `<div id="appz"><h3>Application</h3><p class="note">Entretien PAC, ${v}.${APPV.v==='source'?'':swPret?' <b>Hors réseau prêt</b> : l’application fonctionne sans connexion.':' Préparation du fonctionnement hors réseau…'}</p>`+
-  (CATALOGUE?`<p class="note">Catalogue constructeur ${esc(CATALOGUE.version)} du ${esc(dFr(CATALOGUE.date))}${CATALOGUE.test?' (TEST, données fictives)':''} : ${CATV().length} variantes.</p>`:'<p class="note">Catalogue : aucun.</p>')+
+  '<h3>Codes des statuts</h3>'+LEGENDE+(CATALOGUE?`<p class="note">Catalogue constructeur ${esc(CATALOGUE.version)} du ${esc(dFr(CATALOGUE.date))}${CATALOGUE.test?' (TEST, données fictives)':''} : ${CATV().length} variantes.</p>`:'<p class="note">Catalogue : aucun.</p>')+
   (AUTONOME()&&!INSTALLEE()?`<p class="note aidei"><b>Installer sur l’iPhone.</b> Chrome : bouton Partager → Ajouter à l’écran d’accueil. Toujours ouvrir l’application par cette icône : ses données sont séparées de celles du navigateur.</p>`:'')+'</div>'}
 function sauvHtml(){const A=LS.get(KAVANT,null);
  return `<h3>Sauvegarde des données</h3><p class="note">Un fichier qui contient la visite en cours, les visites récentes, l’historique, le parc et les modèles de ce téléphone. Gardez-le hors du téléphone (Fichiers, Mail) ; il sert aussi à passer à un autre appareil.</p>
@@ -1285,7 +1324,10 @@ function closeP(){impEnCours=null;impErreur='';$('#prm').hidden=true;document.bo
 function openM(m,from){back=from;$('#mt').textContent=m+' · '+M[m].t;$('#mc').innerHTML=M[m].h;const sh=$('#sheet');sh.hidden=false;sh.scrollTop=0;document.body.style.overflow='hidden';$('#mback').focus()}
 function closeM(){$('#sheet').hidden=true;document.body.style.overflow='';const el=back&&document.getElementById('it-'+back);
  if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);const b=el.querySelector('.mb');if(b)b.focus({preventScroll:true})}}
-let tt;function msg(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
+/* I-3 (E-08) : message éphémère en haut de l'écran (jamais sur la zone de saisie), 2 s ; 5 s quand il propose « Annuler » ; effacé au changement d'étape */
+let tt;function msg(t,d){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,d||(/Annuler/.test(t)?5000:2000))}
+function msgAjout(t){const e=$('#toast');if(e&&!e.hidden&&e.textContent&&!e.textContent.includes(t))e.textContent+=' '+t;else msg(t)}
+function msgEfface(){const e=$('#toast');if(e)e.hidden=true;clearTimeout(tt)}
 
 main.addEventListener('pointerdown',e=>{if(e.target.closest('[data-sug]')){sugGeste=Date.now();e.preventDefault()}});   /* E-01 : le choix se fait au « click » ; ici on garde seulement le focus du champ (pas de « change », pas de rendu sous le doigt) */
 main.addEventListener('mousedown',e=>{if(e.target.closest('[data-sug]'))e.preventDefault()});
@@ -1296,6 +1338,7 @@ main.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.k){S.v[t.dataset.k]=t.value;save();refresh()}
  else if(t.dataset.n1){S.n1[t.dataset.n1]=t.value;save();refresh()}});
 main.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.k&&VRAI_IDS.has(t.dataset.k)&&invraisemblable(t.dataset.k))msg(VRAI_TXT+' ('+lab(IT[t.dataset.k])+' : '+t.value+')');   /* I-7 */
  if(t.dataset.k&&IT[baseDe(t.dataset.k)]&&t.dataset.k!=='ser'&&t.dataset.k!=='ref'&&S.st[baseDe(t.dataset.k)]){verifManuel(t.dataset.k);refresh()}   /* H-7a (E-04) */
  if(/_ap$/.test(t.dataset.k||'')){render(true);return}   /* H-7c : valeur après intervention -> état « traité sur place » réévalué */
  if(t.dataset.k&&IT[t.dataset.k]&&IT[t.dataset.k].plaque){const k=t.dataset.k,c=nettoyer(t.value);if(c!==t.value){nett[k]={raw:t.value,clean:c};S.v[k]=c;t.value=c;save()}else delete nett[k]}
@@ -1317,7 +1360,7 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(b.dataset.addmes){const lb=parcAdd($('#mesl').value,$('#mesr').value);if(!lb){msg('Saisir le libellé de l’appareil.');return}const a=(Array.isArray(V('mes'))?V('mes'):[]).filter(x=>x!==lb).concat(lb);S.v.mes=a;parcLast(a);save();render(true);msg('Appareil ajouté au parc.')}
  else if(b.dataset.ax){const k=b.dataset.ax+'_x';S.v[k]=!V(k);save();render(true)}
  else if(b.dataset.pv){propToggle(b.dataset.pv,b.dataset.t);save();render(true)}
- else if(b.dataset.pall){PROPS[b.dataset.pall]().forEach(x=>{const t=x.t||x;const a=pvArr(b.dataset.pall);if(!a.includes(t))a.push(t)});save();render(true)}
+ else if(b.dataset.pall==='cns'){PROPS[b.dataset.pall]().forEach(x=>{const t=x.t||x;const a=pvArr(b.dataset.pall);if(!a.includes(t))a.push(t)});save();render(true)}
  else if(b.dataset.padd){propAdd(b.dataset.padd);save();render(true)}
  else if(b.dataset.pdel){const a=paArr(b.dataset.pdel);a.splice(+b.dataset.i,1);save();render(true)}
  else if(b.dataset.mesall){mesAll=true;render(true)}
@@ -1332,6 +1375,8 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(b.dataset.catsrc)catSource(b.dataset.catsrc);
  else if(b.dataset.coller)coller(b.dataset.coller);
  else if(b.dataset.lier)lierProv();
+ else if(b.dataset.srap==='exp'){sauvExport().then(()=>render(true))}
+ else if(b.dataset.srap==='plus'){const r=srap();LS.set(KSRAP,{n:r.n,seuil:r.n+5});render(true);msg('Rappel reporté de 5 visites.')}   /* I-8 */
  else if(b.dataset.rapp)rappelDemande();
  else if(b.dataset.brut){const k=b.dataset.brut,n=nett[k];if(n){S.v[k]=n.raw;delete nett[k];save();render(true);msg('Texte lu conservé tel quel.')}}
  else if(b.dataset.prov){if(Date.now()-sugT<400)return;   /* E-01 : toucher qui suit un choix dans la liste */
@@ -1407,7 +1452,7 @@ function journalPlein(refaire){if(!capJ)return false;const o=capJ;
 function visHtml(){const L=journal();
  if(!L.length)return '<p class="note">Aucune visite archivée. Une visite est rangée ici à « Nouvelle visite » et à chaque génération du PDF.</p>';
  return `<p class="note">${pl(L.length,'visite','visites')} sur ${VMAX} au plus ; la plus ancienne sort. Données gardées sur ce téléphone et dans la sauvegarde.</p><p class="note"><b>Nouvelle visite sur cette machine</b> : prépare la visite suivante avec l’identification et les N-1 de la machine, sans aucune mesure. <b>Reprendre ou corriger cette visite</b> : rouvre la visite telle qu’elle a été saisie, mesures comprises.</p><ul class="vl">${L.map(e=>{const c=['H','S','C','N'].includes(e.e&&e.e.c)?e.e.c:'N',k=esc(e.k);
-  return `<li class="${c}"><div><b>${esc(dFr(e.d)||'—')} ${esc(hhmm(e.k))}${e.ref?' · réf. '+esc(e.ref):' · sans référence'}</b><small>${e.ser?'N° '+esc(e.ser):'<span class="sansn">sans n° de série</span>'}${e.mq||e.mod?' · '+esc([e.mq,e.mod].filter(Boolean).join(' ')):''}</small><small>${esc(e.e&&e.e.t||'')} · PDF ${e.pdf?'généré':'non généré'}</small></div>
+  return `<li class="${c}"><div><b>${esc(dFr(e.d)||'—')} ${esc(hhmm(e.k))}${e.ref?' · réf. '+esc(e.ref):' · sans référence'}</b><small>${e.ser?'N° '+esc(e.ser):'<span class="sansn">sans n° de série</span>'}${e.mq||e.mod?' · '+esc([e.mq,e.mod].filter(Boolean).join(' ')):''}${e.s&&e.s.v&&e.s.v.site?' · '+esc(e.s.v.site):''}</small><small>${esc(e.e&&e.e.t||'')} · PDF ${e.pdf?'généré':'non généré'}</small></div>
    <div class="va"><button class="vp" data-vnm="${k}">Nouvelle visite sur cette machine</button><button data-vro="${k}">Reprendre ou corriger cette visite</button><button data-vpdf="${k}">PDF</button><button data-vdel="${k}" aria-label="Supprimer la visite ${esc(dFr(e.d)||'')} ${esc(e.ref||'')}">Supprimer</button></div></li>`}).join('')}</ul>`}
 function openV(){$('#visc').innerHTML=visHtml();const s=$('#vis');s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('#visback').focus()}
 function closeV(){$('#vis').hidden=true;document.body.style.overflow='';render(true);const b=$('#bvis');if(b)b.focus()}
@@ -1418,12 +1463,14 @@ function rouvrir(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s)||!obj
  else go_()}
 /* PDF d'une visite archivée, sans la rouvrir : la visite archivée est prise le temps de construire le PDF, puis la visite en cours est remise à l'identique. */
 function avecVisite(o,fn){const sv={v:S.v,n1:S.n1,st:S.st,pdf:S.pdf,deb:S.deb,has:'pdf' in S},c=JSON.parse(JSON.stringify(o));
- S.v=objPur(c.v)?c.v:{};S.n1=objPur(c.n1)?c.n1:{};S.st=objPur(c.st)?c.st:{};
- try{return fn()}finally{S.v=sv.v;S.n1=sv.n1;S.st=sv.st;if(sv.has)S.pdf=sv.pdf;else delete S.pdf;S.deb=sv.deb}}
+ S.v=objPur(c.v)?c.v:{};S.n1=objPur(c.n1)?c.n1:{};S.st=objPur(c.st)?c.st:{};const n1d=S.n1d;S.n1d=objPur(c.n1d)?c.n1d:{};if(typeof c.deb==='string'&&c.deb)S.deb=c.deb;   /* I-6 : heure de début de la visite archivée */
+ try{return fn()}finally{S.v=sv.v;S.n1=sv.n1;S.st=sv.st;S.n1d=n1d;if(sv.has)S.pdf=sv.pdf;else delete S.pdf;S.deb=sv.deb}}
 async function pdfArchive(k){const e=journal().find(x=>x.k===k);if(!e||!objPur(e.s))return;let blob=null;
  try{blob=avecVisite(e.s,buildPdf)}catch(x){msg('Erreur pendant la création du PDF.');return}
  if(!blob){msg(window.__jsf?'Module PDF indisponible (pas de connexion ?).':'Le module PDF se charge encore. Réessayez dans un instant.');return}
- const fn=('Entretien-PAC_'+(e.s.v.ref||'')+'_'+(e.s.v.date||today())).replace(/[^\w.-]+/g,'-')+'.pdf';await exporter(blob,fn,'PDF')}
+ const fn=nomPdf(e.s.v);await exporter(blob,fn,'PDF')}
+/* I-6 (K13) : Entretien-PAC_<n° de série>_<commune>_<JJ-MM-AAAA>.pdf, sans accent ni caractère interdit */
+const nomPdf=v=>['Entretien-PAC',v.ser||'sans-n',v.site||'',dFr(v.date||today()).replace(/\//g,'-')].filter(Boolean).join('_').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'-').replace(/-{2,}/g,'-')+'.pdf';
 function allerRef(){closeD();goItem('ref');const f=$('[data-k=ref]');if(f)f.focus({preventScroll:true})}
 const REF_TXT='<p class="dw"><b>Cette visite n’a pas de référence d’intervention.</b> Elle sera repérée par un identifiant interne.</p>';
 function allerSer(){closeD();goItem('ser');const f=$('[data-k=ser]');if(f)f.focus({preventScroll:true})}
@@ -1457,7 +1504,11 @@ document.addEventListener('keydown',e=>{
 
 
 /* ---------- Rapport ---------- */
-const clean=s=>String(s??'').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/↔/g,'<->').replace(/→/g,'->').replace(/₂/g,'2').replace(/≈/g,'~').replace(/Ω/g,'ohm').replace(/[−–—]/g,'-').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/·/g,'-').replace(/×/g,'x').replace(/…/g,'...').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[  ]/g,' ').replace(/∞/g,'OL').replace(/€/g,'EUR').replace(/✓/g,'OK').replace(/[\u200d\ufe0f]/g,'').replace(/\p{Extended_Pictographic}/gu,'').replace(/[^\x00-\xff]/g,'?');
+/* I-11 (F-20) : translittération des caractères hors Latin-1 (pas de police Unicode embarquée) : table, puis décomposition NFD sans les
+   accents ; les caractères Latin-1 (é, è, à, ç, ë, ø, ß, æ…) restent tels quels ; seul un caractère sans équivalent donne « ? ». */
+const TRANSLIT={'ł':'l','Ł':'L','đ':'d','Đ':'D','ħ':'h','Ħ':'H','ı':'i','ŋ':'n','Ŋ':'N','ŧ':'t','Ŧ':'T','ſ':'s','ƒ':'f','„':'"','‚':"'",'‹':'<','›':'>','€':'EUR','™':'TM','•':'-','′':"'",'″':'"'};
+function translit(c){if(TRANSLIT[c])return TRANSLIT[c];const d=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return d&&/^[\x00-\xff]+$/.test(d)?d:'?'}
+const clean=s=>String(s??'').replace(/(?<![\w-])(\d{4})-(\d{2})-(\d{2})(?![\w-])/g,'$3/$2/$1').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/↔/g,'<->').replace(/→/g,'->').replace(/₂/g,'2').replace(/≈/g,'~').replace(/Ω/g,'ohm').replace(/[−–—]/g,'-').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/·/g,'-').replace(/×/g,'x').replace(/…/g,'...').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[  ]/g,' ').replace(/∞/g,'OL').replace(/€/g,'EUR').replace(/✓/g,'OK').replace(/[\u200d\ufe0f]/g,'').replace(/\p{Extended_Pictographic}/gu,'').replace(/[^\x00-\xff]/g,translit);
 /* H-7c : intervention écrite sur la ligne du point, même sans validation (F-12) */
 function axLigne(i){if(!i.ax||!V(i.id+'_x'))return '';const r=TRAITE.find(x=>x.pt===i.id);
  if(i.t==='law'){const np=num(i.id+'_np'),nd=num(i.id+'_nd');return ` → ${np!=null?'pente '+fmt(np,2):''}${np!=null&&nd!=null?' / ':''}${nd!=null?'décalage '+fmt(nd,1):''} (${i.ax})`.replace(' →  (',' (')}
@@ -1466,7 +1517,11 @@ function axLigne(i){if(!i.ax||!V(i.id+'_x'))return '';const r=TRAITE.find(x=>x.p
 const masqueCfg=i=>!!i&&!!i.id&&!i.g&&has(i.id)&&typeof i.show==='function'&&!i.show();
 const saisisVis=()=>Object.values(IT).filter(i=>i&&i.id&&!i.g&&has(i.id)&&vis(i)).map(i=>i.id);
 function avertirMasques(av){const L=av.filter(id=>masqueCfg(IT[id]));if(L.length)msg('Points saisis masqués par la configuration : '+L.map(id=>lab(IT[id])).join(', ')+'. Ils restent dans le résumé et le PDF.')}
-function groups(){const out=[];SEC.filter(s=>s.id!=='Z'&&s.id!=='id').forEach(s=>{const rows=s.items.filter(i=>i.id&&(vis(i)||(s.id!=='P'&&masqueCfg(i)))&&(s.id!=='P'||eff(i.id)||(i.when&&i.when()))).map(i=>({l:lab(i),v:shown(i.id)+axLigne(i)+(hasSt(i)&&S.st[i.id]?' (manuel)':'')+(!vis(i)?' (masqué par la configuration)':''),r:(F(i.src)?'['+F(i.src)+'] ':'')+cleanRef(i.t==='vase'?'H/10 + 0,3 bar':i.t==='resist'?'U²/P, écart ≤ 10 %':(F(i.ref)||''),F(i.src)),s:hasSt(i)?(eff(i.id)||''):'',n:i.n1?(S.n1[i.id]||''):'',tg:s.id==='P'&&i.when&&i.when()}));if(rows.length)out.push({s,rows})});return out}
+/* I-6 (K12) : colonne Référence du PDF réduite au seuil : sans parenthèses ni consignes destinées au technicien */
+function refSeuil(t){let x=String(t||'').replace(/\s*\([^)]*\)/g,'');const src=(x.match(/^\[[IKR]\]\s*/)||[''])[0];x=x.slice(src.length);
+ const p=x.split(/\s*;\s*|\.\s+/).map(z=>z.trim()).filter(z=>z&&!/saisir|choisir|à la main|aucun statut|statut automatique|vérifier|contrôler|relever|mesurer|indicatif\]?$/i.test(z));
+ return p.length?src+p[0].replace(/\s*\[indicatif\]/g,''):''}
+function groups(){const out=[];SEC.filter(s=>s.id!=='Z'&&s.id!=='id').forEach(s=>{const rows=s.items.filter(i=>i.id&&(vis(i)||(s.id!=='P'&&masqueCfg(i)))&&(s.id!=='P'||eff(i.id)||(i.when&&i.when()))).map(i=>({l:lab(i),e:etapeDe(i.id),v:shown(i.id)+axLigne(i)+(hasSt(i)&&S.st[i.id]?' (manuel)':'')+(!vis(i)?' (masqué par la configuration)':''),r:(F(i.src)?'['+F(i.src)+'] ':'')+cleanRef(i.t==='vase'?'H/10 + 0,3 bar':i.t==='resist'?'U²/P, écart ≤ 10 %':(F(i.ref)||''),F(i.src)),s:hasSt(i)?(eff(i.id)||''):'',n:i.n1?(S.n1[i.id]?S.n1[i.id]+(S.n1d&&S.n1d[i.id]?' (du '+dFr(S.n1d[i.id])+')':''):''):'',tg:s.id==='P'&&i.when&&i.when()}));if(rows.length)out.push({s,rows})});return out}
 function counts(){const n={C:0,S:0,H:0};allItems().forEach(i=>{const e=eff(i.id);if(e)n[e]++});return n}
 const zoneTxt=n=>`${em(n)||'-'}${V('c'+n)?', '+V('c'+n).toLowerCase():''}`;
 /* H-8 (F-13) : lignes d'identification ajoutées (détendeur, fluide primaire, aluminium, hermétiquement scellé, circuits) */
@@ -1487,7 +1542,7 @@ function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
  const COL={C:[23,128,74],S:[176,106,0],H:[212,0,42],coh:[0,87,184],sec:[212,0,42],pan:[176,106,0],perf:[130,130,130]};
  const T=(s,x,yy,o)=>doc.text(clean(s),x,yy,o);
  doc.setFillColor(17,17,17);doc.rect(0,0,210,26,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);T("Rapport d'entretien - PAC air/eau",L,11);
- doc.setFont('helvetica','normal');doc.setFontSize(9);T(`Réf. ${V('ref')||'-'}   ·   ${V('date')||''}   ·   Technicien : ${V('tech')||'-'}   ·   Site : ${V('site')||'-'}${V('cli')?'   ·   Client : '+V('cli'):''}`,L,18);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);T(`Réf. ${V('ref')||'-'}   ·   ${V('date')||''}${S.deb?' à '+hhmm(S.deb):''}   ·   Technicien : ${V('tech')||'-'}   ·   Site : ${V('site')||'-'}${V('cli')?'   ·   Client : '+V('cli'):''}`,L,18);
  doc.setFillColor(0,87,184);doc.rect(0,26,105,1.6,'F');doc.setFillColor(212,0,42);doc.rect(105,26,105,1.6,'F');
  doc.setTextColor(17);y=36;
  const id=idRows();doc.setFontSize(9);doc.setFont('helvetica','normal');let yy=y;  /* valeurs complètes, retour à la ligne (plus de troncature) */
@@ -1508,24 +1563,27 @@ function buildPdf(){const J=window.jspdf;if(!J||!J.jsPDF)return null;
    PR.top.forEach((d,x)=>{const ls=doc.splitTextToSize(clean(`${x+1}. ${d.t} : ${d.a}`),W-6);if(y+ls.length*4>BOT){doc.addPage();y=16}
     doc.setFillColor(...(COL[d.k]||COL.H));doc.rect(L,y-3,2.5,ls.length*4,'F');doc.setFont('helvetica','normal');doc.text(ls,L+5,y);y+=ls.length*4+1.5});
    y+=3}}
+ const para0=(head,txt,s_)=>{if(!txt||txt==='—')return;if(y>262){doc.addPage();y=16}doc.setFont('helvetica','bold');doc.setFontSize(10);T(head,L,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
+  const ls=doc.splitTextToSize(clean(txt),W-6);if(s_){doc.setFillColor(...COL[s_]);doc.rect(L,y-3,2.5,ls.length*4,'F')}doc.text(ls,L+5,y);y+=ls.length*4+4};   /* I-6 : page 1 */
+ para0('Actions effectuées',shown('actp'),'C');
+ {const TT=traites();if(TT.length)para0('Traité sur place',TT.map(x=>`${x.t} : ${x.act}${x.ap?' ('+(x.av?x.av+' -> ':'-> ')+x.ap+')':''}`).join(' ; '),'C')}
+ para0('Travaux à prévoir',shown('trv'),'S');
  const grp=groups(),flag=grp.flatMap(g=>g.rows.filter(r=>r.s==='H'||r.s==='S').map(r=>({...r,c:g.s.c})));
  const sug=suggested().filter(i=>!eff(i.id));
  const para=(head,arr,fn)=>{if(!arr.length)return;if(y>262){doc.addPage();y=16}doc.setFont('helvetica','bold');doc.setFontSize(10);T(head,L,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);
   arr.forEach(a=>{const ls=doc.splitTextToSize(clean(fn(a)),W-6);if(y+ls.length*4>BOT){doc.addPage();y=16}if(a.s){doc.setFillColor(...COL[a.s]);doc.rect(L,y-3,2.5,ls.length*4,'F')}doc.text(ls,L+5,y);y+=ls.length*4+1.5});y+=3};
  para('Diagnostic - hypothèses à vérifier sur place',diags().map(d=>({...d,s:d.k})),d=>`[${CAT[d.k].n}]${dgTraite(d)?' [traité sur place : '+IT[dgTraite(d).pt].ax+']':''} ${d.t} : ${d.w}  À vérifier : ${d.a}`);
- para('Traité sur place',traites().map(x=>({...x,s:'C'})),x=>`${x.t} : ${x.act}${x.ap?' ('+(x.av?x.av+' -> ':'-> ')+x.ap+')':''}`);   /* H-7c */
- para('Points hors tolérance et à surveiller',flag.sort((a,b)=>a.s===b.s?0:a.s==='H'?-1:1),r=>`[${r.s}] ${r.c} - ${r.l} : ${r.v}${r.n?'  (N-1 : '+r.n+')':''}`);
+ para('Points hors tolérance et à surveiller',flag.sort((a,b)=>a.s===b.s?0:a.s==='H'?-1:1),r=>`[${r.s}] ${r.c}${r.e?' ('+r.e+')':''} - ${r.l} : ${r.v}${r.n?'  (N-1 : '+r.n+')':''}`);
  para('Contrôles approfondis déclenchés, non réalisés',sug,i=>`${lab(i)} - ${i.trig}`);
- const trv=shown('trv');if(trv!=='—')para('Travaux à prévoir',[{}],()=>trv);
  const cw=[64,50,44,10,14],cx=cw.reduce((a,w,k)=>(a.push(k?a[k-1]+cw[k-1]:L),a),[]);
  const th=()=>{doc.setFillColor(235,235,235);doc.rect(L,y-3.6,W,5.4,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);['Point','Valeur','Référence','Statut','N-1'].forEach((h,k)=>T(h,cx[k]+1,y));y+=4.5;doc.setFont('helvetica','normal')};
  grp.forEach(g=>{if(y>255){doc.addPage();y=16}y+=3;doc.setFont('helvetica','bold');doc.setFontSize(11);T(`${g.s.c} - ${g.s.n}`,L,y);y+=5;th();doc.setFontSize(8);
-  g.rows.forEach(r=>{const cells=[r.l+(r.tg?' (déclenché)':''),r.v,r.r,'',r.n].map((c,k)=>doc.splitTextToSize(clean(c),cw[k]-2));const h=Math.max(...cells.map(c=>c.length))*3.4+1.6;
+  g.rows.forEach(r=>{const cells=[r.l+(r.tg?' (déclenché)':'')+(r.e?' - '+r.e:''),r.v,refSeuil(r.r),'',r.n].map((c,k)=>doc.splitTextToSize(clean(c),cw[k]-2));const h=Math.max(...cells.map(c=>c.length))*3.4+1.6;
    if(y+h>BOT){doc.addPage();y=16;th();doc.setFontSize(8)}
    cells.forEach((c,k)=>doc.text(c,cx[k]+1,y));
    if(r.s){doc.setFillColor(...COL[r.s]);doc.rect(cx[3]+1,y-3,7,4.2,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');T(r.s,cx[3]+3.2,y);doc.setTextColor(17);doc.setFont('helvetica','normal')}
    doc.setDrawColor(225);doc.line(L,y+h-3.2,L+W,y+h-3.2);y+=h})});
- const np=doc.getNumberOfPages();for(let p=1;p<=np;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(110);T(`Réf. ${V('ref')||'-'} - ${V('date')||''} - Références : [I] indicatif, [K] constructeur ou norme, [R] réglementaire. La notice du constructeur prime.`,L,291);T(`${p} / ${np}`,196,291,{align:'right'})}
+ const np=doc.getNumberOfPages();for(let p=1;p<=np;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(110);T(`Réf. ${V('ref')||'-'} - ${dFr(V('date'))||''} - Références : [I] indicatif, [K] constructeur ou norme, [R] réglementaire. La notice du constructeur prime.`,L,291);T(`${p} / ${np}`,196,291,{align:'right'})}
  return doc.output('blob')}
 /* H-7c (F-11) : validations devenues sans objet (plus proposées) */
 let obsGarde=[];
@@ -1543,11 +1601,11 @@ async function doPdf(force){
  if(pdfEnCours)return;pdfEnCours=true;const bp_=$('#bpdf');if(bp_)bp_.disabled=true;   /* H-8 (F-24) */
  try{
  let blob;try{blob=buildPdf()}catch(e){msg('Erreur pendant la création du PDF.');return}
- let arch=true;if(blob){S.pdf=new Date().toISOString();save();arch=archiver()}  /* G-2 : PDF généré ; G-3 : la visite est archivée (entrée remplacée) */
+ let arch=true;if(blob){if(!S.pdf){const r=srap();LS.set(KSRAP,{n:r.n+1,seuil:r.seuil})}S.pdf=new Date().toISOString();save();arch=archiver()}   /* I-8 : une visite clôturée de plus (premier PDF) */  /* G-2 : PDF généré ; G-3 : la visite est archivée (entrée remplacée) */
  if(blob)histoRecord('pdf');
  if(blob&&!arch&&capJ)setTimeout(()=>journalPlein(()=>{archiver()}),0);   /* H-6R.6 : PDF fait ; journal plein : accord demandé */
  if(!blob){msg(window.__jsf?'Module PDF indisponible (pas de connexion ?) : utilisez « Copier le résumé ».':'Le module PDF se charge encore. Réessayez dans un instant.');return}
- const fn=('Entretien-PAC_'+(V('ref')||'')+'_'+(V('date')||today())).replace(/[^\w.-]+/g,'-')+'.pdf';
+ const fn=nomPdf(S.v);
  await exporter(blob,fn,'PDF');if(!arch)setTimeout(()=>msg(JPLEIN),3600)
  }finally{pdfEnCours=false;const b2=$('#bpdf');if(b2)b2.disabled=false}}
 let pdfEnCours=false,dateVue='';
@@ -1589,6 +1647,8 @@ const NAV=[SEC.find(s=>s.id==='id'),...ETAPES,SEC.find(s=>s.id==='Z')];
 /* Migration de S.pg (indice de page) : l'ancien indice du bilan pointe sur le bilan ; tout indice hors bornes revient à l'Identification. Aucune donnée touchée. */
 S.pg=S.pg===SEC.length-1?NAV.length-1:(S.pg>=0&&S.pg<NAV.length?S.pg:0);
 const stepIdx=id=>NAV.findIndex(s=>s.id!=='Z'&&s.items.some(i=>i.id===id));
+const etapeDe=id=>{const k=stepIdx(id);return k>0?'étape '+k:k===0?'Identification':''};   /* I-4 */
+const etapesDe=its=>[...new Set(its.map(i=>stepIdx(i.id)).filter(k=>k>0))].sort((a,b)=>a-b);
 const epIt=id=>{const k=stepIdx(id);return k<0?null:NAV[k].id};
 /* Rattachement des diagnostics : tendance -> étape de son point ; règle -> table par catégorie, sauf exceptions. */
 const EPC={id:'id',A:'E1',B:'E2',C:'E2',D:'E2',E:'E4',F:'E4',G:'E5',P:'E3'};
@@ -1642,7 +1702,7 @@ if(!String(S.v.date||'').trim()){S.v.date=today();save()}   /* H-8 (F-23) */   /
 $('#bnv').addEventListener('click',recharger);
 $('#bspl').addEventListener('click',()=>sauvExport());
 swInit();
-window.__pac={retirer:()=>{retirerOk=true},trt:()=>({d:diags().filter(d=>dgTraite(d)).map(d=>d.t),p:Object.keys(IT).filter(id=>ptTraite(id))}),idRowsH8,catLigne_:()=>catLigne(),RULES,diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,serOk,provId,nettoyer,provsHisto,fixeDe,rappel,nouvelleSurMachine,sugListe,CATALOGUE,catAppliquer,catLigne,etatRappel:()=>undoHis,aSaisies,demanderNouvelle,archiver,journal,openV,rouvrir,pdfArchive,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
+window.__pac={retirer:()=>{retirerOk=true},VRAI,cleanPdf:x=>clean(x),nomPdf,refSeuil,trt:()=>({d:diags().filter(d=>dgTraite(d)).map(d=>d.t),p:Object.keys(IT).filter(id=>ptTraite(id))}),idRowsH8,catLigne_:()=>catLigne(),RULES,diags,S,val,eff,auto,shown,tsat,txt,buildPdf,SEC,IT,go,refresh,render,openP,closeP,histoRecord,props:k=>PROPS[k](),etat,priorites,vis,has,ESS,exporter,APPV,serOk,provId,nettoyer,provsHisto,fixeDe,rappel,nouvelleSurMachine,sugListe,CATALOGUE,catAppliquer,catLigne,etatRappel:()=>undoHis,aSaisies,demanderNouvelle,archiver,journal,openV,rouvrir,pdfArchive,valSauv,sauvExport,swEtat,AUTONOME,NAV,ETAPES,epOf,stepIdx,goItem,goDiag,goCat,ruleIds:t=>[...ruleIds(RULES.find(r=>r.t===t))]};
 render();
 }
 </script>
