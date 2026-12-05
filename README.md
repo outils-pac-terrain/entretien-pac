@@ -1,6 +1,6 @@
 # Entretien PAC — version autonome
 
-Version b6eedc362e, construite le 2026-12-04.
+Version 89ef6a75dc, construite le 2026-12-04.
 
 ## Ce que c'est
 Entretien PAC est la check-list d'entretien des pompes à chaleur air/eau, avec diagnostic et rapport PDF de clôture.
